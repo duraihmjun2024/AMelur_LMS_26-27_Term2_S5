@@ -414,6 +414,10 @@
 
     </section>
 
+
+
+
+
     <!-- ==================== TAB 2: VIEW REPORTS & LEADERBOARD (FULL SCREEN) ==================== -->
     <section id="reportsView" class="hidden fixed inset-0 z-40 bg-slate-950 overflow-y-auto p-3 sm:p-5 space-y-3">
       <div class="panel-box p-3 sm:p-4 max-w-[1600px] mx-auto">
@@ -672,12 +676,13 @@
 
 
   <script>
-    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzaPMApaed3X-cI8BR9wgK4KIhEIOKuU_0v0QuDhu1gItFnXyA4fajayr8cERDcxp3h/exec";
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxE_OT74xHAtEBurC_w_auG44x_JVI9YgMBd7HQlkiJauLs0dfquGiQbD8bDzLrL2O4/exec";
     const SHEET_ID = "1NS4mHUb_pouzET4ugHOEjC-gI1L8WtcEyh9RwuuZ04g";
     const MIN_LEVELS_PER_GAME = 8;
     const DAYS_PER_LEVEL = 3;
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const REQUIRED_STD5_INSTITUTION = "Panchayat Union Primary School, Anjalam Melur";
+    const EMIS_MISMATCH_MESSAGE = "EMIS/DOB not matching. Try again or Contact Teacher!";
 
     const ALLOWED_CODES_SET = new Set([
       "T510", "T511", "T512", "TMR4", "T513", "T514", "T515", "TMR5", "TQ52",
@@ -1609,6 +1614,13 @@
       return "";
     }
 
+    async function verifyEmisAndDobAgainstSheet(emisVal, dobVal, stdVal) {
+      const url = `${GAS_WEBAPP_URL}?action=verifyEmisDob&emis=${encodeURIComponent(emisVal)}&dob=${encodeURIComponent(dobVal)}&std=${encodeURIComponent(stdVal)}&_t=${Date.now()}`;
+      const res = await fetch(url, { cache: "no-store" });
+      const data = await res.json();
+      return Boolean(data && data.ok && data.matched);
+    }
+
     async function handleStudentLaunchSubmit(ev) {
       ev.preventDefault();
       const shortCode = formatId4(state.selectedShortCode);
@@ -1659,6 +1671,29 @@
         return;
       }
 
+      const statusEl = document.getElementById("modalStatusMsg");
+      const launchBtn = document.getElementById("launchGameBtn");
+
+      if (userType === "Student") {
+        statusEl.textContent = "Checking EMIS and DOB against EMIS tab...";
+        if (launchBtn) launchBtn.disabled = true;
+        try {
+          const isMatched = await verifyEmisAndDobAgainstSheet(emisVal, dobVal, stdVal);
+          if (!isMatched) {
+            if (launchBtn) launchBtn.disabled = false;
+            statusEl.textContent = EMIS_MISMATCH_MESSAGE;
+            showCenterPopup("Login Blocked", EMIS_MISMATCH_MESSAGE, true);
+            return;
+          }
+        } catch (err) {
+          if (launchBtn) launchBtn.disabled = false;
+          statusEl.textContent = EMIS_MISMATCH_MESSAGE;
+          showCenterPopup("Login Blocked", EMIS_MISMATCH_MESSAGE, true);
+          return;
+        }
+        if (launchBtn) launchBtn.disabled = false;
+      }
+
       const levelNum = Number(document.getElementById("stuLevelSelect").value || 1);
       const prog = getLevelDayProgress(shortCode, gameCode, levelNum);
       const dayNum = prog.nextDay || Number(document.getElementById("stuDaySelect").value || 1);
@@ -1666,7 +1701,6 @@
       const stuId15 = updateCombinedStuId();
 
       const fullName = `${firstName} ${lastName}`.trim();
-      const statusEl = document.getElementById("modalStatusMsg");
       state.studentNames[shortCode] = firstName;
       statusEl.textContent = `Registering ${shortCode} & opening Level ${levelNum} Day${dayNum} (${dayMedium})...`;
 
