@@ -149,11 +149,6 @@
       background: #f0fdf4 !important;
       box-shadow: 0 0 0 2.5px rgba(22, 163, 74, 0.25);
     }
-    .mcq-option-btn.incorrect {
-      border-color: #dc2626;
-      background: #fef2f2 !important;
-      animation: shake 0.36s ease-in-out;
-    }
     .option-bank {
       background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 100%) !important;
       border: 2px solid #fb923c; border-radius: 12px;
@@ -178,15 +173,15 @@
     }
     .stt-cycle-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 1px;
-      min-width: 24px; height: 21px; border-radius: 9999px;
-      padding: 0 5px; font-size: 10px; font-weight: 800; cursor: pointer;
+      min-width: 22px; height: 20px; border-radius: 9999px;
+      padding: 0 4px; font-size: 10px; font-weight: 800; cursor: pointer;
       color: #ffffff !important; background-color: #0284c7 !important;
       border: 1.5px solid rgba(15, 23, 42, 0.25); box-shadow: 0 0 0 1.5px #7dd3fc;
     }
     .audio-cycle-btn {
       display: inline-flex; align-items: center; justify-content: center;
-      min-width: 22px; height: 21px; border-radius: 9999px;
-      padding: 0 5px; font-size: 10px; font-weight: 800; cursor: pointer;
+      min-width: 21px; height: 20px; border-radius: 9999px;
+      padding: 0 4px; font-size: 10px; font-weight: 800; cursor: pointer;
       color: #ffffff !important; border: 1.5px solid rgba(15, 23, 42, 0.25);
     }
     .audio-mode-record { background-color: #dc2626 !important; }
@@ -195,16 +190,7 @@
     .audio-mode-save { background-color: #4f46e5 !important; }
     .unified-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .unified-table td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; vertical-align: middle; }
-    .recall-tray {
-      margin-top: 4px; padding: 4px 7px; border-radius: 8px;
-      background: #ecfeff !important; border: 1px solid #67e8f9;
-      font-size: 11px; color: #0f172a !important;
-    }
-    .recall-link-chip {
-      display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px;
-      border-radius: 9999px; background: #ffffff !important; border: 1px solid #0284c7;
-      color: #0369a1 !important; font-weight: 700; font-size: 10.5px; cursor: pointer;
-    }
+    .media-action-cell { width: 1% !important; white-space: nowrap !important; }
     #universalTooltipToast {
       position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%);
       z-index: 70; max-width: min(92vw, 640px); background: rgba(15, 23, 42, 0.95);
@@ -213,12 +199,6 @@
       opacity: 0; transition: opacity 0.15s ease;
     }
     #universalTooltipToast.visible { opacity: 1; }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      50% { transform: translateX(6px); }
-      75% { transform: translateX(-4px); }
-    }
     @keyframes popIn {
       0% { transform: scale(0.85); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
@@ -250,9 +230,9 @@
         <button type="button" id="langEnBtn" onclick="setMedium('EN')" data-tip="English Medium" class="bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer">EN</button>
         <button type="button" id="langTaBtn" onclick="setMedium('TA')" data-tip="Tamil Medium" class="bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer">தமிழ்</button>
       </div>
-      <span class="bg-slate-700 px-1.5 py-0.5 rounded text-sky-300 font-mono font-bold text-[10px]" id="timerDisplay" data-tip="Elapsed time across days">00:00:00</span>
+      <span class="bg-slate-700 px-1.5 py-0.5 rounded text-sky-300 font-mono font-bold text-[10px]" id="timerDisplay" data-tip="Elapsed time (no time limit)">00:00:00</span>
       <span class="bg-indigo-700 px-1.5 py-0.5 rounded text-indigo-100 font-bold border border-indigo-500 text-[10px]" id="dayBadge" data-tip="Current day out of 3">D1/3</span>
-      <button id="checkBtn" onclick="checkAnswers()" aria-label="Submit" data-tip="Submit answers (100% score + Coin Helper/TTS/STT/Audio on all 5 rows required)" class="px-1.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] cursor-pointer">✔</button>
+      <button id="checkBtn" onclick="checkAnswers()" aria-label="Submit" data-tip="Submit answers (100% score required)" class="px-1.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] cursor-pointer">✔</button>
       <button id="clearBtn" onclick="clearCurrentSlots()" aria-label="Clear" data-tip="Clear selected answers" class="px-1.5 py-0.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[10px] cursor-pointer">🧹</button>
       <button type="button" id="viewReportsLeaderboardBtn" onclick="openReportsAndLeaderboardModal(false)" data-tip="View Reports & LeaderBoard in full screen" class="px-1.5 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-[10px] cursor-pointer whitespace-nowrap">LB</button>
       <button id="day2Btn" onclick="startDay(2, true)" aria-label="Day 2" data-tip="Start Day 2 (English Medium)" class="px-1.5 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-[10px] cursor-pointer">D2</button>
@@ -283,9 +263,9 @@
   </div>
 
   <div id="centerAlertModal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 z-[75]">
-    <div id="centerAlertCard" class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border-2 border-rose-400 text-center space-y-3 animate-pop">
-      <div id="centerAlertIcon" class="w-12 h-12 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center mx-auto text-2xl font-extrabold">!</div>
-      <h3 id="centerAlertTitle" class="text-base font-extrabold text-slate-900">Alert</h3>
+    <div id="centerAlertCard" class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border-2 border-sky-400 text-center space-y-3 animate-pop">
+      <div id="centerAlertIcon" class="w-12 h-12 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center mx-auto text-2xl font-extrabold">i</div>
+      <h3 id="centerAlertTitle" class="text-base font-extrabold text-slate-900">Notice</h3>
       <p id="centerAlertText" class="text-xs sm:text-sm font-bold text-slate-700 leading-relaxed"></p>
       <button type="button" onclick="closeCenterAlert()" class="w-full py-2 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs cursor-pointer">OK</button>
     </div>
@@ -354,7 +334,7 @@
       <button type="button" onclick="closeCompletionModal()" aria-label="Close Pop-up" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs cursor-pointer">✕</button>
       <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl font-extrabold">★</div>
       <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">26-27_T2_S5_MQ52_L01 Complete!</h2>
-      <p class="text-xs sm:text-sm text-slate-600 font-medium">100% Score Submission, Recalled STT &amp; Fullscreen Screenshot saved for Day <span id="sumDayNum">1</span>/3.</p>
+      <p class="text-xs sm:text-sm text-slate-600 font-medium">100% Score Submission, Recalled TTS &amp; Fullscreen Screenshot saved for Day <span id="sumDayNum">1</span>/3.</p>
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-left text-xs sm:text-sm space-y-1.5">
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Stu_ID (4):</span> <span class="font-bold text-indigo-700 font-mono" id="sumStudentId">--</span></div>
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Name:</span> <span class="font-bold text-slate-800" id="sumStudentName">--</span></div>
@@ -368,9 +348,6 @@
       <button type="button" onclick="closeCompletionModal()" class="w-full py-1.5 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">Close Pop-up</button>
     </div>
   </div>
-
-
-
 
   <script>
     const MAX_Q = 5;
@@ -401,14 +378,12 @@
     const MEDIUM_TEXT = {
       EN: {
         title: "Choose the correct answer (5 × 1 = 5)",
-        hint: "1/2 = Half • 1/4 = Quarter • 3/4 = Three-fourths",
-        howToPlay: "How to play: Use the Coin Helper, listen/speak/record on all 5 rows, pick the matching coin answer, and score 100% to submit.",
+        howToPlay: "How to play: Choose coins in Coin Helper for the given amount & fraction, select the matching coin answer, and score 100% to submit.",
         labels: ["A)", "B)", "C)", "D)"]
       },
       TA: {
         title: "சரியான விடையைத் தேர்ந்தெடு (5 × 1 = 5)",
-        hint: "1/2 = அரை • 1/4 = கால் • 3/4 = முக்கால்",
-        howToPlay: "விளையாடும் முறை: நாணயப் பலகையைப் பயன்படுத்தி, 5 கேள்விகளிலும் பேசி/பதிவு செய்து, சரியான நாணய விடையைத் தேர்ந்தெடுத்து 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்.",
+        howToPlay: "விளையாடும் முறை: கொடுக்கப்பட்ட தொகை மற்றும் பின்னத்திற்கு நாணயப் பலகையில் நாணயங்களைத் தேர்ந்தெடுத்து, சரியான விடையைத் தேர்ந்தெடுத்து 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்.",
         labels: ["அ)", "ஆ)", "இ)", "ஈ)"]
       }
     };
@@ -464,10 +439,7 @@
       20: [[10, 10], [10, 5, 5]]
     };
 
-    function pickRandom(arr) {
-      return arr[Math.floor(Math.random() * arr.length)];
-    }
-
+    function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
     function shuffleArray(a) {
       const arr = [...a];
       for (let i = arr.length - 1; i > 0; i--) {
@@ -476,7 +448,6 @@
       }
       return arr;
     }
-
     function renderCoinsHTML(coinsArr) {
       return `<span class="inline-flex items-center gap-1 flex-wrap">${coinsArr.map(v =>
         `<span class="indian-coin coin-${v}" title="₹${v}">₹${v}</span>`
@@ -485,16 +456,9 @@
 
     function buildRandomizedQuestions() {
       const roman = ["i)", "ii)", "iii)", "iv)", "v)"];
-
       const q1Total = pickRandom([10, 20, 4, 2, 6, 8]);
-      const q1AnsVal = q1Total / 2;
-
       const q2Total = pickRandom([4, 8, 12, 20]);
-      const q2AnsVal = (q2Total * 3) / 4;
-
       const q3Total = pickRandom([20, 4, 8, 12]);
-      const q3AnsVal = q3Total / 4;
-
       const q4Pick = pickRandom([
         { coins: [5, 2, 1], total: 8, ans: 4 },
         { coins: [5, 1], total: 6, ans: 3 },
@@ -502,7 +466,6 @@
         { coins: [10, 2], total: 12, ans: 6 },
         { coins: [5, 5], total: 10, ans: 5 }
       ]);
-
       const q5Pick = pickRandom([
         { coins: [2, 2, 2, 2, 2, 2, 2, 2], total: 16, ans: 4 },
         { coins: [1, 1, 1, 1, 1, 1, 1, 1], total: 8, ans: 2 },
@@ -511,19 +474,17 @@
       ]);
 
       const rawSpecs = [
-        { type: "text", amount: q1Total, num: 1, den: 2, ansVal: q1AnsVal },
-        { type: "text", amount: q2Total, num: 3, den: 4, ansVal: q2AnsVal },
-        { type: "text", amount: q3Total, num: 1, den: 4, ansVal: q3AnsVal },
+        { type: "text", amount: q1Total, num: 1, den: 2, ansVal: q1Total / 2 },
+        { type: "text", amount: q2Total, num: 3, den: 4, ansVal: (q2Total * 3) / 4 },
+        { type: "text", amount: q3Total, num: 1, den: 4, ansVal: q3Total / 4 },
         { type: "coins", promptCoins: q4Pick.coins, amount: q4Pick.total, num: 1, den: 2, ansVal: q4Pick.ans },
         { type: "coins", promptCoins: q5Pick.coins, amount: q5Pick.total, num: 1, den: 4, ansVal: q5Pick.ans }
       ];
 
       const allPossibleVals = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20];
-
       return rawSpecs.map((spec, idx) => {
         const correctCoins = pickRandom(COIN_COMBINATIONS[spec.ansVal] || [[spec.ansVal]]);
-        const distractorPool = shuffleArray(allPossibleVals.filter(v => v !== spec.ansVal));
-        const dVals = distractorPool.slice(0, 3);
+        const dVals = shuffleArray(allPossibleVals.filter(v => v !== spec.ansVal)).slice(0, 3);
         const options = shuffleArray([
           { val: spec.ansVal, coins: correctCoins, isCorrect: true },
           ...dVals.map(dv => ({
@@ -532,14 +493,7 @@
             isCorrect: false
           }))
         ]);
-        const correctIndex = options.findIndex(o => o.isCorrect);
-
-        return {
-          roman: roman[idx],
-          ...spec,
-          options,
-          correctIndex
-        };
+        return { roman: roman[idx], ...spec, options, correctIndex: options.findIndex(o => o.isCorrect) };
       });
     }
 
@@ -559,56 +513,29 @@
     const sessionScreenshots = [];
     const sessionRecordingLinks = [];
     let sheetGameRecords = [];
-    let sheetSttLogs = [];
-    let sheetRecordings = [];
     const sttRecallToggle = {};
     const audioRecallToggle = {};
+    const recalledTtsByQ = {};
 
-    let helperUsed = false;
     let selectedHelperQuestionIdx = null;
     const helperQuestionCheckedRight = {};
     let helperTotalRupees = 10;
     let helperFractionDen = 2;
     let helperFractionNum = 1;
-
-    const ttsUsedByQ = {};
-    const sttUsedByQ = {};
-    const audioUsedByQ = {};
-    let completionReportOpened = false;
+    let chosenHelperCoins = [];
 
     function getQNumberFromTag(tag) {
       const m = String(tag || "").match(/(\d+)/);
       return m ? Number(m[1]) : 1;
     }
-    function markHelperUsed() { helperUsed = true; }
-    function markTtsUsed(qNum) { const n = Number(qNum); if (n >= 1 && n <= MAX_Q) ttsUsedByQ[n] = true; }
-    function markSttUsed(tag) { const n = getQNumberFromTag(tag); if (n >= 1 && n <= MAX_Q) sttUsedByQ[n] = true; }
-    function markAudioUsed(tag) { const n = getQNumberFromTag(tag); if (n >= 1 && n <= MAX_Q) audioUsedByQ[n] = true; }
 
     function resetMandatoryUsageTicks() {
-      helperUsed = false;
       selectedHelperQuestionIdx = null;
+      chosenHelperCoins = [];
       for (let i = 1; i <= MAX_Q; i++) {
         delete helperQuestionCheckedRight[i];
-        delete ttsUsedByQ[i];
-        delete sttUsedByQ[i];
-        delete audioUsedByQ[i];
+        delete recalledTtsByQ[i];
       }
-    }
-
-    function getMissingUsageRequirements() {
-      const missing = [];
-      if (!helperUsed) missing.push("Coin Helper");
-      const missingTts = [], missingStt = [], missingAudio = [];
-      for (let q = 1; q <= MAX_Q; q++) {
-        if (!ttsUsedByQ[q]) missingTts.push(`Q${q}`);
-        if (!sttUsedByQ[q]) missingStt.push(`Q${q}`);
-        if (!audioUsedByQ[q]) missingAudio.push(`Q${q}`);
-      }
-      if (missingTts.length) missing.push(`TTS (${missingTts.join(", ")})`);
-      if (missingStt.length) missing.push(`STT (${missingStt.join(", ")})`);
-      if (missingAudio.length) missing.push(`Audio (${missingAudio.join(", ")})`);
-      return missing;
     }
 
     function selectHelperQuestionCheckbox(qNum) {
@@ -621,14 +548,13 @@
           helperFractionNum = row.num;
           helperFractionDen = row.den;
         }
-        markHelperUsed();
+        chosenHelperCoins = [];
         verifySelectedHelperQuestion();
         renderCoinHelper();
       }
     }
 
     function setHelperFraction(num, den) {
-      markHelperUsed();
       helperFractionNum = num;
       helperFractionDen = den;
       verifySelectedHelperQuestion();
@@ -636,21 +562,39 @@
     }
 
     function setHelperTotal(val) {
-      markHelperUsed();
       helperTotalRupees = Number(val) || 4;
       verifySelectedHelperQuestion();
       renderCoinHelper();
     }
 
+    function addHelperCoin(coinVal) {
+      if (chosenHelperCoins.length >= 12) return;
+      chosenHelperCoins.push(Number(coinVal));
+      verifySelectedHelperQuestion();
+      renderCoinHelper();
+    }
+
+    function removeHelperCoinAt(idx) {
+      chosenHelperCoins.splice(idx, 1);
+      verifySelectedHelperQuestion();
+      renderCoinHelper();
+    }
+
+    function clearHelperCoins() {
+      chosenHelperCoins = [];
+      verifySelectedHelperQuestion();
+      renderCoinHelper();
+    }
+
     function verifySelectedHelperQuestion() {
+      const targetVal = (helperTotalRupees * helperFractionNum) / helperFractionDen;
+      const chosenSum = chosenHelperCoins.reduce((a, b) => a + b, 0);
       if (selectedHelperQuestionIdx === null) return;
-      const qIdx = selectedHelperQuestionIdx;
-      const qNum = qIdx + 1;
-      const row = currentRows[qIdx];
-      const computed = (helperTotalRupees * helperFractionNum) / helperFractionDen;
-      if (row && Math.abs(computed - row.ansVal) < 0.01) {
+      const qNum = selectedHelperQuestionIdx + 1;
+      const row = currentRows[selectedHelperQuestionIdx];
+      if (row && Math.abs(targetVal - row.ansVal) < 0.01 && chosenSum === targetVal && chosenHelperCoins.length > 0) {
         helperQuestionCheckedRight[qNum] = true;
-        setStatusReadout(`Q${qNum} Coin Helper check (₹${row.ansVal}) is right ✓`);
+        setStatusReadout(`Q${qNum} coins match ₹${targetVal} ✓`);
       } else {
         helperQuestionCheckedRight[qNum] = false;
       }
@@ -659,14 +603,15 @@
     function renderCoinHelper() {
       const container = document.getElementById("coinHelperContainer");
       if (!container) return;
-      const calcVal = (helperTotalRupees * helperFractionNum) / helperFractionDen;
-      const isWhole = Number.isInteger(calcVal);
-      const resultText = isWhole ? `₹${calcVal}` : `₹${calcVal.toFixed(2)}`;
-      const sampleCoins = isWhole && COIN_COMBINATIONS[calcVal] ? renderCoinsHTML(COIN_COMBINATIONS[calcVal][0]) : "";
+      const targetVal = (helperTotalRupees * helperFractionNum) / helperFractionDen;
+      const isWhole = Number.isInteger(targetVal);
+      const targetText = isWhole ? `₹${targetVal}` : `₹${targetVal.toFixed(2)}`;
+      const chosenSum = chosenHelperCoins.reduce((a, b) => a + b, 0);
+      const isMatch = isWhole && chosenSum === targetVal && chosenHelperCoins.length > 0;
 
       const totals = [2, 4, 6, 8, 10, 12, 16, 20];
       const totalBtns = totals.map(t =>
-        `<button type="button" onclick="setHelperTotal(${t})" data-tip="Select ₹${t} total" class="px-1.5 py-0.5 rounded border text-[11px] font-extrabold cursor-pointer ${helperTotalRupees === t ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">₹${t}</button>`
+        `<button type="button" onclick="setHelperTotal(${t})" data-tip="Amount ₹${t}" class="px-1.5 py-0.5 rounded border text-[11px] font-extrabold cursor-pointer ${helperTotalRupees === t ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">₹${t}</button>`
       ).join("");
 
       const fracs = [
@@ -675,65 +620,68 @@
         { num: 3, den: 4, label: "3/4" }
       ];
       const fracBtns = fracs.map(f =>
-        `<button type="button" onclick="setHelperFraction(${f.num},${f.den})" data-tip="Select ${f.label} fraction" class="px-2 py-0.5 rounded border text-[11px] font-extrabold cursor-pointer ${(helperFractionNum === f.num && helperFractionDen === f.den) ? 'bg-amber-500 text-slate-950 border-amber-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-amber-50'}">${f.label}</button>`
+        `<button type="button" onclick="setHelperFraction(${f.num},${f.den})" data-tip="Fraction ${f.label}" class="px-2 py-0.5 rounded border text-[11px] font-extrabold cursor-pointer ${(helperFractionNum === f.num && helperFractionDen === f.den) ? 'bg-amber-500 text-slate-950 border-amber-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-amber-50'}">${f.label}</button>`
       ).join("");
+
+      const coinPickerBtns = [1, 2, 5, 10].map(cVal =>
+        `<button type="button" onclick="addHelperCoin(${cVal})" data-tip="Add ₹${cVal} coin" class="indian-coin coin-${cVal} cursor-pointer hover:scale-105 transition">₹${cVal}</button>`
+      ).join("");
+
+      const chosenCoinsHTML = chosenHelperCoins.length
+        ? chosenHelperCoins.map((cVal, idx) =>
+            `<button type="button" onclick="removeHelperCoinAt(${idx})" title="Remove ₹${cVal}" class="indian-coin coin-${cVal} cursor-pointer hover:opacity-80">₹${cVal}</button>`
+          ).join("")
+        : `<span class="text-[11px] text-slate-400 font-semibold">Pick coins →</span>`;
 
       const checkboxesHTML = Array.from({ length: MAX_Q }, (_, idx) => {
         const qNum = idx + 1;
         const isSel = selectedHelperQuestionIdx === idx;
         const isRight = Boolean(helperQuestionCheckedRight[qNum]);
         const stateCls = isRight ? "verified-right" : (isSel ? "selected-q" : "");
-        return `<label class="helper-q-chk-label ${stateCls}" data-tip="Q${qNum} Coin Helper check"><input type="checkbox" ${isSel ? "checked" : ""} onchange="selectHelperQuestionCheckbox(${qNum})" class="w-3 h-3 cursor-pointer" /><span>Q${qNum}${isRight ? "✓" : ""}</span></label>`;
+        return `<label class="helper-q-chk-label ${stateCls}" data-tip="Link Coin Helper to Q${qNum}"><input type="checkbox" ${isSel ? "checked" : ""} onchange="selectHelperQuestionCheckbox(${qNum})" class="w-3 h-3 cursor-pointer" /><span>Q${qNum}${isRight ? "✓" : ""}</span></label>`;
       }).join("");
 
       container.innerHTML = `
         <div class="coin-helper-panel">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-1 flex-wrap">
-              <span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-1" data-tip="Coin Helper (must be used before submit)">Coin Helper:</span>
+              <span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-0.5">Amount:</span>
               ${totalBtns}
-              <span class="mx-1 text-slate-400 font-bold">×</span>
+              <span class="mx-1 text-slate-400 font-bold">•</span>
               ${fracBtns}
+              <span class="mx-1 text-slate-400 font-bold">•</span>
+              <span class="text-[11px] font-extrabold text-slate-700 mr-0.5">Coins:</span>
+              <span class="inline-flex items-center gap-1">${coinPickerBtns}</span>
             </div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <div class="bg-slate-800 border border-slate-700 text-white px-2.5 py-1 rounded-md text-[12px] font-extrabold flex items-center gap-2 flex-wrap">
-                <span>₹${helperTotalRupees} × ${helperFractionNum}/${helperFractionDen} = <span class="text-amber-300">${resultText}</span></span>
-                ${sampleCoins}
-                <span class="inline-flex items-center gap-1 ml-1">${checkboxesHTML}</span>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <div class="bg-slate-800 border border-slate-700 text-white px-2 py-1 rounded-md text-[11.5px] font-extrabold flex items-center gap-1.5 flex-wrap">
+                <span>${helperFractionNum}/${helperFractionDen} of ₹${helperTotalRupees} = <span class="text-amber-300">${targetText}</span></span>
+                <span class="text-slate-400">|</span>
+                <span class="inline-flex items-center gap-1 flex-wrap">${chosenCoinsHTML}</span>
+                <span class="text-emerald-300 font-mono">= ₹${chosenSum}${isMatch ? " ✓" : ""}</span>
+                <button type="button" onclick="clearHelperCoins()" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-[10px] text-slate-200 cursor-pointer">✕</button>
               </div>
+              <span class="inline-flex items-center gap-1">${checkboxesHTML}</span>
             </div>
           </div>
         </div>
       `;
     }
 
-
-
-function handleSttButtonAction(e, contextTag) {
-      toggleSpeechToText(contextTag);
-    }
-    function isSttRecallOn(tag) {
-      return Boolean(sttRecallToggle[tag]);
-    }
+    function handleSttButtonAction(e, contextTag) { toggleSpeechToText(contextTag); }
+    function isSttRecallOn(tag) { return Boolean(sttRecallToggle[tag]); }
     function toggleSttRecallMode(tag) {
       sttRecallToggle[tag] = !isSttRecallOn(tag);
-      setStatusReadout(`[${tag.toUpperCase()}] STT Recall ${isSttRecallOn(tag) ? "ON" : "OFF"}`);
       renderBoard();
     }
-    function recallAllSttTextsOnScreen() {
-      for (let q = 1; q <= MAX_Q; q++) {
-        sttRecallToggle[`q${q}`] = true;
-        sttRecallToggle[`a${q}`] = true;
-      }
-      setStatusReadout(`All ${MAX_Q} STT texts recalled on screen ✓`);
-      renderBoard();
-    }
-    function isAudioRecallOn(tag) {
-      return Boolean(audioRecallToggle[tag]);
-    }
-    function toggleAudioRecallMode(tag, rowIdx) {
-      audioRecallToggle[tag] = !isAudioRecallOn(tag);
-      expandedRecallRowIdx = audioRecallToggle[tag] ? rowIdx : null;
+
+    function recallAllTtsTextsOnScreen() {
+      currentRows.forEach((row, idx) => {
+        const qNum = idx + 1;
+        recalledTtsByQ[qNum] = currentMedium === "TA"
+          ? `ரூபாய் ${row.amount} இல் ${row.num}/${row.den} பகுதி = ₹${row.ansVal}`
+          : `${row.num}/${row.den} of ₹${row.amount} = ₹${row.ansVal}`;
+      });
       renderBoard();
     }
 
@@ -757,9 +705,7 @@ function handleSttButtonAction(e, contextTag) {
     const TA_ONES = ["பூஜ்ஜியம்", "ஒன்று", "இரண்டு", "மூன்று", "நான்கு", "ஐந்து", "ஆறு", "ஏழு", "எட்டு", "ஒன்பது"];
     const TA_TENS = ["", "பத்து", "இருபது", "முப்பது", "நாற்பது", "ஐம்பது", "அறுபது", "எழுபது", "எண்பது", "தொண்ணூறு"];
 
-    function sanitizeChildSafeSttText(rawText) {
-      return String(rawText || "").replace(/\s+/g, " ").trim() || "clear speech";
-    }
+    function sanitizeChildSafeSttText(rawText) { return String(rawText || "").replace(/\s+/g, " ").trim() || "clear speech"; }
     function numberToEnglishWords(n) {
       const num = Math.floor(Math.abs(Number(n) || 0));
       if (num < 10) return EN_ONES[num];
@@ -782,11 +728,8 @@ function handleSttButtonAction(e, contextTag) {
     }
     function convertDigitsToWords(rawText, lang = currentMedium) {
       const converter = lang === "TA" ? numberToTamilWords : numberToEnglishWords;
-      return sanitizeChildSafeSttText(
-        String(rawText || "").replace(/(\d+)/g, (m) => converter(m))
-      );
+      return sanitizeChildSafeSttText(String(rawText || "").replace(/(\d+)/g, (m) => converter(m)));
     }
-
     function textToBase64Utf8(str) {
       const bytes = new TextEncoder().encode(String(str || ""));
       let bin = "";
@@ -840,10 +783,10 @@ function handleSttButtonAction(e, contextTag) {
       return `${gTok}_${sTok}_L${LEVEL_NUM}_${qTok}_${mTok}_${formatDriveDateDDMMMYY(now)}-${formatDriveTimeHHMMSS(now)}.${ext}`;
     }
 
-    function showCenterAlert(title, message, isError = true) {
+    function showCenterAlert(title, message, isError = false) {
       const modal = document.getElementById("centerAlertModal");
       if (!modal) return;
-      document.getElementById("centerAlertTitle").textContent = title || "Alert";
+      document.getElementById("centerAlertTitle").textContent = title || "Notice";
       document.getElementById("centerAlertText").textContent = message || "";
       document.getElementById("centerAlertIcon").textContent = isError ? "!" : "✓";
       modal.classList.remove("hidden");
@@ -857,12 +800,9 @@ function handleSttButtonAction(e, contextTag) {
 
     const AUDIO_MODES = ["record", "stop", "play", "save"];
     const audioSlots = {};
-    let activeAudioSlotKey = null;
-    let expandedRecallRowIdx = null;
-    let activeRecallAudio = null;
-
     let tooltipHideTimer = null;
     let longPressTimer = null;
+
     function showUniversalTooltip(text, durationMs = 2400) {
       if (!text) return;
       const toast = document.getElementById("universalTooltipToast");
@@ -904,17 +844,15 @@ function handleSttButtonAction(e, contextTag) {
     }
     function resetAllAudioSlots() {
       Object.keys(audioSlots).forEach(k => { cleanupSlotRecorder(audioSlots[k]); stopSlotPreview(audioSlots[k]); delete audioSlots[k]; });
-      activeAudioSlotKey = null;
-      expandedRecallRowIdx = null;
     }
 
     function getAudioCycleMeta(mode, key) {
       switch (mode) {
-        case "record": return { icon: "●", cls: "audio-mode-record", tip: `[${key}] Tap to RECORD voice` };
-        case "stop": return { icon: "■", cls: "audio-mode-stop", tip: `[${key}] Tap to STOP recording` };
-        case "play": return { icon: "▶", cls: "audio-mode-play", tip: `[${key}] Tap to PLAY recording` };
-        case "save": return { icon: "☁", cls: "audio-mode-save", tip: `[${key}] Tap to SAVE recording to Drive` };
-        default: return { icon: "●", cls: "audio-mode-record", tip: `[${key}] Tap to RECORD voice` };
+        case "record": return { icon: "●", cls: "audio-mode-record", tip: `[${key}] Record` };
+        case "stop": return { icon: "■", cls: "audio-mode-stop", tip: `[${key}] Stop` };
+        case "play": return { icon: "▶", cls: "audio-mode-play", tip: `[${key}] Play` };
+        case "save": return { icon: "☁", cls: "audio-mode-save", tip: `[${key}] Save` };
+        default: return { icon: "●", cls: "audio-mode-record", tip: `[${key}] Record` };
       }
     }
     function setSlotAudioMode(key, nextMode) {
@@ -924,15 +862,9 @@ function handleSttButtonAction(e, contextTag) {
     }
 
     async function handleAudioCycleButton(contextTag = "q1") {
-      markAudioUsed(contextTag);
-      activeAudioSlotKey = contextTag;
       const slot = getAudioSlot(contextTag);
-
       if (slot.mode === "record") {
-        if (getUsedChances("REC", contextTag, currentMedium) >= MAX_CHANCES_PER_ITEM_LANG) {
-          showCenterAlert("3-Chance Limit Reached", `Max ${MAX_CHANCES_PER_ITEM_LANG} recording chances for ${contextTag.toUpperCase()}.`, false);
-          return;
-        }
+        if (getUsedChances("REC", contextTag, currentMedium) >= MAX_CHANCES_PER_ITEM_LANG) return;
         if (!consumeChance("REC", contextTag, currentMedium)) return;
         const started = await startSlotRecording(contextTag);
         if (started) setSlotAudioMode(contextTag, "stop");
@@ -1033,13 +965,8 @@ function handleSttButtonAction(e, contextTag) {
       }
     }
     function closeReportsAndLeaderboardModal() { document.getElementById("reportsLeaderboardModal")?.classList.add("hidden"); }
-    function handleCompletionBackdropClick(ev) { if (completionReportOpened && ev.target?.id === "completionModal") closeCompletionModal(); }
-    function closeCompletionModal() { completionReportOpened = false; document.getElementById("completionModal")?.classList.add("hidden"); }
 
-
-
-
-     function setMedium(m) {
+    function setMedium(m) {
       currentMedium = m === "TA" ? "TA" : "EN";
       document.getElementById("langEnBtn").className = currentMedium === "EN" ? "bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer" : "bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer";
       document.getElementById("langTaBtn").className = currentMedium === "TA" ? "bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer" : "bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer";
@@ -1057,7 +984,7 @@ function handleSttButtonAction(e, contextTag) {
 
     function speakText(txt, qNum = 0, explicitLang = null) {
       if (qNum >= 1 && qNum <= MAX_Q) {
-        markTtsUsed(qNum);
+        recalledTtsByQ[qNum] = txt;
         renderBoard();
       }
       if (!("speechSynthesis" in window)) return;
@@ -1085,7 +1012,6 @@ function handleSttButtonAction(e, contextTag) {
         if (t === "place") synth.triggerAttackRelease("C5", "16n");
         else if (t === "remove") synth.triggerAttackRelease("A4", "16n");
         else if (t === "success") synth.triggerAttackRelease(["C5", "E5", "G5", "C6"], "8n");
-        else if (t === "error") synth.triggerAttackRelease(["E4", "Eb4"], "8n");
       } catch (e) {}
     }
 
@@ -1109,7 +1035,6 @@ function handleSttButtonAction(e, contextTag) {
       if (autoAdvanceTimeout) clearTimeout(autoAdvanceTimeout);
       resetAllAudioSlots();
       resetMandatoryUsageTicks();
-      completionReportOpened = false;
       currentDay = dNum;
       levelCompleted = false;
       setMedium(getMediumForDay(dNum));
@@ -1130,7 +1055,7 @@ function handleSttButtonAction(e, contextTag) {
     }
 
     function startDay(dNum, savePrev) {
-      if (savePrev && currentDay !== dNum && !levelCompleted) syncSheet(false);
+      if (savePrev && currentDay !== dNum && !levelCompleted) syncSheet();
       setupDay(dNum);
     }
 
@@ -1149,18 +1074,16 @@ function handleSttButtonAction(e, contextTag) {
       renderBoard();
     }
 
-    function renderAudioControlsCell(tag, rowIdx, qNum) {
+    function renderAudioControlsCell(tag, qNum) {
       const slot = getAudioSlot(tag);
       const meta = getAudioCycleMeta(slot.mode, tag);
       const recLeft = Math.max(0, MAX_CHANCES_PER_ITEM_LANG - getUsedChances("REC", tag, currentMedium));
       const sttLeft = Math.max(0, MAX_CHANCES_PER_ITEM_LANG - getUsedChances("STT", tag, currentMedium));
-      const sttTick = sttUsedByQ[qNum] ? "✓" : "";
-      const auTick = audioUsedByQ[qNum] ? "✓" : "";
 
       return `
-        <button type="button" ${sttLeft <= 0 ? "disabled" : ""} onclick="handleSttButtonAction(event, '${tag}')" data-tip="${currentMedium} STT (${sttLeft}/3 left)" class="stt-cycle-btn">🎤${sttLeft}${sttTick}</button>
-        <button type="button" onclick="toggleSttRecallMode('${tag}')" data-tip="STT Recall toggle" class="toggle-pill-btn ${isSttRecallOn(tag) ? 'active-on' : 'active-off'}">↺</button>
-        <button type="button" ${(slot.mode === "record" && recLeft <= 0) ? "disabled" : ""} onclick="handleAudioCycleButton('${tag}')" data-tip="${meta.tip}" class="audio-cycle-btn ${meta.cls}">${meta.icon}${recLeft}${auTick}</button>
+        <button type="button" ${sttLeft <= 0 ? "disabled" : ""} onclick="handleSttButtonAction(event, '${tag}')" data-tip="${currentMedium} STT (${sttLeft}/3)" class="stt-cycle-btn">🎤${sttLeft}</button>
+        <button type="button" onclick="toggleSttRecallMode('${tag}')" data-tip="STT Recall" class="toggle-pill-btn ${isSttRecallOn(tag) ? 'active-on' : 'active-off'}">↺</button>
+        <button type="button" ${(slot.mode === "record" && recLeft <= 0) ? "disabled" : ""} onclick="handleAudioCycleButton('${tag}')" data-tip="${meta.tip}" class="audio-cycle-btn ${meta.cls}">${meta.icon}${recLeft}</button>
       `;
     }
 
@@ -1173,7 +1096,6 @@ function handleSttButtonAction(e, contextTag) {
         const qNum = idx + 1;
         const qKeyStr = `Q${qNum}`;
         const tag = currentMedium === "EN" ? `q${qNum}` : `a${qNum}`;
-        const ttsTick = ttsUsedByQ[qNum] ? "✓" : "";
 
         const fracHTML = `<span class="frac"><span class="frac-num">${row.num}</span><span class="frac-den">${row.den}</span></span>`;
         let questionHTML = "";
@@ -1182,24 +1104,23 @@ function handleSttButtonAction(e, contextTag) {
             ? `<span class="font-extrabold text-sky-900 mr-1.5">${row.roman}</span> <span>₹${row.amount} இல் ${fracHTML} பகுதி = _________</span>`
             : `<span class="font-extrabold text-sky-900 mr-1.5">${row.roman}</span> <span>${fracHTML} of ₹${row.amount} = _________</span>`;
         } else {
-          const coinsHTML = renderCoinsHTML(row.promptCoins);
           questionHTML = currentMedium === "TA"
-            ? `<span class="font-extrabold text-sky-900 mr-1.5">${row.roman}</span> <span class="inline-flex items-center gap-1.5 flex-wrap">${coinsHTML} <span>-இதில் ${fracHTML} பகுதி = _________</span></span>`
-            : `<span class="font-extrabold text-sky-900 mr-1.5">${row.roman}</span> <span class="inline-flex items-center gap-1.5 flex-wrap"><span>${fracHTML} of</span> ${coinsHTML} <span>= _________</span></span>`;
+            ? `<span class="font-extrabold text-sky-900 mr-1.5">${row.roman}</span> <span class="inline-flex items-center gap-1.5 flex-wrap">${renderCoinsHTML(row.promptCoins)} <span>-இதில் ${fracHTML} பகுதி = _________</span></span>`
+            : `<span class="font-extrabold text-sky-900 mr-1.5">${row.roman}</span> <span class="inline-flex items-center gap-1.5 flex-wrap"><span>${fracHTML} of</span> ${renderCoinsHTML(row.promptCoins)} <span>= _________</span></span>`;
         }
 
         const optionsHTML = row.options.map((opt, oIdx) => {
           const isSelected = selectedAnswers[idx] === oIdx;
-          let stateCls = "";
-          if (levelCompleted && oIdx === row.correctIndex) stateCls = "correct";
-          else if (isSelected) stateCls = "selected";
+          const showCorrectTick = oIdx === row.correctIndex && (levelCompleted || isSelected) && opt.isCorrect;
+          const cls = showCorrectTick ? "correct" : (isSelected ? "selected" : "");
 
           return `
             <button type="button" ${levelCompleted ? "disabled" : ""} onclick="selectMcqOption(${idx}, ${oIdx})"
               data-tip="Option ${optLabels[oIdx]}: ₹${opt.val}"
-              class="mcq-option-btn ${stateCls}">
+              class="mcq-option-btn ${cls}">
               <span class="font-extrabold text-xs text-slate-800">${optLabels[oIdx]}</span>
               ${renderCoinsHTML(opt.coins)}
+              ${showCorrectTick ? `<span class="text-emerald-700 font-black text-xs">✓</span>` : ""}
             </button>
           `;
         }).join("");
@@ -1209,26 +1130,29 @@ function handleSttButtonAction(e, contextTag) {
           : `What is ${row.num} by ${row.den} of ${row.amount} rupees?`;
         const ttsLangArg = currentMedium === "TA" ? "ta-IN" : "en-IN";
 
-        const latestStt = savedSttRecords.filter(s => s.questionId === qKeyStr && s.medium === currentMedium).slice(-1)[0];
-        const liveSttText = latestStt ? latestStt.wordsText : "";
+        const latestStt = isSttRecallOn(tag)
+          ? savedSttRecords.filter(s => s.questionId === qKeyStr && s.medium === currentMedium).slice(-1)[0]
+          : null;
+        const recalledTtsText = recalledTtsByQ[qNum] || "";
 
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td class="w-[34%]">
+          <td>
             <div class="flex items-center justify-between gap-1.5 flex-wrap">
               <div class="font-bold text-slate-900 text-[13px] leading-snug">${questionHTML}</div>
-              ${liveSttText ? `<span class="text-[11px] font-extrabold text-sky-900 bg-sky-50 border border-sky-300 rounded px-1.5 py-0.5">🎤 "${liveSttText}"</span>` : ""}
+              ${recalledTtsText ? `<span class="text-[10.5px] font-extrabold text-emerald-900 bg-emerald-50 border border-emerald-300 rounded px-1.5 py-0.5">🔊 ${recalledTtsText}</span>` : ""}
+              ${latestStt ? `<span class="text-[10.5px] font-extrabold text-sky-900 bg-sky-50 border border-sky-300 rounded px-1.5 py-0.5">🎤 "${latestStt.wordsText}"</span>` : ""}
             </div>
           </td>
-          <td class="w-[48%]">
+          <td>
             <div id="opt-group-${idx}" class="flex flex-wrap items-center gap-1.5">
               ${optionsHTML}
             </div>
           </td>
-          <td class="w-[18%] text-right">
-            <div class="inline-flex items-center justify-end gap-0.5">
-              <button type="button" onclick="speakText('${ttsSpeakArg}', ${qNum}, '${ttsLangArg}')" data-tip="Listen to Q${qNum}" class="tts-btn">🔊${ttsTick}</button>
-              ${renderAudioControlsCell(tag, idx, qNum)}
+          <td class="media-action-cell text-right">
+            <div class="inline-flex items-center justify-end gap-0.5 w-auto">
+              <button type="button" onclick="speakText('${ttsSpeakArg}', ${qNum}, '${ttsLangArg}')" data-tip="Listen to Q${qNum}" class="tts-btn">🔊</button>
+              ${renderAudioControlsCell(tag, qNum)}
             </div>
           </td>
         `;
@@ -1240,7 +1164,6 @@ function handleSttButtonAction(e, contextTag) {
       const b = document.getElementById("feedbackBanner");
       const cls = {
         success: "bg-emerald-100 text-emerald-900 border-emerald-300",
-        error: "bg-rose-100 text-rose-900 border-rose-300",
         warning: "bg-amber-100 text-amber-900 border-amber-300"
       };
       b.className = `mt-2 rounded-xl px-3.5 py-2 text-center font-bold text-xs sm:text-sm border ${cls[type] || cls.warning}`;
@@ -1248,36 +1171,31 @@ function handleSttButtonAction(e, contextTag) {
       b.classList.remove("hidden");
     }
 
+    async function ensureFullScreenForCapture() {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        try {
+          await document.documentElement.requestFullscreen();
+          await new Promise(r => setTimeout(r, 250));
+        } catch (e) {}
+      }
+    }
+
     async function checkAnswers() {
       if (levelCompleted) return;
       if (selectedAnswers.includes(null)) {
-        playSound("error");
-        showCenterAlert("Submission Error", `Please select an option in all ${MAX_Q} questions before submitting.`, true);
-        return;
-      }
-      const missingTools = getMissingUsageRequirements();
-      if (missingTools.length > 0) {
-        playSound("error");
-        showCenterAlert("Activity Check Required", `Please use Coin Helper, TTS, STT, and Audio recording on all ${MAX_Q} questions first. Missing: ${missingTools.join(" • ")}`, true);
+        showCenterAlert("100% Score Required", `Please select an answer for all ${MAX_Q} questions to submit.`, false);
         return;
       }
 
       let c = 0;
       currentRows.forEach((r, idx) => {
-        const chosen = selectedAnswers[idx];
-        const btns = document.querySelectorAll(`#opt-group-${idx} .mcq-option-btn`);
-        btns.forEach(b => b.classList.remove("correct", "incorrect"));
-        if (chosen === r.correctIndex) {
-          c++;
-          btns[chosen]?.classList.add("correct");
-        } else {
-          btns[chosen]?.classList.add("incorrect");
-        }
+        if (selectedAnswers[idx] === r.correctIndex) c++;
       });
 
+      renderBoard();
+
       if (c < MAX_Q) {
-        playSound("error");
-        showCenterAlert("Submission Error", `Score: ${c}/${MAX_Q}. Please answer all ${MAX_Q} questions 100% correctly to submit.`, true);
+        showCenterAlert("100% Score Required", `Current score: ${c}/${MAX_Q}. All ${MAX_Q} answers must be correct (100%) to submit.`, false);
         return;
       }
 
@@ -1288,9 +1206,11 @@ function handleSttButtonAction(e, contextTag) {
 
       document.getElementById("checkBtn").classList.add("hidden");
       document.getElementById("clearBtn").classList.add("hidden");
-      recallAllSttTextsOnScreen();
+
+      recallAllTtsTextsOnScreen();
+      await ensureFullScreenForCapture();
       await captureFinishedGameScreenWithoutPrompt();
-      syncSheet(false);
+      syncSheet();
 
       playSound("success");
       showBanner(`${LEVEL_TAG} Day ${currentDay}/3 submitted with 100% (${c}/${MAX_Q})!`, "success");
@@ -1346,9 +1266,8 @@ function handleSttButtonAction(e, contextTag) {
     }
 
     function toggleSpeechToText(contextTag = "q1") {
-      markSttUsed(contextTag);
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { showCenterAlert("STT Unavailable", "Speech-to-Text is not supported in this browser.", true); return; }
+      if (!SR) { showCenterAlert("STT Unavailable", "Speech-to-Text is not supported in this browser.", false); return; }
       if (!consumeChance("STT", contextTag, currentMedium)) return;
       const usedNow = getUsedChances("STT", contextTag, currentMedium);
       renderBoard();
@@ -1448,6 +1367,5 @@ function handleSttButtonAction(e, contextTag) {
     });
   </script>
 </body>
-</html>          
-
-    
+</html>
+```[cite: 1]
