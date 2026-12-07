@@ -229,7 +229,7 @@
           Panchayat Union Primary School, Anjalam Melur &bull; <span class="text-emerald-400">AMelur-LMS-26-27T2</span>
         </h1>
         <p class="text-[11px] text-slate-400 font-semibold">
-          6 Games x 8+ Levels/Week &bull; Active: M514 (8 Levels)
+          6 Games x 8+ Levels/Week &bull; Active: M514, MQ52
         </p>
       </div>
     </div>
@@ -289,7 +289,7 @@
               6 Weekly Games &times; Minimum 8 Levels Each (48 Weekly Levels &bull; 3 Days/Level = 144 Days)
             </span>
             <span class="text-[11px] font-mono text-slate-300">
-              Available Now: <strong class="text-emerald-300">M514 (L1–L8)</strong>
+              Available Now: <strong class="text-emerald-300">M514 (L1–L8) • MQ52 (L1)</strong>
             </span>
           </div>
           <div id="weeklySixGamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2"></div>
@@ -414,9 +414,7 @@
 
     </section>
 
-
-
-<!-- ==================== TAB 2: VIEW REPORTS & LEADERBOARD (FULL SCREEN) ==================== -->
+    <!-- ==================== TAB 2: VIEW REPORTS & LEADERBOARD (FULL SCREEN) ==================== -->
     <section id="reportsView" class="hidden fixed inset-0 z-40 bg-slate-950 overflow-y-auto p-3 sm:p-5 space-y-3">
       <div class="panel-box p-3 sm:p-4 max-w-[1600px] mx-auto">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -432,6 +430,7 @@
             <select id="reportGameFilter" onchange="renderReportsTab()" class="lms-select !w-auto text-xs">
               <option value="ALL">All Listed Codes</option>
               <option value="M514">M514 (8 Levels)</option>
+              <option value="MQ52">MQ52 (Fractions of Coins)</option>
               <option value="E529">E529</option>
             </select>
             <button type="button" onclick="fetchDashboardFromServer(true)"
@@ -699,13 +698,13 @@
       },
       {
         slot: "W1-G2",
-        code: "E529",
-        title: "Passage & Word Craft",
+        code: "MQ52",
+        title: "Fractions of Coins",
         std: 5,
-        subject: "English",
-        levelsCount: 8,
-        active: false,
-        targetFile: "26-27_T2_S5_E529_L{lvl}.html"
+        subject: "Mathematics",
+        levelsCount: 1,
+        active: true,
+        targetFile: "26-27_T2_S5_MQ52_L{lvl}.html"
       },
       {
         slot: "W1-G3",
@@ -749,11 +748,11 @@
       }
     ];
 
-    const ACTIVE_GAME_CODES = new Set(["M514"]);
+    const ACTIVE_GAME_CODES = new Set(["M514", "MQ52"]);
 
     const GAME_META = {
       M514: { code: "M514", title: "Term-2 Maths & Story", std: 5, subject: "Mathematics", levels: 8 },
-      E529: { code: "E529", title: "Passage & Word Craft", std: 5, subject: "English", levels: 8 },
+      MQ52: { code: "MQ52", title: "Fractions of Coins", std: 5, subject: "Mathematics", levels: 1 },
       M515: { code: "M515", title: "Measurements & Fractions", std: 5, subject: "Mathematics", levels: 8 },
       E530: { code: "E530", title: "Reading & Grammar", std: 5, subject: "English", levels: 8 },
       S515: { code: "S515", title: "Science Activity", std: 5, subject: "Science", levels: 8 },
@@ -1022,7 +1021,7 @@
             <div class="flex items-center justify-between gap-1 mb-1">
               <span class="font-mono font-black text-xs text-white">${g.code}</span>
               <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded border ${badgeClass}">
-                ${g.active ? `${g.levelsCount} Levels` : "Planned"}
+                ${g.active ? `${g.levelsCount} Level${g.levelsCount > 1 ? "s" : ""}` : "Planned"}
               </span>
             </div>
             <div class="text-xs font-bold text-slate-200 truncate">${g.title}</div>
@@ -1038,7 +1037,7 @@
       state.selectedGameCode = clean;
       const meta = GAME_META[clean] || { code: clean, title: clean, std: 5, levels: MIN_LEVELS_PER_GAME };
       document.getElementById("selectedGameLabel").textContent =
-        `${clean} (${meta.levels} Levels • Std-${meta.std} ${meta.title})`;
+        `${clean} (${meta.levels} Level${meta.levels > 1 ? "s" : ""} • Std-${meta.std} ${meta.title})`;
       renderWeeklySixGamesStrip();
       renderTable1Tables();
       renderShortCodeGrids();
@@ -1098,12 +1097,24 @@
       }).join("");
 
       mBody.innerHTML = plan.monthlyTerm2.map(row => {
-        const tds = row.cells.map(code => {
+        const tds = row.cells.map(rawCell => {
+          const code = rawCell.replace(/\([^)]*\)/g, "").replace(/\*$/g, "").trim();
           const isAllowed = ALLOWED_CODES_SET.has(code);
           const isActive = isAllowed && ACTIVE_GAME_CODES.has(code);
-          const cls = isActive ? "code-cell-ready" : "code-cell-locked";
+          const isSel = state.selectedGameCode === code;
+          const cls = isSel
+            ? "code-cell-selected"
+            : isActive
+              ? "code-cell-ready"
+              : "code-cell-locked";
           return `
-            <td class="${cls}"><span class="font-mono text-[11px]">${code}</span></td>
+            <td class="${cls}">
+              <label class="inline-flex items-center gap-1 ${isActive ? "cursor-pointer" : "cursor-not-allowed"}">
+                <input type="checkbox" class="game-chk" ${isSel ? "checked" : ""} ${isActive ? "" : "disabled"}
+                  onchange="onGameCheckboxToggle('${code}', this.checked)" />
+                <span class="font-mono font-bold text-[11px]">${rawCell}</span>
+              </label>
+            </td>
           `;
         }).join("");
         return `<tr><td class="subj-cell">${row.subj}</td>${tds}</tr>`;
@@ -1204,7 +1215,7 @@
       const shortCode = formatId4(state.selectedShortCode || "5B15");
       const gameCode = state.selectedGameCode || "M514";
       const meta = GAME_META[gameCode] || { levels: MIN_LEVELS_PER_GAME };
-      const maxLvl = Math.max(MIN_LEVELS_PER_GAME, Number(meta.levels || MIN_LEVELS_PER_GAME));
+      const maxLvl = Math.max(1, Number(meta.levels || MIN_LEVELS_PER_GAME));
 
       document.getElementById("preStatusShortCode").textContent = shortCode;
       document.getElementById("preStatusGameCode").textContent = gameCode;
@@ -1281,7 +1292,7 @@
       const shortCode = formatId4(state.selectedShortCode);
       const gameCode = state.selectedGameCode;
       const meta = GAME_META[gameCode] || { levels: MIN_LEVELS_PER_GAME };
-      const maxLvl = Math.max(MIN_LEVELS_PER_GAME, Number(meta.levels || MIN_LEVELS_PER_GAME));
+      const maxLvl = Math.max(1, Number(meta.levels || MIN_LEVELS_PER_GAME));
 
       let firstChoosable = null;
       const optionsHtml = [];
@@ -1851,5 +1862,3 @@
   </script>
 </body>
 </html>
-
-    
