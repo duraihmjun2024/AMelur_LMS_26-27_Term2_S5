@@ -1771,7 +1771,7 @@
         sheetId: SHEET_ID
       });
 
-      const targetFile = `26-27_T2_S5_${gameCode}_L${levelNum}.html?${params.toString()}`;
+      const targetFile = `26-27_T2_S5_${gameCode}_L${String(levelNum).padStart(2, "0")}.html?${params.toString()}`;
       window.location.href = targetFile;
     }
 
