@@ -221,7 +221,7 @@
     </div>
 
     <div class="instruction-marquee-box" data-tip="How to play scrolling instructions">
-      <div class="instruction-marquee-track" id="howToPlayScrollingTrack">விளையாடும் முறை: நாணயப் பலகையில் சரியான நாணயங்களைத் தேர்ந்தெடுத்த பிறகே விடைகள் காட்டப்படும்; சரியான விடையைத் தேர்ந்தெடுத்து 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்.</div>
+      <div class="instruction-marquee-track" id="howToPlayScrollingTrack">விளையாடும் முறை: நாணயப் பலகையில் சரியான நாணயங்களைத் தேர்ந்தெடுத்து OK அழுத்திய பிறகே விடைகள் காட்டப்படும்; சரியான விடையைத் தேர்ந்தெடுத்து 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்.</div>
     </div>
 
     <div class="flex items-center gap-1 shrink-0">
@@ -253,7 +253,7 @@
 
       <div class="option-bank px-2.5 py-2 mt-2">
         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-orange-900/90 tracking-wide px-0.5">
-          <span id="coinLegendText">Indian Coins: ₹1 (Silver) • ₹2 (Silver) • ₹5 (Gold) • ₹10 (Bimetallic) • Select matching coins in Coin Helper to reveal answers</span>
+          <span id="coinLegendText">Indian Coins: ₹1 (Silver) • ₹2 (Silver) • ₹5 (Gold) • ₹10 (Bimetallic) • Select matching coins in Coin Helper and click OK to reveal answers</span>
           <span id="liveStatusReadout" data-tip="Live voice, recording, and recall status" class="font-semibold text-slate-800">Ready</span>
         </div>
       </div>
@@ -380,12 +380,12 @@
     const MEDIUM_TEXT = {
       EN: {
         title: "Choose the correct answer (5 × 1 = 5)",
-        howToPlay: "How to play: Select matching coins in Coin Helper to reveal answers, pick the right coin option, and submit with 100% score.",
+        howToPlay: "How to play: Select matching coins in Coin Helper and click OK to reveal answers, pick the right coin option, and submit with 100% score.",
         labels: ["A)", "B)", "C)", "D)"]
       },
       TA: {
         title: "சரியான விடையைத் தேர்ந்தெடு (5 × 1 = 5)",
-        howToPlay: "விளையாடும் முறை: நாணயப் பலகையில் சரியான நாணயங்களைத் தேர்ந்தெடுத்த பிறகே விடைகள் காட்டப்படும்; சரியான விடையைத் தேர்ந்தெடுத்து 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்.",
+        howToPlay: "விளையாடும் முறை: நாணயப் பலகையில் சரியான நாணயங்களைத் தேர்ந்தெடுத்து OK அழுத்திய பிறகே விடைகள் காட்டப்படும்; சரியான விடையைத் தேர்ந்தெடுத்து 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்.",
         labels: ["அ)", "ஆ)", "இ)", "ஈ)"]
       }
     };
@@ -558,7 +558,6 @@
           helperFractionDen = row.den;
         }
         chosenHelperCoins = [];
-        verifySelectedHelperQuestion();
         renderCoinHelper();
         renderBoard();
       }
@@ -567,14 +566,12 @@
     function setHelperFraction(num, den) {
       helperFractionNum = num;
       helperFractionDen = den;
-      verifySelectedHelperQuestion();
       renderCoinHelper();
       renderBoard();
     }
 
     function setHelperTotal(val) {
       helperTotalRupees = Number(val) || 4;
-      verifySelectedHelperQuestion();
       renderCoinHelper();
       renderBoard();
     }
@@ -582,47 +579,46 @@
     function addHelperCoin(coinVal) {
       if (chosenHelperCoins.length >= 12) return;
       chosenHelperCoins.push(Number(coinVal));
-      verifySelectedHelperQuestion();
       renderCoinHelper();
-      renderBoard();
     }
 
     function removeHelperCoinAt(idx) {
       chosenHelperCoins.splice(idx, 1);
-      verifySelectedHelperQuestion();
       renderCoinHelper();
-      renderBoard();
     }
 
     function clearHelperCoins() {
       chosenHelperCoins = [];
-      verifySelectedHelperQuestion();
       renderCoinHelper();
-      renderBoard();
     }
 
-    function verifySelectedHelperQuestion() {
-      const targetVal = (helperTotalRupees * helperFractionNum) / helperFractionDen;
-      const chosenSum = chosenHelperCoins.reduce((a, b) => a + b, 0);
-      if (selectedHelperQuestionIdx === null) return;
+    function confirmHelperCoinsOk() {
+      if (selectedHelperQuestionIdx === null) {
+        showCenterAlert("Select Question First", "Please tick Q1–Q5 in the Coin Helper bar, choose the matching coins, and then click OK.", false);
+        return;
+      }
       const qNum = selectedHelperQuestionIdx + 1;
       const row = currentRows[selectedHelperQuestionIdx];
+      const targetVal = (helperTotalRupees * helperFractionNum) / helperFractionDen;
+      const chosenSum = chosenHelperCoins.reduce((a, b) => a + b, 0);
+
       if (row && Math.abs(targetVal - row.ansVal) < 0.01 && chosenSum === targetVal && chosenHelperCoins.length > 0) {
         helperQuestionCheckedRight[qNum] = true;
-        setStatusReadout(`Q${qNum} coins match ₹${targetVal} ✓ (Answer revealed)`);
+        playSound("place");
+        setStatusReadout(`Q${qNum} coins confirmed (₹${chosenSum}) ✓ — Answers revealed`);
       } else {
         helperQuestionCheckedRight[qNum] = false;
+        playSound("remove");
+        showCenterAlert("Check Coins", `Selected coins total ₹${chosenSum}. Please select the exact coins for Q${qNum} and click OK.`, false);
       }
+      renderCoinHelper();
+      renderBoard();
     }
 
     function renderCoinHelper() {
       const container = document.getElementById("coinHelperContainer");
       if (!container) return;
-      const targetVal = (helperTotalRupees * helperFractionNum) / helperFractionDen;
-      const isWhole = Number.isInteger(targetVal);
-      const targetText = isWhole ? `₹${targetVal}` : `₹${targetVal.toFixed(2)}`;
       const chosenSum = chosenHelperCoins.reduce((a, b) => a + b, 0);
-      const isMatch = isWhole && chosenSum === targetVal && chosenHelperCoins.length > 0;
 
       const totals = [2, 4, 6, 8, 10, 12, 16, 20];
       const totalBtns = totals.map(t =>
@@ -670,11 +666,12 @@
             </div>
             <div class="flex items-center gap-1.5 flex-wrap">
               <div class="bg-slate-800 border border-slate-700 text-white px-2 py-1 rounded-md text-[11.5px] font-extrabold flex items-center gap-1.5 flex-wrap">
-                <span>${helperFractionNum}/${helperFractionDen} of ₹${helperTotalRupees} = <span class="text-amber-300">${targetText}</span></span>
+                <span>${helperFractionNum}/${helperFractionDen} of ₹${helperTotalRupees}</span>
                 <span class="text-slate-400">|</span>
                 <span class="inline-flex items-center gap-1 flex-wrap">${chosenCoinsHTML}</span>
-                <span class="text-emerald-300 font-mono">= ₹${chosenSum}${isMatch ? " ✓" : ""}</span>
-                <button type="button" onclick="clearHelperCoins()" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-[10px] text-slate-200 cursor-pointer">✕</button>
+                <span class="text-sky-300 font-mono">= ₹${chosenSum}</span>
+                <button type="button" onclick="confirmHelperCoinsOk()" data-tip="Confirm chosen coins" class="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[10.5px] font-black cursor-pointer">OK</button>
+                <button type="button" onclick="clearHelperCoins()" data-tip="Clear chosen coins" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-[10px] text-slate-200 cursor-pointer">✕</button>
               </div>
               <span class="inline-flex items-center gap-1">${checkboxesHTML}</span>
             </div>
@@ -1103,7 +1100,7 @@
       if (levelCompleted) return;
       const qNum = qIdx + 1;
       if (!helperQuestionCheckedRight[qNum]) {
-        showCenterAlert("Coin Helper Required", `Please tick Q${qNum} in the Coin Helper bar and select coins matching its answer first to reveal & select answers.`, false);
+        showCenterAlert("Coin Helper Confirmation Required", `Please tick Q${qNum} in the Coin Helper bar, choose the matching coins, and click OK first to reveal & select answers.`, false);
         return;
       }
       selectedAnswers[qIdx] = optIdx;
@@ -1157,7 +1154,7 @@
 
           return `
             <button type="button" ${levelCompleted ? "disabled" : ""} onclick="selectMcqOption(${idx}, ${oIdx})"
-              data-tip="${isAnswerUnlocked ? `Option ${optLabels[oIdx]}: ₹${opt.val}` : `Tick Q${qNum} in Coin Helper & match coins to reveal`}"
+              data-tip="${isAnswerUnlocked ? `Option ${optLabels[oIdx]}: ₹${opt.val}` : `Tick Q${qNum} in Coin Helper, choose coins & click OK to reveal`}"
               class="mcq-option-btn ${cls}">
               <span class="font-extrabold text-xs text-slate-800">${optLabels[oIdx]}</span>
               ${optionContent}
@@ -1223,7 +1220,7 @@
     async function checkAnswers() {
       if (levelCompleted) return;
       if (selectedAnswers.includes(null)) {
-        showCenterAlert("100% Score Required", `Please reveal via Coin Helper and select an answer for all ${MAX_Q} questions to submit.`, false);
+        showCenterAlert("100% Score Required", `Please confirm coins with OK in Coin Helper and select an answer for all ${MAX_Q} questions to submit.`, false);
         return;
       }
 
