@@ -5,6 +5,8 @@ const TAB_USER_DATA = "UserData";
 const TAB_GAME_DATA = "GameData";
 const TAB_MEDIA_LOGS = "MediaLogs";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTHS_LOWER = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+const ADMIN_SHORT_CODE = "5B15";
 const MIN_LEVELS_PER_GAME = 8;
 const DAYS_PER_LEVEL = 3;
 
@@ -37,6 +39,15 @@ function getNowTimeHHMMSS(d) {
   return [dt.getHours(), dt.getMinutes(), dt.getSeconds()].map(n => String(n).padStart(2, "0")).join(":");
 }
 
+function normalizeMonthCase(ddmmmyy) {
+  const s = String(ddmmmyy || "").trim();
+  const m = s.match(/^(\d{2})([A-Za-z]{3})(\d{2})$/);
+  if (!m) return s;
+  const idx = MONTHS_LOWER.indexOf(m[2].toLowerCase());
+  const mon = idx >= 0 ? MONTHS[idx] : (m[2].charAt(0).toUpperCase() + m[2].slice(1).toLowerCase());
+  return `${m[1]}${mon}${m[3]}`;
+}
+
 function normalizeDobForMatch(val, tz) {
   const timeZone = tz || "Asia/Kolkata";
   if (val instanceof Date && !isNaN(val.getTime())) return Utilities.formatDate(val, timeZone, "dd/MM/yyyy");
@@ -48,7 +59,7 @@ function normalizeDobForMatch(val, tz) {
 
   m = s.match(/^(\d{1,2})[\/\-\s\.]([A-Za-z]{3,})[\/\-\s\.](\d{4})$/);
   if (m) {
-    const idx = MONTHS.indexOf(m[2].slice(0, 3).toUpperCase());
+    const idx = MONTHS_LOWER.indexOf(m[2].slice(0, 3).toLowerCase());
     if (idx >= 0) return `${String(m[1]).padStart(2, "0")}/${String(idx + 1).padStart(2, "0")}/${m[3]}`;
   }
 
@@ -102,13 +113,13 @@ function verifyStudentEmisAndDob(ss, inputEmis, inputDob, inputStd) {
 function formatShortDateCell(val, fallback) {
   if (val instanceof Date && !isNaN(val.getTime())) return getTodayDDMMMYY(val);
   const s = String(val || "").trim();
-  if (/^\d{2}[A-Z]{3}\d{2}$/i.test(s)) return s.toUpperCase();
+  if (/^\d{2}[A-Za-z]{3}\d{2}$/.test(s)) return normalizeMonthCase(s);
   if (s) {
     const dt = new Date(s);
     if (!isNaN(dt.getTime())) return getTodayDDMMMYY(dt);
-    return s.slice(0, 9);
+    return normalizeMonthCase(s.slice(0, 9));
   }
-  return fallback || getTodayDDMMMYY();
+  return fallback ? normalizeMonthCase(fallback) : getTodayDDMMMYY();
 }
 
 function formatShortTimeCell(val) {
@@ -144,7 +155,7 @@ function normalizeStuId15(rawStuId, fallbackShortCode) {
   const cleaned = sanitizeToken(rawStuId, "");
   if (cleaned.length >= 15) return cleaned.slice(0, 15);
   if (cleaned.length > 0) return cleaned.padEnd(15, "0");
-  return sanitizeToken(fallbackShortCode, "5B15").slice(0, 4).padEnd(4, "0").padEnd(15, "0");
+  return sanitizeToken(fallbackShortCode, ADMIN_SHORT_CODE).slice(0, 4).padEnd(4, "0").padEnd(15, "0");
 }
 
 function normalizeMediaTag(mediaType, ext) {
@@ -183,7 +194,7 @@ function buildMediaDriveFilename(gameCode, shortCode, levelId, questionId, ddmmm
   const qToken = qRaw ? (qRaw.charAt(0) === "Q" ? qRaw : "Q" + qRaw) : "Q1";
   const cleanExt = String(ext || "png").trim().toLowerCase().replace(/^\./, "");
   const mToken = normalizeMediaTag(mediaType, cleanExt);
-  const dStr = String(ddmmmyy || getTodayDDMMMYY()).trim().toUpperCase();
+  const dStr = normalizeMonthCase(String(ddmmmyy || getTodayDDMMMYY()).trim());
   const tStr = formatCompactHHMMSS(hhmmss);
   return `${gCode}_${sCode}_${lToken}_${qToken}_${mToken}_${dStr}-${tStr}.${cleanExt}`;
 }
@@ -243,7 +254,7 @@ function jsonResponse(obj) {
 
 function appendMediaLog_(mediaSh, row) {
   mediaSh.appendRow([
-    row.date, row.time, row.shortCode, row.stuId15, row.studentName, row.gameCode,
+    normalizeMonthCase(row.date), row.time, row.shortCode, row.stuId15, row.studentName, row.gameCode,
     row.levelNum, row.dayNum, row.questionId, row.kind, row.mediaType, row.medium,
     row.chance, row.wordsText || "", row.rawText || "",
     row.file ? row.file.fileName : (row.fileName || ""),
@@ -269,6 +280,7 @@ function doGet(e) {
     if (action === "ping") {
       return jsonResponse({
         ok: true, status: "online", sheetId: SHEET_ID, driveFolderId: DRIVE_FOLDER_ID,
+        adminShortCode: ADMIN_SHORT_CODE,
         minLevelsPerGame: MIN_LEVELS_PER_GAME, daysPerLevel: DAYS_PER_LEVEL
       });
     }
@@ -283,13 +295,13 @@ function doGet(e) {
     const filterGameCode = String(p.gameCode || p.game || "").trim().toUpperCase().slice(0, 6);
     const filterLevel = p.level ? parseLevelNumber(p.level, "") : 0;
 
-    if (action === "getSTTLogs" || action === "getRecordings" || action === "getScreenshots") {
-      const mediaSh = getOrCreateSheet(ss, TAB_MEDIA_LOGS, MEDIA_HEADERS);
-      const rows = mediaSh.getDataRange().getValues();
-      const items = [];
+    const mediaSh = getOrCreateSheet(ss, TAB_MEDIA_LOGS, MEDIA_HEADERS);
+    const mediaRows = mediaSh.getDataRange().getValues();
 
-      for (let i = 1; i < rows.length; i++) {
-        const r = rows[i];
+    if (action === "getSTTLogs" || action === "getRecordings" || action === "getScreenshots") {
+      const items = [];
+      for (let i = 1; i < mediaRows.length; i++) {
+        const r = mediaRows[i];
         const kind = String(r[9] || "").trim().toUpperCase();
         if (action === "getSTTLogs" && kind !== "STT") continue;
         if (action === "getRecordings" && kind !== "AUDIO") continue;
@@ -344,6 +356,31 @@ function doGet(e) {
       return jsonResponse({ ok: true, shortCode: filterShortCode, stuId: filterStuId, gameCode: filterGameCode, [key]: items });
     }
 
+    const screenshotsByStudent = {};
+    for (let i = 1; i < mediaRows.length; i++) {
+      const r = mediaRows[i];
+      if (String(r[9] || "").trim().toUpperCase() !== "SCREENSHOT") continue;
+      const rCode = String(r[2] || "").trim().toUpperCase().slice(0, 4);
+      const rGameNorm = normalizeGameKey(r[5]);
+      const rLvl = parseLevelNumber(r[6], "");
+      const rDay = parseDayNumber(r[7], "");
+      const viewUrl = String(r[17] || "").trim();
+      const fileId = String(r[16] || "").trim();
+      const link = viewUrl || (fileId ? `https://drive.google.com/file/d/${fileId}/view` : "");
+      if (!rCode || !rGameNorm || !link) continue;
+
+      const ldKey = `L${rLvl}-D${rDay}`;
+      if (!screenshotsByStudent[rCode]) screenshotsByStudent[rCode] = {};
+      if (!screenshotsByStudent[rCode][rGameNorm]) screenshotsByStudent[rCode][rGameNorm] = {};
+      screenshotsByStudent[rCode][rGameNorm][ldKey] = {
+        viewUrl: link,
+        previewUrl: String(r[18] || "").trim() || (fileId ? `https://drive.google.com/uc?export=view&id=${fileId}` : link),
+        fileName: String(r[15] || "").trim(),
+        date: formatShortDateCell(r[0], ""),
+        time: formatShortTimeCell(r[1])
+      };
+    }
+
     const gameSh = getOrCreateSheet(ss, TAB_GAME_DATA, GAME_HEADERS);
     const rows = gameSh.getDataRange().getValues();
     const records = [];
@@ -366,6 +403,9 @@ function doGet(e) {
       const scoreVal = Number(r[11] || 0);
       const maxScoreVal = Number(r[12] || 0);
       const pct = maxScoreVal > 0 ? Math.round((scoreVal / maxScoreVal) * 100) : 0;
+      const gNorm = normalizeGameKey(rGameRaw);
+      const ldKey = `L${lvlNum}-D${dayNum}`;
+      const shotObj = (screenshotsByStudent[rCode] && screenshotsByStudent[rCode][gNorm] && screenshotsByStudent[rCode][gNorm][ldKey]) || null;
 
       records.push({
         date: dateStr, time: timeStr, shortCode: rCode, studentName: String(r[3] || "").trim(),
@@ -377,31 +417,34 @@ function doGet(e) {
         whatsapp: String(r[16] || "").trim(), dbStuId: rDbStuId, stuId: rDbStuId,
         userType: String(r[18] || "Student").trim(), std: String(r[19] || "").trim(),
         place: String(r[20] || "").trim(), state: String(r[21] || "").trim(),
-        country: String(r[22] || "").trim(), pinCode: String(r[23] || "").trim()
+        country: String(r[22] || "").trim(), pinCode: String(r[23] || "").trim(),
+        screenshotUrl: shotObj ? shotObj.viewUrl : ""
       });
 
-      const gNorm = normalizeGameKey(rGameRaw);
-      const ldKey = `L${lvlNum}-D${dayNum}`;
       if (!dayHistoryByStudent[rCode]) dayHistoryByStudent[rCode] = {};
       if (!dayHistoryByStudent[rCode][gNorm]) dayHistoryByStudent[rCode][gNorm] = {};
       if (!dayHistoryByStudent[rCode][gNorm][ldKey]) dayHistoryByStudent[rCode][gNorm][ldKey] = [];
       if (dayHistoryByStudent[rCode][gNorm][ldKey].length < 3) {
         dayHistoryByStudent[rCode][gNorm][ldKey].push({
           subIndex: dayHistoryByStudent[rCode][gNorm][ldKey].length + 1,
-          date: dateStr, time: timeStr, usedTime: usedTimeStr
+          date: dateStr, time: timeStr, usedTime: usedTimeStr,
+          screenshotUrl: shotObj ? shotObj.viewUrl : "",
+          screenshotName: shotObj ? shotObj.fileName : ""
         });
       }
     }
 
     return jsonResponse({
-      ok: true, minLevelsPerGame: MIN_LEVELS_PER_GAME, daysPerLevel: DAYS_PER_LEVEL,
+      ok: true, adminShortCode: ADMIN_SHORT_CODE,
+      minLevelsPerGame: MIN_LEVELS_PER_GAME, daysPerLevel: DAYS_PER_LEVEL,
       totalRecords: records.length, records,
-      dayHistoryByStudent, trialHistoryByStudent: dayHistoryByStudent
+      dayHistoryByStudent, trialHistoryByStudent: dayHistoryByStudent,
+      screenshotsByStudent
     });
   } catch (err) {
     return jsonResponse({
       ok: false, error: err && err.message ? err.message : String(err),
-      records: [], dayHistoryByStudent: {}, trialHistoryByStudent: {}
+      records: [], dayHistoryByStudent: {}, trialHistoryByStudent: {}, screenshotsByStudent: {}
     });
   }
 }
@@ -425,19 +468,20 @@ function doPost(e) {
     const now = new Date();
     const submittedDate = formatShortDateCell(data.submittedDate, getTodayDDMMMYY(now));
     const submittedTime = formatShortTimeCell(data.submittedTime) || getNowTimeHHMMSS(now);
-    const shortCode = String(data.shortCode || data.code || "5B15").trim().toUpperCase().slice(0, 4);
+    const shortCode = String(data.shortCode || data.code || ADMIN_SHORT_CODE).trim().toUpperCase().slice(0, 4);
+    const isAdminCode = shortCode === ADMIN_SHORT_CODE;
     const stuId15 = normalizeStuId15(data.stuId || data.dbStuId || data.longStuId || data.studentId, shortCode);
-    const userType = String(data.userType || "Student").trim();
+    const userType = isAdminCode ? "Admin" : String(data.userType || "Student").trim();
     const stdVal = String(data.std || shortCode.charAt(0) || "5").trim().toUpperCase();
-    const firstName = String(data.firstName || data.name || "Student").trim();
+    const firstName = String(data.firstName || data.name || (isAdminCode ? "Admin" : "Student")).trim();
     const lastName = String(data.lastName || data.fatherName || "").trim();
-    const studentName = String(data.studentName || `${firstName} ${lastName}`.trim() || "Student").trim();
+    const studentName = String(data.studentName || `${firstName} ${lastName}`.trim() || (isAdminCode ? "Admin" : "Student")).trim();
     const institution = String(data.institution || data.school || "Panchayat Union Primary School, Anjalam Melur").trim();
     const gameCode = String(data.gameCode || "M514").trim().toUpperCase().slice(0, 6);
     const action = String(data.action || "").trim();
 
     if (action === "registerStudent") {
-      if (userType === "Student") {
+      if (!isAdminCode && userType === "Student") {
         const emisCheck = verifyStudentEmisAndDob(ss, data.emisId || data.emis, data.dob, stdVal);
         if (!emisCheck.matched) {
           return jsonResponse({ ok: false, verified: true, matched: false, message: "EMIS/DOB not matching. Try again or Contact Teacher!" });
@@ -446,7 +490,7 @@ function doPost(e) {
       const rowValues = [
         submittedDate, submittedTime, shortCode, stuId15, userType, stdVal,
         String(data.gender || shortCode.charAt(1) || "B").trim().toUpperCase(),
-        String(data.genderSerial || shortCode.slice(2, 4) || "01").trim(),
+        String(data.genderSerial || shortCode.slice(2, 4) || "15").trim(),
         firstName, lastName, studentName, String(data.dob || "").trim(),
         String(data.emisId || data.emis || "").trim(), String(data.cell || "").trim(),
         String(data.whatsapp || "").trim(), institution,
@@ -465,7 +509,7 @@ function doPost(e) {
       }
       if (updatedRow > 0) userSh.getRange(updatedRow, 1, 1, rowValues.length).setValues([rowValues]);
       else userSh.appendRow(rowValues);
-      return jsonResponse({ ok: true, action: "registerStudent", shortCode, stuId: stuId15, userType, gameCode });
+      return jsonResponse({ ok: true, action: "registerStudent", shortCode, stuId: stuId15, userType, gameCode, isAdmin: isAdminCode });
     }
 
     const levelNum = parseLevelNumber(data.level || data.levelNumber, data.levelTag);
@@ -540,21 +584,23 @@ function doPost(e) {
     const usedTime = formatShortUsedTimeCell(data.usedTime, elapsedSeconds);
 
     let isDuplicateToday = false;
-    const gRows = gameSh.getDataRange().getValues();
-    for (let i = 1; i < gRows.length; i++) {
-      const r = gRows[i];
-      const rowStuId = String(r[17] || "").trim().toUpperCase();
-      const rowShort = String(r[2] || "").trim().toUpperCase();
-      const sameUser = rowStuId ? rowStuId === stuId15 : rowShort === shortCode;
-      if (
-        sameUser &&
-        normalizeGameKey(r[4]) === normalizeGameKey(gameCode) &&
-        parseLevelNumber(r[7], r[8]) === levelNum &&
-        parseDayNumber(r[10], r[9]) === dayNum &&
-        formatShortDateCell(r[0], "") === submittedDate
-      ) {
-        isDuplicateToday = true;
-        break;
+    if (!isAdminCode) {
+      const gRows = gameSh.getDataRange().getValues();
+      for (let i = 1; i < gRows.length; i++) {
+        const r = gRows[i];
+        const rowStuId = String(r[17] || "").trim().toUpperCase();
+        const rowShort = String(r[2] || "").trim().toUpperCase();
+        const sameUser = rowStuId ? rowStuId === stuId15 : rowShort === shortCode;
+        if (
+          sameUser &&
+          normalizeGameKey(r[4]) === normalizeGameKey(gameCode) &&
+          parseLevelNumber(r[7], r[8]) === levelNum &&
+          parseDayNumber(r[10], r[9]) === dayNum &&
+          formatShortDateCell(r[0], "") === submittedDate
+        ) {
+          isDuplicateToday = true;
+          break;
+        }
       }
     }
 
@@ -590,7 +636,7 @@ function doPost(e) {
     }
 
     return jsonResponse({
-      ok: true, duplicateToday: isDuplicateToday, stuId: stuId15,
+      ok: true, duplicateToday: isDuplicateToday, isAdmin: isAdminCode, stuId: stuId15,
       screenshot: savedScreenshot, recordingsCount: savedRecordings.length,
       message: isDuplicateToday
         ? `L${levelNum}-D${dayNum} (${dayLabel}) for ${gameCode} already logged today; screenshot recorded.`
