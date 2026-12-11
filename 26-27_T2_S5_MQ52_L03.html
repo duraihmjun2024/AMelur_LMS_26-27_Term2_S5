@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AMelur-LMS-26-27_T2_S5_MQ52_L03-Multiples &amp; LCM (மடங்குகள் / மீ.பொ.ம)</title>
-  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
-  <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap)" rel="stylesheet">
-  <script src="[https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js](https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js)"></script>
-  <script src="[https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js](https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js)"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     html, body { color-scheme: light; }
     body {
@@ -53,7 +53,7 @@
     .helper-q-chk-label.selected-q { background: #0284c7; border-color: #7dd3fc; color: #ffffff; }
     .helper-q-chk-label.verified-right { background: #065f46; border-color: #34d399; color: #d1fae5; }
 
-    .mult-chip {
+    .num-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -67,15 +67,15 @@
       box-shadow: inset 0 1px 2px rgba(255,255,255,0.65), 0 1px 3px rgba(15,23,42,0.2);
       flex-shrink: 0;
     }
-    .mult-chip-a {
-      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
-      border: 1.5px solid #b45309;
-      color: #451a03;
-    }
-    .mult-chip-b {
+    .num-multiple {
       background: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 100%);
       border: 1.5px solid #0369a1;
       color: #082f49;
+    }
+    .num-lcm {
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
+      border: 1.5px solid #b45309;
+      color: #451a03;
     }
 
     .badge-l3 {
@@ -195,13 +195,13 @@
         <button type="button" onclick="toggleFullScreenMode()" data-tip="Toggle Full Screen" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">[]</button>
         <button type="button" onclick="adjustZoom(0.1)" data-tip="Zoom In" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">+</button>
       </div>
-      <div class="badge-l3 px-1.5 py-0.5 text-[10px] tracking-tight" id="badgeActivityCode" data-tip="Activity: Multiples, Common Multiples & LCM (MQ52 L03)">MQ52 L03</div>
+      <div class="badge-l3 px-1.5 py-0.5 text-[10px] tracking-tight" id="badgeActivityCode" data-tip="Activity: Multiples & LCM (MQ52 L03)">MQ52 L03</div>
       <span id="mainQuestionTitle" data-tip="Question instruction" class="bg-sky-900 border border-sky-400/60 text-sky-100 font-extrabold px-1.5 py-0.5 rounded text-[11.5px] whitespace-nowrap">விடை காண்க (5 × 1 = 5)</span>
       <span id="topBarStuIdentity" data-tip="Stu_ID / Mem_ID (4 Chars) & Name" class="bg-indigo-700 border border-indigo-400 text-white font-mono font-extrabold px-1.5 py-0.5 rounded text-[10px] whitespace-nowrap">5B15 • Admin</span>
     </div>
 
     <div class="instruction-marquee-box" data-tip="How to play scrolling instructions">
-      <div class="instruction-marquee-track" id="howToPlayScrollingTrack">விளையாடும் முறை: மடங்குகள் / மீ.பொ.ம பலகையில் சரியான எண்ணைத் தேர்ந்தெடுத்து OK அழுத்திய பிறகே விடைகள் காட்டப்படும்; எல்லா கேள்விகளுக்கும் TTS, STT மற்றும் ஒலிப்பதிவு முயற்சிகளை முடித்து 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்.</div>
+      <div class="instruction-marquee-track" id="howToPlayScrollingTrack">விளையாடும் முறை: மடங்கு / மீ.பொ.ம பலகையில் சரியான எண்ணைத் தேர்ந்தெடுத்து OK அழுத்திய பிறகே விடைகள் காட்டப்படும்; எல்லா கேள்விகளுக்கும் TTS, STT மற்றும் ஒலிப்பதிவு முயற்சிகளை முடித்து 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்.</div>
     </div>
 
     <div class="flex items-center gap-1 shrink-0">
@@ -212,7 +212,7 @@
       </div>
       <span class="bg-slate-700 px-1.5 py-0.5 rounded text-sky-300 font-mono font-bold text-[10px]" id="timerDisplay" data-tip="Elapsed time (no time limit)">00:00:00</span>
       <span class="bg-indigo-700 px-1.5 py-0.5 rounded text-indigo-100 font-bold border border-indigo-500 text-[10px]" id="dayBadge" data-tip="Current day out of 3">D1/3</span>
-      <button id="checkBtn" onclick="checkAnswers()" aria-label="Submit" data-tip="Submit answers (100% score + TTS/STT/Audio attempts required)" class="px-1.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] cursor-pointer">✔</button>
+      <button id="checkBtn" onclick="checkAnswers()" aria-label="Submit" data-tip="Submit answers (100% score + TTS/STT/Audio required)" class="px-1.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] cursor-pointer">✔</button>
       <button id="clearBtn" onclick="clearCurrentSlots()" aria-label="Clear" data-tip="Clear selected answers" class="px-1.5 py-0.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[10px] cursor-pointer">🧹</button>
       <button type="button" id="viewReportsLeaderboardBtn" onclick="openReportsAndLeaderboardModal(false)" data-tip="View Reports & LeaderBoard in full screen" class="px-1.5 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-[10px] cursor-pointer whitespace-nowrap">LB</button>
       <button id="day2Btn" onclick="startDay(2, true)" aria-label="Day 2" data-tip="Start Day 2 (English Medium)" class="px-1.5 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-[10px] cursor-pointer">D2</button>
@@ -233,7 +233,7 @@
 
       <div class="option-bank px-2.5 py-2 mt-2">
         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-orange-900/90 tracking-wide px-0.5">
-          <span id="lcmLegendText">மடங்குகள் (Multiples) • பொதுமடங்குகள் (Common Multiples) • மீ.பொ.ம (LCM) • Confirm with OK to reveal 3 right answers &amp; 1 distractor per question</span>
+          <span id="lcmLegendText">Multiples &amp; LCM (6; 2 &amp; 5; 3 &amp; 4) • Confirm target number with OK to reveal 3 right answers &amp; 1 distractor per question</span>
           <span id="liveStatusReadout" data-tip="Live voice, recording, and recall status" class="font-semibold text-slate-800">Ready</span>
         </div>
       </div>
@@ -246,7 +246,7 @@
     <div id="centerAlertCard" class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border-2 border-sky-400 text-center space-y-3 animate-pop">
       <div id="centerAlertIcon" class="w-12 h-12 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center mx-auto text-2xl font-extrabold">i</div>
       <h3 id="centerAlertTitle" class="text-base font-extrabold text-slate-900">Notice</h3>
-      <p id="centerAlertText" class="text-xs sm:text-sm font-bold text-slate-700 leading-relaxed"></p>
+      <p id="centerAlertText" class="text-xs sm:text-sm font-bold text-slate-700 leading-relaxed whitespace-pre-line"></p>
       <button type="button" onclick="closeCenterAlert()" class="w-full py-2 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs cursor-pointer">OK</button>
     </div>
   </div>
@@ -329,20 +329,16 @@
     </div>
   </div>
 
-
-
-
-
-<script>
+  <script>
     const MAX_Q = 5;
     const LEVEL_NUM = 3;
     const LEVEL_TAG = "26-27_T2_S5_MQ52_L03";
     const ADMIN_SHORT_CODE = "5B15";
     const SKIP_PASSWORD = "DURAI";
     const MAX_CHANCES_PER_ITEM_LANG = 3;
-    const GOOGLE_SCRIPT_URL = "[https://script.google.com/macros/s/AKfycbwvDb-bsKPiQZkpXcDjTdlTLWJQKDjOPQdp0eyPC7OLfcgvUYOGRm0V4-6BRpPHItad/exec](https://script.google.com/macros/s/AKfycbwvDb-bsKPiQZkpXcDjTdlTLWJQKDjOPQdp0eyPC7OLfcgvUYOGRm0V4-6BRpPHItad/exec)";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwvDb-bsKPiQZkpXcDjTdlTLWJQKDjOPQdp0eyPC7OLfcgvUYOGRm0V4-6BRpPHItad/exec";
     const SCREENSHOT_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
-    const AUDIO_DRIVE_FOLDER_URL = "[https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link](https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link)";
+    const AUDIO_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link";
     const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -363,13 +359,13 @@
     let currentZoom = 1;
     const MEDIUM_TEXT = {
       EN: {
-        title: "Find the answer — 3 right answers + 1 distractor (5 × 1 = 5)",
-        howToPlay: "How to play: Pick helper numbers in the bar and click OK to unlock options, complete TTS/STT/Audio attempts for all questions, select all 3 matching multiples/LCM answers, and submit with 100% score.",
+        title: "Multiples & LCM — 3 right answers + 1 distractor (5 × 1 = 5)",
+        howToPlay: "How to play: Pick the target number in the LCM Helper bar and click OK to unlock options, complete TTS/STT/Audio attempts for all questions, select all 3 right answers, and submit with 100% score.",
         labels: ["A)", "B)", "C)", "D)"]
       },
       TA: {
-        title: "விடை காண்க — 3 சரியான விடைகள் + 1 தவறான விடை (5 × 1 = 5)",
-        howToPlay: "விளையாடும் முறை: மடங்குகள் / மீ.பொ.ம பலகையில் சரியான எண்ணைத் தேர்ந்தெடுத்து OK அழுத்திய பிறகே விடைகள் காட்டப்படும்; எல்லா கேள்விகளுக்கும் TTS, STT மற்றும் ஒலிப்பதிவு முயற்சிகளை முடித்து 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்.",
+        title: "மடங்குகள் & மீ.பொ.ம — 3 சரியான விடைகள் + 1 தவறான விடை (5 × 1 = 5)",
+        howToPlay: "விளையாடும் முறை: மடங்கு / மீ.பொ.ம பலகையில் சரியான எண்ணைத் தேர்ந்தெடுத்து OK அழுத்திய பிறகே விடைகள் காட்டப்படும்; எல்லா கேள்விகளுக்கும் TTS, STT மற்றும் ஒலிப்பதிவு முயற்சிகளை முடித்து 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்.",
         labels: ["அ)", "ஆ)", "இ)", "ஈ)"]
       }
     };
@@ -409,11 +405,15 @@
         : (urlParams.has("pinCode") ? String(urlParams.get("pinCode") || "").trim() : "630561")
     };
 
+    function getLevelUrl(lvlNum) {
+      const lvlCode = String(lvlNum).padStart(2, "0");
+      return `26-27_T2_S5_${lmsContext.gameCode}_L${lvlCode}.html${window.location.search}`;
+    }
+
     function syncNextLevelHref() {
       const nextLink = document.getElementById("nextLevelLink");
       if (nextLink) {
-        const nextLvlCode = String(LEVEL_NUM + 1).padStart(2, "0");
-        nextLink.href = `26-27_T2_S5_${lmsContext.gameCode}_L${nextLvlCode}.html${window.location.search}`;
+        nextLink.href = getLevelUrl(LEVEL_NUM + 1);
       }
     }
 
@@ -428,134 +428,108 @@
     }
 
     function gcd(a, b) {
-      let x = Math.abs(Number(a) || 1);
-      let y = Math.abs(Number(b) || 1);
-      while (y !== 0) {
+      let x = Math.abs(Number(a) || 0);
+      let y = Math.abs(Number(b) || 0);
+      while (y) {
         const t = y;
         y = x % y;
         x = t;
       }
       return x || 1;
     }
-
     function lcm(a, b) {
-      return Math.abs((Number(a) * Number(b)) / gcd(a, b));
+      return (Math.abs(a) * Math.abs(b)) / gcd(a, b);
     }
 
-    function buildQuestionOptionSet(mode, params, lang) {
-      let rightLabels = [];
-      let distractorLabel = "";
-      let helperCheckNum = 6;
-      let summaryText = "";
+    function buildMultipleOptions(baseNum, lang) {
+      const m1 = pickRandom([1, 2, 3]) * baseNum;
+      const m2 = pickRandom([4, 5, 6]) * baseNum;
+      const m3 = pickRandom([7, 8, 10]) * baseNum;
+      const rightSet = [...new Set([m1, m2, m3])];
+      while (rightSet.length < 3) rightSet.push(baseNum * (rightSet.length + 1));
 
-      if (mode === "multiplesOfN") {
-        const n = params.n;
-        helperCheckNum = n;
-        const m1 = n * 1, m2 = n * 2, m3 = n * 3, m4 = n * 4;
-        const firstFour = `${m1}, ${m2}, ${m3}, ${m4}`;
-        const nextThree = `${m2}, ${m3}, ${m4}`;
-        const listWithDots = `${m1}, ${m2}, ${m3}, ${m4} ...`;
-        rightLabels = [firstFour, nextThree, listWithDots];
-        distractorLabel = `${m1}, ${m2 + 1}, ${m3}, ${m4}`;
-        summaryText = firstFour;
-      } else if (mode === "commonMultiples") {
-        const a = params.a, b = params.b;
-        const L = lcm(a, b);
-        helperCheckNum = L;
-        const cm1 = L, cm2 = L * 2, cm3 = L * 3;
-        rightLabels = [
-          `${cm1}, ${cm2}, ${cm3}`,
-          `${cm1}, ${cm2}, ${cm3} ...`,
-          lang === "TA" ? `${L} இன் மடங்குகள் (${cm1}, ${cm2}, ${cm3})` : `Multiples of ${L} (${cm1}, ${cm2}, ${cm3})`
-        ];
-        distractorLabel = `${cm1}, ${cm2 + a}, ${cm3}`;
-        summaryText = `${cm1}, ${cm2}, ${cm3}`;
-      } else {
-        const a = params.a, b = params.b;
-        const L = lcm(a, b);
-        helperCheckNum = L;
-        rightLabels = [
-          `${L}`,
-          lang === "TA" ? `${a}, ${b} இன் மீ.பொ.ம = ${L}` : `LCM(${a}, ${b}) = ${L}`,
-          `${L} (${a}×${L / a} = ${b}×${L / b})`
-        ];
-        distractorLabel = `${a * b === L ? L + a : a * b}`;
-        summaryText = `${L}`;
-      }
+      let distractor = baseNum + pickRandom([1, 2, 3]);
+      if (distractor % baseNum === 0) distractor += 1;
 
       const options = shuffleArray([
-        ...rightLabels.map(lbl => ({ label: lbl, isCorrect: true })),
-        { label: distractorLabel, isCorrect: false }
+        ...rightSet.map(v => ({ label: String(v), isCorrect: true })),
+        { label: String(distractor), isCorrect: false }
       ]);
       const correctIndices = options.map((o, i) => o.isCorrect ? i : -1).filter(i => i >= 0);
-      return { options, correctIndices, helperCheckNum, summaryText };
+      return { options, correctIndices, summaryText: `${rightSet.join(", ")} (×${baseNum})` };
+    }
+
+    function buildLcmOptions(a, b, lang) {
+      const baseLcm = lcm(a, b);
+      const r1 = baseLcm;
+      const r2 = baseLcm * 2;
+      const r3 = baseLcm * 3;
+      const rightSet = [r1, r2, r3];
+
+      let distractor = a + b;
+      if (distractor % baseLcm === 0) distractor = baseLcm + 1;
+
+      const options = shuffleArray([
+        ...rightSet.map(v => ({ label: String(v), isCorrect: true })),
+        { label: String(distractor), isCorrect: false }
+      ]);
+      const correctIndices = options.map((o, i) => o.isCorrect ? i : -1).filter(i => i >= 0);
+      const lbl = lang === "TA" ? `மீ.பொ.ம = ${baseLcm}` : `LCM = ${baseLcm}`;
+      return { options, correctIndices, summaryText: `${lbl} (${rightSet.join(", ")})` };
     }
 
     function buildRandomizedQuestions() {
       const roman = ["i)", "ii)", "iii)", "iv)", "v)"];
-      const n1 = pickRandom([4, 6, 7, 8, 9]);
-      const pair1 = pickRandom([
-        [2, 5],
-        [2, 3],
-        [4, 5],
-        [5, 6]
-      ]);
-      const pair2 = pickRandom([
-        [3, 4],
-        [4, 6],
-        [3, 5],
-        [6, 8]
-      ]);
+      const multPick = pickRandom([1, 2, 3, 4]);
+      const multVal = 6 * multPick;
+      const lcm25Pick = pickRandom([1, 2, 3]);
+      const lcm25Val = 10 * lcm25Pick;
+      const lcm34Pick = pickRandom([1, 2, 3]);
+      const lcm34Val = 12 * lcm34Pick;
+
+      const q1Built = buildMultipleOptions(6, currentMedium);
+      const q2Built = buildLcmOptions(2, 5, currentMedium);
+      const q3Built = buildLcmOptions(3, 4, currentMedium);
+      const q4Built = buildMultipleOptions(6, currentMedium);
+      const q5Built = buildLcmOptions(2, 5, currentMedium);
 
       const specs = [
         {
-          mode: "multiplesOfN",
-          params: { n: n1 },
-          taText: `${n1} இன் முதல் 4 மடங்குகள் = _____, _____, _____, _____`,
-          enText: `First 4 multiples of ${n1} = _____, _____, _____, _____`,
-          ttsText: currentMedium === "TA" ? `${n1} இன் மடங்குகள்` : `First four multiples of ${n1}`
+          targetVal: multVal,
+          taExpr: `6-ன் மடங்கு: ${multVal} = 6 × ___`,
+          enExpr: `Multiple of 6: ${multVal} = 6 × ___`,
+          ...q1Built
         },
         {
-          mode: "commonMultiples",
-          params: { a: pair1[0], b: pair1[1] },
-          taText: `${pair1[0]} மற்றும் ${pair1[1]} இன் பொதுமடங்குகள் = _____________`,
-          enText: `Common multiples of ${pair1[0]} and ${pair1[1]} = _____________`,
-          ttsText: currentMedium === "TA" ? `${pair1[0]} மற்றும் ${pair1[1]} இன் பொதுமடங்குகள்` : `Common multiples of ${pair1[0]} and ${pair1[1]}`
+          targetVal: lcm25Val,
+          taExpr: `2 மற்றும் 5-ன் பொது மடங்கு: ___ (மீ.பொ.ம = 10)`,
+          enExpr: `Common multiple of 2 & 5: ___ (LCM = 10)`,
+          ...q2Built
         },
         {
-          mode: "lcmOfPair",
-          params: { a: pair1[0], b: pair1[1] },
-          taText: `${pair1[0]} மற்றும் ${pair1[1]} இன் மீ.பொ.ம = _______`,
-          enText: `LCM of ${pair1[0]} and ${pair1[1]} = _______`,
-          ttsText: currentMedium === "TA" ? `${pair1[0]} மற்றும் ${pair1[1]} இன் மீ.பொ.ம` : `LCM of ${pair1[0]} and ${pair1[1]}`
+          targetVal: lcm34Val,
+          taExpr: `3 மற்றும் 4-ன் பொது மடங்கு: ___ (மீ.பொ.ம = 12)`,
+          enExpr: `Common multiple of 3 & 4: ___ (LCM = 12)`,
+          ...q3Built
         },
         {
-          mode: "commonMultiples",
-          params: { a: pair2[0], b: pair2[1] },
-          taText: `${pair2[0]} மற்றும் ${pair2[1]} இன் பொதுமடங்குகள் = _____________`,
-          enText: `Common multiples of ${pair2[0]} and ${pair2[1]} = _____________`,
-          ttsText: currentMedium === "TA" ? `${pair2[0]} மற்றும் ${pair2[1]} இன் பொதுமடங்குகள்` : `Common multiples of ${pair2[0]} and ${pair2[1]}`
+          targetVal: 6 * pickRandom([2, 5, 8]),
+          taExpr: `6-ன் மடங்குகளைத் தேர்ந்தெடுக்கவும்`,
+          enExpr: `Select multiples of 6`,
+          ...q4Built
         },
         {
-          mode: "lcmOfPair",
-          params: { a: pair2[0], b: pair2[1] },
-          taText: `${pair2[0]} மற்றும் ${pair2[1]} இன் மீ.பொ.ம = _______`,
-          enText: `LCM of ${pair2[0]} and ${pair2[1]} = _______`,
-          ttsText: currentMedium === "TA" ? `${pair2[0]} மற்றும் ${pair2[1]} இன் மீ.பொ.ம` : `LCM of ${pair2[0]} and ${pair2[1]}`
+          targetVal: lcm(3, 4),
+          taExpr: `3 மற்றும் 4-ன் மீ.பொ.ம (LCM) மற்றும் பொது மடங்குகள்`,
+          enExpr: `LCM & common multiples of 3 and 4`,
+          ...q5Built
         }
       ];
 
-      return specs.map((sp, idx) => {
-        const built = buildQuestionOptionSet(sp.mode, sp.params, currentMedium);
-        return {
-          roman: roman[idx],
-          ...sp,
-          options: built.options,
-          correctIndices: built.correctIndices,
-          helperCheckNum: built.helperCheckNum,
-          answerSummary: built.summaryText
-        };
-      });
+      return specs.map((sp, idx) => ({
+        roman: roman[idx],
+        ...sp
+      }));
     }
 
     let currentDay = initialDayParam, currentRows = [],
@@ -577,7 +551,6 @@
     const sttRecallToggle = {};
     const recalledTtsByQ = {};
 
-    // Per-question attempt counters (Q1..Q5) for TTS, STT, and Audio Recording
     const ttsAttemptsByQ = {};
     const sttAttemptsByQ = {};
     const audioAttemptsByQ = {};
@@ -593,23 +566,17 @@
 
     function recordTtsAttempt(qNum) {
       const n = Number(qNum);
-      if (n >= 1 && n <= MAX_Q) {
-        ttsAttemptsByQ[n] = (ttsAttemptsByQ[n] || 0) + 1;
-      }
+      if (n >= 1 && n <= MAX_Q) ttsAttemptsByQ[n] = (ttsAttemptsByQ[n] || 0) + 1;
     }
 
     function recordSttAttempt(qNum) {
       const n = Number(qNum);
-      if (n >= 1 && n <= MAX_Q) {
-        sttAttemptsByQ[n] = (sttAttemptsByQ[n] || 0) + 1;
-      }
+      if (n >= 1 && n <= MAX_Q) sttAttemptsByQ[n] = (sttAttemptsByQ[n] || 0) + 1;
     }
 
     function recordAudioAttempt(qNum) {
       const n = Number(qNum);
-      if (n >= 1 && n <= MAX_Q) {
-        audioAttemptsByQ[n] = (audioAttemptsByQ[n] || 0) + 1;
-      }
+      if (n >= 1 && n <= MAX_Q) audioAttemptsByQ[n] = (audioAttemptsByQ[n] || 0) + 1;
     }
 
     function resetMandatoryUsageTicks() {
@@ -657,23 +624,23 @@
       renderLcmHelper();
     }
 
-    function confirmHelperNumberOk() {
+    function confirmHelperLcmOk() {
       if (selectedHelperQuestionIdx === null) {
-        showCenterAlert("Select Question First", "Please tick Q1–Q5 in the Helper bar, select the key number (base/LCM) for that question, and click OK.", false);
+        showCenterAlert("Select Question First", "Please tick Q1–Q5 in the Helper bar, pick the target number, and click OK.", false);
         return;
       }
       const qNum = selectedHelperQuestionIdx + 1;
       const row = currentRows[selectedHelperQuestionIdx];
-      const hasExpected = row && chosenHelperNumbers.includes(row.helperCheckNum);
+      const lastPicked = chosenHelperNumbers[chosenHelperNumbers.length - 1];
 
-      if (hasExpected) {
+      if (row && lastPicked === row.targetVal) {
         helperQuestionCheckedRight[qNum] = true;
         playSound("place");
-        setStatusReadout(`Q${qNum} confirmed (${row.helperCheckNum}) ✓ — Pick 3 right answers`);
+        setStatusReadout(`Q${qNum} target confirmed (${lastPicked}) ✓ — Pick 3 right answers`);
       } else {
         helperQuestionCheckedRight[qNum] = false;
         playSound("remove");
-        showCenterAlert("Check Number", `Please select the key number for Q${qNum} (hint: ${row ? row.helperCheckNum : ""}) and click OK.`, false);
+        showCenterAlert("Check Number", `Pick ${row ? row.targetVal : "target number"} for Q${qNum} and click OK.`, false);
       }
       renderLcmHelper();
       renderBoard();
@@ -682,15 +649,26 @@
     function renderLcmHelper() {
       const container = document.getElementById("lcmHelperContainer");
       if (!container) return;
+      const lastPicked = chosenHelperNumbers.length ? chosenHelperNumbers[chosenHelperNumbers.length - 1] : 0;
 
-      const quickNums = [2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 20, 24];
-      const numPickerBtns = quickNums.map((n, i) =>
-        `<button type="button" onclick="addHelperNumber(${n})" data-tip="Pick ${n}" class="mult-chip ${i % 2 === 0 ? 'mult-chip-a' : 'mult-chip-b'} cursor-pointer hover:scale-105 transition">${n}</button>`
+      const numDefs = [
+        { v: 6, cls: "num-multiple" },
+        { v: 10, cls: "num-lcm" },
+        { v: 12, cls: "num-lcm" },
+        { v: 18, cls: "num-multiple" },
+        { v: 20, cls: "num-lcm" },
+        { v: 24, cls: "num-multiple" },
+        { v: 30, cls: "num-lcm" },
+        { v: 36, cls: "num-lcm" }
+      ];
+
+      const pickerBtns = numDefs.map(n =>
+        `<button type="button" onclick="addHelperNumber(${n.v})" data-tip="Pick ${n.v}" class="num-badge ${n.cls} cursor-pointer hover:scale-105 transition">${n.v}</button>`
       ).join("");
 
-      const chosenNumsHTML = chosenHelperNumbers.length
-        ? chosenHelperNumbers.map((n, idx) =>
-            `<button type="button" onclick="removeHelperNumberAt(${idx})" title="Remove ${n}" class="mult-chip mult-chip-a cursor-pointer hover:opacity-80">${n}</button>`
+      const chosenHTML = chosenHelperNumbers.length
+        ? chosenHelperNumbers.map((v, idx) =>
+            `<button type="button" onclick="removeHelperNumberAt(${idx})" title="Remove ${v}" class="num-badge ${v % 10 === 0 || v % 12 === 0 ? 'num-lcm' : 'num-multiple'} cursor-pointer hover:opacity-80">${v}</button>`
           ).join("")
         : `<span class="text-[11px] text-slate-400 font-semibold">Pick number →</span>`;
 
@@ -706,14 +684,15 @@
         <div class="lcm-helper-panel">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-1 flex-wrap">
-              <span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-0.5">மடங்கு / மீ.பொ.ம:</span>
-              <span class="inline-flex items-center gap-1 flex-wrap">${numPickerBtns}</span>
+              <span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-0.5">Multiples &amp; LCM:</span>
+              <span class="inline-flex items-center gap-1 flex-wrap">${pickerBtns}</span>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap">
               <div class="bg-slate-800 border border-slate-700 text-white px-2 py-1 rounded-md text-[11.5px] font-extrabold flex items-center gap-1.5 flex-wrap">
-                <span class="inline-flex items-center gap-1 flex-wrap">${chosenNumsHTML}</span>
-                <button type="button" onclick="confirmHelperNumberOk()" data-tip="Confirm selected number" class="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[10.5px] font-black cursor-pointer">OK</button>
-                <button type="button" onclick="clearHelperNumbers()" data-tip="Clear selected numbers" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-[10px] text-slate-200 cursor-pointer">✕</button>
+                <span class="inline-flex items-center gap-1 flex-wrap">${chosenHTML}</span>
+                <span class="text-sky-300 font-mono">= ${lastPicked}</span>
+                <button type="button" onclick="confirmHelperLcmOk()" data-tip="Confirm target number" class="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[10.5px] font-black cursor-pointer">OK</button>
+                <button type="button" onclick="clearHelperNumbers()" data-tip="Clear picked numbers" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-[10px] text-slate-200 cursor-pointer">✕</button>
               </div>
               <span class="inline-flex items-center gap-1">${checkboxesHTML}</span>
             </div>
@@ -952,6 +931,13 @@
       }
     }
 
+    function playSavedRecordingById(recId) {
+      const item = sessionRecordingLinks.find(r => r.id === recId);
+      if (item && item.audioDataUrl) {
+        new Audio(item.audioDataUrl).play().catch(() => {});
+      }
+    }
+
     function setStatusReadout(msg) {
       const el = document.getElementById("liveStatusReadout");
       if (el) el.textContent = msg;
@@ -1030,7 +1016,7 @@
       const audListEl = document.getElementById("viewableAudioFilesList");
       if (audListEl) {
         audListEl.innerHTML = sessionRecordingLinks.length
-          ? sessionRecordingLinks.map(a => `<div class="bg-white border border-emerald-200 rounded-lg p-1.5 flex items-center justify-between gap-1"><span class="truncate font-mono text-[10px]">${a.fileName}</span><button type="button" onclick="new Audio('${a.audioDataUrl}').play().catch(()=>{})" class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px] cursor-pointer">▶</button></div>`).join("")
+          ? sessionRecordingLinks.map(a => `<div class="bg-white border border-emerald-200 rounded-lg p-1.5 flex items-center justify-between gap-1"><span class="truncate font-mono text-[10px]">${a.fileName}</span><button type="button" onclick="playSavedRecordingById('${a.id}')" class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px] cursor-pointer">▶</button></div>`).join("")
           : `<div class="text-slate-500 py-2">No audio recordings saved yet.</div>`;
       }
       const shotListEl = document.getElementById("viewableScreenshotFilesList");
@@ -1047,9 +1033,11 @@
       document.getElementById("langEnBtn").className = currentMedium === "EN" ? "bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer" : "bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer";
       document.getElementById("langTaBtn").className = currentMedium === "TA" ? "bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer" : "bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer";
       if (currentRows.length > 0) {
-        currentRows = currentRows.map(r => {
-          const built = buildQuestionOptionSet(r.mode, r.params, currentMedium);
-          return { ...r, options: built.options, correctIndices: built.correctIndices, answerSummary: built.summaryText };
+        currentRows = currentRows.map((r, idx) => {
+          const built = idx === 0 || idx === 3
+            ? buildMultipleOptions(6, currentMedium)
+            : (idx === 1 || idx === 4 ? buildLcmOptions(2, 5, currentMedium) : buildLcmOptions(3, 4, currentMedium));
+          return { ...r, ...built };
         });
         selectedAnswers = Array.from({ length: MAX_Q }, () => []);
       }
@@ -1155,7 +1143,7 @@
       if (levelCompleted) return;
       const qNum = qIdx + 1;
       if (!helperQuestionCheckedRight[qNum]) {
-        showCenterAlert("Helper Confirmation Required", `Please tick Q${qNum} in the Helper bar, select the key number, and click OK first to reveal & select answers.`, false);
+        showCenterAlert("Helper Confirmation Required", `Please tick Q${qNum} in the Helper bar, pick the target number, and click OK first to reveal & select answers.`, false);
         return;
       }
       const arr = Array.isArray(selectedAnswers[qIdx]) ? [...selectedAnswers[qIdx]] : [];
@@ -1201,9 +1189,8 @@
         const tag = currentMedium === "EN" ? `q${qNum}` : `a${qNum}`;
         const isAnswerUnlocked = Boolean(helperQuestionCheckedRight[qNum]);
         const pickedList = Array.isArray(selectedAnswers[idx]) ? selectedAnswers[idx] : [];
-
-        const promptText = currentMedium === "TA" ? row.taText : row.enText;
-        const questionHTML = `<span class="font-extrabold text-sky-900 mr-1.5">${row.roman}</span> <span class="font-bold text-slate-900">${promptText}</span>`;
+        const exprText = currentMedium === "TA" ? row.taExpr : row.enExpr;
+        const questionHTML = `<span class="font-extrabold text-sky-900 mr-1.5">${row.roman}</span> <span class="font-extrabold">${exprText}</span>`;
 
         const optionsHTML = row.options.map((opt, oIdx) => {
           const isSelected = isAnswerUnlocked && pickedList.includes(oIdx);
@@ -1245,7 +1232,7 @@
           </td>
           <td class="media-action-cell text-right">
             <div class="inline-flex items-center justify-end gap-0.5 w-auto">
-              <button type="button" onclick="speakText('${row.ttsText.replace(/'/g, "\\'")}', ${qNum}, '${ttsLangArg}')" data-tip="Listen to Q${qNum}" class="tts-btn">🔊</button>
+              <button type="button" onclick="speakText('${exprText.replace(/'/g, "\\'")}', ${qNum}, '${ttsLangArg}')" data-tip="Listen to Q${qNum}" class="tts-btn">🔊</button>
               ${renderAudioControlsCell(tag)}
             </div>
           </td>
@@ -1340,7 +1327,7 @@
     async function checkAnswers() {
       if (levelCompleted) return;
       if (selectedAnswers.some(arr => !Array.isArray(arr) || arr.length === 0)) {
-        showCenterAlert("100% Score Required", `Please confirm with OK in the Helper bar and select all 3 right answers for all ${MAX_Q} questions to submit.`, false);
+        showCenterAlert("100% Score Required", `Please confirm target number with OK in Helper and select all 3 right answers for all ${MAX_Q} questions to submit.`, false);
         return;
       }
 
@@ -1352,7 +1339,7 @@
       renderBoard();
 
       if (c < MAX_Q) {
-        showCenterAlert("100% Score Required", `Current score: ${c}/${MAX_Q}. Select all 3 matching answers (and exclude the 1 distractor) for all ${MAX_Q} questions to submit.`, false);
+        showCenterAlert("100% Score Required", `Current score: ${c}/${MAX_Q}. Select all 3 right answers (and exclude the 1 distractor) for all ${MAX_Q} questions to submit.`, false);
         return;
       }
 
@@ -1431,7 +1418,7 @@
     function promptSkipLevel() {
       const entered = prompt("Enter password to skip to Level 4:");
       if (entered && String(entered).trim() === SKIP_PASSWORD) {
-        window.location.href = `26-27_T2_S5_${lmsContext.gameCode}_L04.html${window.location.search}`;
+        window.location.href = getLevelUrl(4);
       }
     }
 
@@ -1452,8 +1439,18 @@
           const rawTranscript = ev.results?.[0]?.[0]?.transcript || "";
           saveStudentSttToDrive(contextTag, convertDigitsToWords(rawTranscript, currentMedium), rawTranscript, usedNow);
         };
+        recognition.onerror = () => {
+          setStatusReadout(`STT paused (${contextTag.toUpperCase()})`);
+        };
+        recognition.onend = () => {
+          if (document.getElementById("liveStatusReadout")?.textContent?.startsWith("Listening")) {
+            setStatusReadout("Ready");
+          }
+        };
         recognition.start();
-      } catch (e) {}
+      } catch (e) {
+        setStatusReadout("STT error");
+      }
     }
 
     function blobToBase64(b) {
@@ -1485,6 +1482,10 @@
         recorder.ondataavailable = e => { if (e.data.size > 0) slot.chunks.push(e.data); };
         recorder.onstop = async () => {
           stopSlotTimer(slot);
+          if (slot.stream) {
+            try { slot.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+            slot.stream = null;
+          }
           slot.blob = new Blob(slot.chunks, { type: recorder.mimeType || "audio/webm" });
           slot.url = URL.createObjectURL(slot.blob);
           const qNum = getQNumberFromTag(contextTag);
@@ -1504,6 +1505,7 @@
         setStatusReadout(`Recording [${contextTag}]...`);
         return true;
       } catch (err) {
+        showCenterAlert("Microphone Permission Needed", "Allow microphone access in browser settings to record student audio.", true);
         return false;
       }
     }
