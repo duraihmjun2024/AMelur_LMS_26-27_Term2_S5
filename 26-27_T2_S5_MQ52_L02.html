@@ -61,10 +61,10 @@
       font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
       font-weight: 900;
       line-height: 1;
-      padding: 0 8px;
+      padding: 0 7px;
       height: 26px;
-      font-size: 11px;
-      box-shadow: inset 0 1px 2px rgba(255,255,255,0.65), 0 1px 3px rgba(15,23,42,0.2);
+      font-size: 10.5px;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.6), 0 1px 3px rgba(15,23,42,0.2);
       flex-shrink: 0;
     }
     .wt-gram {
@@ -171,6 +171,9 @@
     .unified-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .unified-table td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; vertical-align: middle; }
     .media-action-cell { width: 1% !important; white-space: nowrap !important; }
+    .veg-mini-tbl { border-collapse: collapse; display: inline-table; vertical-align: middle; font-size: 11px; margin-left: 4px; }
+    .veg-mini-tbl th, .veg-mini-tbl td { border: 1px solid #64748b; padding: 1px 5px; font-weight: 800; }
+    .veg-mini-tbl th { background: #e2e8f0; color: #0f172a; }
     #universalTooltipToast {
       position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%);
       z-index: 70; max-width: min(92vw, 640px); background: rgba(15, 23, 42, 0.95);
@@ -212,7 +215,7 @@
       </div>
       <span class="bg-slate-700 px-1.5 py-0.5 rounded text-sky-300 font-mono font-bold text-[10px]" id="timerDisplay" data-tip="Elapsed time (no time limit)">00:00:00</span>
       <span class="bg-indigo-700 px-1.5 py-0.5 rounded text-indigo-100 font-bold border border-indigo-500 text-[10px]" id="dayBadge" data-tip="Current day out of 3">D1/3</span>
-      <button id="checkBtn" onclick="checkAnswers()" aria-label="Submit" data-tip="Submit answers (100% score + TTS/STT/Audio required)" class="px-1.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] cursor-pointer">✔</button>
+      <button id="checkBtn" onclick="checkAnswers()" aria-label="Submit" data-tip="Submit answers (100% score + TTS/STT/Audio attempts required)" class="px-1.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] cursor-pointer">✔</button>
       <button id="clearBtn" onclick="clearCurrentSlots()" aria-label="Clear" data-tip="Clear selected answers" class="px-1.5 py-0.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[10px] cursor-pointer">🧹</button>
       <button type="button" id="viewReportsLeaderboardBtn" onclick="openReportsAndLeaderboardModal(false)" data-tip="View Reports & LeaderBoard in full screen" class="px-1.5 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-[10px] cursor-pointer whitespace-nowrap">LB</button>
       <button id="day2Btn" onclick="startDay(2, true)" aria-label="Day 2" data-tip="Start Day 2 (English Medium)" class="px-1.5 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-[10px] cursor-pointer">D2</button>
@@ -233,7 +236,7 @@
 
       <div class="option-bank px-2.5 py-2 mt-2">
         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-orange-900/90 tracking-wide px-0.5">
-          <span id="weightLegendText">1 கி.கி = 1000 கி (1 kg = 1000 g) • Confirm weights with OK to reveal 3 equivalent weights &amp; 1 distractor per question</span>
+          <span id="weightLegendText">கிலோ / கிராம் (கி.கி / கி) • Confirm weight with OK to reveal 3 right answers &amp; 1 distractor per question</span>
           <span id="liveStatusReadout" data-tip="Live voice, recording, and recall status" class="font-semibold text-slate-800">Ready</span>
         </div>
       </div>
@@ -246,7 +249,7 @@
     <div id="centerAlertCard" class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border-2 border-sky-400 text-center space-y-3 animate-pop">
       <div id="centerAlertIcon" class="w-12 h-12 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center mx-auto text-2xl font-extrabold">i</div>
       <h3 id="centerAlertTitle" class="text-base font-extrabold text-slate-900">Notice</h3>
-      <p id="centerAlertText" class="text-xs sm:text-sm font-bold text-slate-700 leading-relaxed whitespace-pre-line"></p>
+      <p id="centerAlertText" class="text-xs sm:text-sm font-bold text-slate-700 leading-relaxed"></p>
       <button type="button" onclick="closeCenterAlert()" class="w-full py-2 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs cursor-pointer">OK</button>
     </div>
   </div>
@@ -318,7 +321,7 @@
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-left text-xs sm:text-sm space-y-1.5">
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Stu_ID (4):</span> <span class="font-bold text-indigo-700 font-mono" id="sumStudentId">--</span></div>
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Name:</span> <span class="font-bold text-slate-800" id="sumStudentName">--</span></div>
-        <div class="flex justify-between"><span class="text-slate-500 font-semibold">26-27_T2_S5_MQ52_L02:</span> <span class="font-bold text-blue-700" id="sumL2">--</span></div>
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">26-27_T2_S5_MQ52_L02:</span> <span class="font-bold text-blue-700" id="sumL1">--</span></div>
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Screenshot / LMS:</span> <span class="font-bold text-emerald-600" id="sumSyncStatus">Saved ✓</span></div>
       </div>
       <div class="flex flex-col sm:flex-row gap-2 pt-1">
@@ -336,7 +339,7 @@
     const ADMIN_SHORT_CODE = "5B15";
     const SKIP_PASSWORD = "DURAI";
     const MAX_CHANCES_PER_ITEM_LANG = 3;
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzCg1lBrSVDcCeL68_2-SdOQU7OeVM_rBO-cOe3gGrtnmlHG5lIV7Dz_L5yjr055EWL/exec";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwvDb-bsKPiQZkpXcDjTdlTLWJQKDjOPQdp0eyPC7OLfcgvUYOGRm0V4-6BRpPHItad/exec";
     const SCREENSHOT_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
     const AUDIO_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link";
     const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -360,11 +363,11 @@
     const MEDIUM_TEXT = {
       EN: {
         title: "Find the weight — 3 right answers + 1 distractor (5 × 1 = 5)",
-        howToPlay: "How to play: Select weights in the helper bar and click OK to unlock options, complete TTS/STT/Audio attempts for all questions, pick all 3 equivalent weight answers, and submit with 100% score.",
+        howToPlay: "How to play: Pick weights in the helper bar and click OK to unlock options, complete TTS/STT/Audio attempts for all questions, select all 3 equivalent weights, and submit with 100% score.",
         labels: ["A)", "B)", "C)", "D)"]
       },
       TA: {
-        title: "எடையைக் காண்க — 3 சரியான விடைகள் + 1 தவறான விடை (5 × 1 = 5)",
+        title: "எடை காண்க — 3 சரியான விடைகள் + 1 தவறான விடை (5 × 1 = 5)",
         howToPlay: "விளையாடும் முறை: எடைப் பலகையில் சரியான எடையைத் தேர்ந்தெடுத்து OK அழுத்திய பிறகே விடைகள் காட்டப்படும்; எல்லா கேள்விகளுக்கும் TTS, STT மற்றும் ஒலிப்பதிவு முயற்சிகளை முடித்து 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்.",
         labels: ["அ)", "ஆ)", "இ)", "ஈ)"]
       }
@@ -405,15 +408,11 @@
         : (urlParams.has("pinCode") ? String(urlParams.get("pinCode") || "").trim() : "630561")
     };
 
-    function getLevelUrl(lvlNum) {
-      const lvlCode = String(lvlNum).padStart(2, "0");
-      return `26-27_T2_S5_${lmsContext.gameCode}_L${lvlCode}.html${window.location.search}`;
-    }
-
     function syncNextLevelHref() {
       const nextLink = document.getElementById("nextLevelLink");
       if (nextLink) {
-        nextLink.href = getLevelUrl(LEVEL_NUM + 1);
+        const nextLvlCode = String(LEVEL_NUM + 1).padStart(2, "0");
+        nextLink.href = `26-27_T2_S5_${lmsContext.gameCode}_L${nextLvlCode}.html${window.location.search}`;
       }
     }
 
@@ -427,16 +426,33 @@
       return arr;
     }
 
+    function fmtWeight(totalGrams, lang) {
+      const gSafe = Math.max(250, Math.round(Number(totalGrams) || 0));
+      const kg = Math.floor(gSafe / 1000);
+      const remG = gSafe % 1000;
+      if (lang === "TA") {
+        if (kg > 0 && remG > 0) return `${kg} கி.கி ${remG} கி`;
+        if (kg > 0) return `${kg} கி.கி`;
+        return `${remG} கி`;
+      } else {
+        if (kg > 0 && remG > 0) return `${kg} kg ${remG} g`;
+        if (kg > 0) return `${kg} kg`;
+        return `${remG} g`;
+      }
+    }
+
     function buildWeightOptions(totalGrams, lang) {
       const safeG = Math.max(250, Math.round(Number(totalGrams) || 0));
       const kg = Math.floor(safeG / 1000);
       const remG = safeG % 1000;
-      const kgUnit = lang === "TA" ? "கி.கி" : "kg";
-      const gUnit = lang === "TA" ? "கி" : "g";
+      const uKg = lang === "TA" ? "கி.கி" : "kg";
+      const uG = lang === "TA" ? "கி" : "g";
 
-      const form1 = (kg > 0 && remG > 0) ? `${kg} ${kgUnit} ${remG} ${gUnit}` : (kg > 0 ? `${kg} ${kgUnit}` : `${remG} ${gUnit}`);
-      const form2 = `${safeG} ${gUnit}`;
-      const form3 = `${(safeG / 1000).toFixed(remG === 0 ? 1 : 3)} ${kgUnit}`;
+      const form1 = fmtWeight(safeG, lang);
+      const form2 = `${safeG} ${uG}`;
+      const form3 = (kg > 0 && remG > 0)
+        ? `${kg} ${uKg} + ${remG} ${uG}`
+        : `${(safeG / 1000).toFixed(kg === 0 ? 1 : 2)} ${uKg}`;
 
       const rightSet = [];
       const seen = new Set();
@@ -446,8 +462,8 @@
           rightSet.push(lbl);
         }
       });
-      const extras = [`${(safeG / 1000).toFixed(2)} ${kgUnit}`, `${safeG} grams`, `${kg} kg ${remG} g`];
-      for (const ex of extras) {
+      const fallback = [`${(safeG / 1000).toFixed(2)} ${uKg}`, `${kg > 0 ? kg : 1} ${uKg} ${remG} ${uG}`];
+      for (const ex of fallback) {
         if (rightSet.length >= 3) break;
         if (!seen.has(ex)) {
           seen.add(ex);
@@ -455,40 +471,94 @@
         }
       }
 
-      const delta = pickRandom([250, 500, -250]);
-      const wrongG = safeG + delta > 0 ? safeG + delta : safeG + 750;
-      const distractor = `${wrongG} ${gUnit}`;
+      const deltaG = pickRandom([500, 1000, -500]);
+      const wrongG = Math.max(500, safeG + deltaG);
+      const distractor = fmtWeight(wrongG, lang);
 
       const options = shuffleArray([
         ...rightSet.map(lbl => ({ label: lbl, isCorrect: true })),
         { label: distractor, isCorrect: false }
       ]);
       const correctIndices = options.map((o, i) => o.isCorrect ? i : -1).filter(i => i >= 0);
-      return { options, correctIndices, summaryText: `${form1} (${safeG} ${gUnit})` };
+      return { options, correctIndices, summaryText: `${form1} (${safeG} ${uG})` };
     }
 
     function buildRandomizedQuestions() {
       const roman = ["i)", "ii)", "iii)", "iv)", "v)"];
-      const vegList = [
-        { ta: "தக்காளி", en: "Tomato" },
-        { ta: "உருளைக்கிழங்கு", en: "Potato" },
-        { ta: "வெங்காயம்", en: "Onion" },
-        { ta: "கேரட்", en: "Carrot" }
-      ];
-      const veg = pickRandom(vegList);
 
-      const g1 = pickRandom([500, 750, 1000, 1250, 1500, 2000]);
-      const k2 = pickRandom([2, 3, 4]), g2a = pickRandom([250, 500]), g2b = pickRandom([250, 500]);
-      const k3 = pickRandom([4, 5, 6]), g3a = pickRandom([250, 500]), g3b = 250;
-      const k4 = pickRandom([1, 2]), g4 = pickRandom([250, 500]), m4 = 2;
-      const each5 = pickRandom([500, 750, 1250]);
+      // Q1: Addition of kg & g
+      const a1Kg = pickRandom([2, 3, 4, 5]), a1G = pickRandom([250, 500, 750]);
+      const b1Kg = pickRandom([1, 2, 3]), b1G = pickRandom([250, 500]);
+      const g1 = (a1Kg * 1000 + a1G) + (b1Kg * 1000 + b1G);
+
+      // Q2: Subtraction of kg & g
+      const a2Kg = pickRandom([5, 6, 7, 8]), a2G = pickRandom([500, 750]);
+      const b2Kg = pickRandom([2, 3]), b2G = pickRandom([250, 500]);
+      const g2 = (a2Kg * 1000 + a2G) - (b2Kg * 1000 + b2G);
+
+      // Q3: Multiplication of weight
+      const m3Kg = pickRandom([1, 2]), m3G = pickRandom([250, 500, 750]);
+      const mult3 = pickRandom([2, 3]);
+      const g3 = (m3Kg * 1000 + m3G) * mult3;
+
+      // Q4: Division of weight
+      const each4 = pickRandom([500, 750, 1000, 1250, 1500]);
+      const div4 = 2;
+      const g4 = each4;
+
+      // Q5: Vegetable weight table
+      const vegNamesTa = ["உருளைக்கிழங்கு", "தக்காளி", "வெங்காயம்"];
+      const vegNamesEn = ["Potato", "Tomato", "Onion"];
+      const v1G = pickRandom([500, 750, 1000]);
+      const v2G = pickRandom([500, 1000, 1250]);
+      const v3G = pickRandom([250, 500, 750]);
+      const g5 = v1G + v2G + v3G;
 
       const specs = [
-        { ansGrams: g1, taExpr: `${g1} கி`, enExpr: `${g1} g` },
-        { ansGrams: (k2 * 1000 + g2a) + g2b, taExpr: `(${veg.ta}) ${k2} கி.கி ${g2a} கி + ${g2b} கி`, enExpr: `(${veg.en}) ${k2} kg ${g2a} g + ${g2b} g` },
-        { ansGrams: (k3 * 1000 + g3a) - g3b, taExpr: `${k3} கி.கி ${g3a} கி − ${g3b} கி`, enExpr: `${k3} kg ${g3a} g − ${g3b} g` },
-        { ansGrams: (k4 * 1000 + g4) * m4, taExpr: `(${k4} கி.கி ${g4} கி) × ${m4}`, enExpr: `(${k4} kg ${g4} g) × ${m4}` },
-        { ansGrams: each5, taExpr: `${each5 * 2} கி ÷ 2`, enExpr: `${each5 * 2} g ÷ 2` }
+        {
+          ansGrams: g1,
+          taExpr: `${a1Kg} கி.கி ${a1G} கி + ${b1Kg} கி.கி ${b1G} கி`,
+          enExpr: `${a1Kg} kg ${a1G} g + ${b1Kg} kg ${b1G} g`,
+          ttsTa: `${a1Kg} கிலோ ${a1G} கிராம் கூட்டல் ${b1Kg} கிலோ ${b1G} கிராம்`,
+          ttsEn: `${a1Kg} kg ${a1G} g plus ${b1Kg} kg ${b1G} g`,
+          vegTable: null
+        },
+        {
+          ansGrams: g2,
+          taExpr: `${a2Kg} கி.கி ${a2G} கி − ${b2Kg} கி.கி ${b2G} கி`,
+          enExpr: `${a2Kg} kg ${a2G} g − ${b2Kg} kg ${b2G} g`,
+          ttsTa: `${a2Kg} கிலோ ${a2G} கிராம் கழித்தல் ${b2Kg} கிலோ ${b2G} கிராம்`,
+          ttsEn: `${a2Kg} kg ${a2G} g minus ${b2Kg} kg ${b2G} g`,
+          vegTable: null
+        },
+        {
+          ansGrams: g3,
+          taExpr: `(${m3Kg} கி.கி ${m3G} கி) × ${mult3}`,
+          enExpr: `(${m3Kg} kg ${m3G} g) × ${mult3}`,
+          ttsTa: `${m3Kg} கிலோ ${m3G} கிராம் பெருக்கல் ${mult3}`,
+          ttsEn: `${m3Kg} kg ${m3G} g times ${mult3}`,
+          vegTable: null
+        },
+        {
+          ansGrams: g4,
+          taExpr: `${fmtWeight(each4 * div4, "TA")} ÷ ${div4}`,
+          enExpr: `${fmtWeight(each4 * div4, "EN")} ÷ ${div4}`,
+          ttsTa: `${fmtWeight(each4 * div4, "TA")} வகுத்தல் ${div4}`,
+          ttsEn: `${fmtWeight(each4 * div4, "EN")} divided by ${div4}`,
+          vegTable: null
+        },
+        {
+          ansGrams: g5,
+          taExpr: `மொத்த எடை = _______`,
+          enExpr: `Total weight = _______`,
+          ttsTa: `${vegNamesTa[0]} ${v1G} கிராம், ${vegNamesTa[1]} ${v2G} கிராம், ${vegNamesTa[2]} ${v3G} கிராம் — மொத்த எடை என்ன?`,
+          ttsEn: `${vegNamesEn[0]} ${v1G} g, ${vegNamesEn[1]} ${v2G} g, ${vegNamesEn[2]} ${v3G} g — total weight?`,
+          vegTable: {
+            namesTa: vegNamesTa,
+            namesEn: vegNamesEn,
+            vals: [v1G, v2G, v3G]
+          }
+        }
       ];
 
       return specs.map((sp, idx) => {
@@ -537,17 +607,23 @@
 
     function recordTtsAttempt(qNum) {
       const n = Number(qNum);
-      if (n >= 1 && n <= MAX_Q) ttsAttemptsByQ[n] = (ttsAttemptsByQ[n] || 0) + 1;
+      if (n >= 1 && n <= MAX_Q) {
+        ttsAttemptsByQ[n] = (ttsAttemptsByQ[n] || 0) + 1;
+      }
     }
 
     function recordSttAttempt(qNum) {
       const n = Number(qNum);
-      if (n >= 1 && n <= MAX_Q) sttAttemptsByQ[n] = (sttAttemptsByQ[n] || 0) + 1;
+      if (n >= 1 && n <= MAX_Q) {
+        sttAttemptsByQ[n] = (sttAttemptsByQ[n] || 0) + 1;
+      }
     }
 
     function recordAudioAttempt(qNum) {
       const n = Number(qNum);
-      if (n >= 1 && n <= MAX_Q) audioAttemptsByQ[n] = (audioAttemptsByQ[n] || 0) + 1;
+      if (n >= 1 && n <= MAX_Q) {
+        audioAttemptsByQ[n] = (audioAttemptsByQ[n] || 0) + 1;
+      }
     }
 
     function resetMandatoryUsageTicks() {
@@ -607,11 +683,11 @@
       if (row && chosenSum === row.ansGrams && chosenHelperWeights.length > 0) {
         helperQuestionCheckedRight[qNum] = true;
         playSound("place");
-        setStatusReadout(`Q${qNum} weight confirmed (${chosenSum} g) ✓ — Pick 3 right answers`);
+        setStatusReadout(`Q${qNum} weight confirmed (${fmtWeight(chosenSum, currentMedium)}) ✓ — Pick 3 right answers`);
       } else {
         helperQuestionCheckedRight[qNum] = false;
         playSound("remove");
-        showCenterAlert("Check Weight", `Selected weights equal ${chosenSum} g. Pick weights equal to Q${qNum}'s answer and click OK.`, false);
+        showCenterAlert("Check Weight", `Selected weights equal ${fmtWeight(chosenSum, currentMedium)}. Pick weights equal to Q${qNum}'s answer and click OK.`, false);
       }
       renderWeightHelper();
       renderBoard();
@@ -621,13 +697,15 @@
       const container = document.getElementById("weightHelperContainer");
       if (!container) return;
       const chosenSum = chosenHelperWeights.reduce((a, b) => a + b.grams, 0);
+      const uKg = currentMedium === "TA" ? "கி.கி" : "kg";
+      const uG = currentMedium === "TA" ? "கி" : "g";
 
       const wtDefs = [
-        { g: 250, lbl: "250g", cls: "wt-gram" },
-        { g: 500, lbl: "500g", cls: "wt-gram" },
-        { g: 1000, lbl: "1kg", cls: "wt-kg" },
-        { g: 2000, lbl: "2kg", cls: "wt-kg" },
-        { g: 5000, lbl: "5kg", cls: "wt-kg" }
+        { g: 250, lbl: `250 ${uG}`, cls: "wt-gram" },
+        { g: 500, lbl: `500 ${uG}`, cls: "wt-gram" },
+        { g: 1000, lbl: `1 ${uKg}`, cls: "wt-kg" },
+        { g: 2000, lbl: `2 ${uKg}`, cls: "wt-kg" },
+        { g: 5000, lbl: `5 ${uKg}`, cls: "wt-kg" }
       ];
 
       const pickerBtns = wtDefs.map(w =>
@@ -652,15 +730,15 @@
         <div class="weight-helper-panel">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-1 flex-wrap">
-              <span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-0.5">Weights (கி.கி / கி):</span>
+              <span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-0.5">Weights (${uKg}/${uG}):</span>
               <span class="inline-flex items-center gap-1 flex-wrap">${pickerBtns}</span>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap">
               <div class="bg-slate-800 border border-slate-700 text-white px-2 py-1 rounded-md text-[11.5px] font-extrabold flex items-center gap-1.5 flex-wrap">
                 <span class="inline-flex items-center gap-1 flex-wrap">${chosenHTML}</span>
-                <span class="text-sky-300 font-mono">= ${chosenSum}g</span>
+                <span class="text-sky-300 font-mono">= ${fmtWeight(chosenSum, currentMedium)}</span>
                 <button type="button" onclick="confirmHelperWeightOk()" data-tip="Confirm chosen weights" class="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[10.5px] font-black cursor-pointer">OK</button>
-                <button type="button" onclick="clearHelperWeights()" data-tip="Clear chosen weights" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-[10px] text-slate-200 cursor-pointer">✕</button>
+                <button type="button" onclick="clearHelperWeights()" data-tip="Clear chosen weights" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-xs text-slate-200 cursor-pointer">✕</button>
               </div>
               <span class="inline-flex items-center gap-1">${checkboxesHTML}</span>
             </div>
@@ -899,13 +977,6 @@
       }
     }
 
-    function playSavedRecordingById(recId) {
-      const item = sessionRecordingLinks.find(r => r.id === recId);
-      if (item && item.audioDataUrl) {
-        new Audio(item.audioDataUrl).play().catch(() => {});
-      }
-    }
-
     function setStatusReadout(msg) {
       const el = document.getElementById("liveStatusReadout");
       if (el) el.textContent = msg;
@@ -984,7 +1055,7 @@
       const audListEl = document.getElementById("viewableAudioFilesList");
       if (audListEl) {
         audListEl.innerHTML = sessionRecordingLinks.length
-          ? sessionRecordingLinks.map(a => `<div class="bg-white border border-emerald-200 rounded-lg p-1.5 flex items-center justify-between gap-1"><span class="truncate font-mono text-[10px]">${a.fileName}</span><button type="button" onclick="playSavedRecordingById('${a.id}')" class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px] cursor-pointer">▶</button></div>`).join("")
+          ? sessionRecordingLinks.map(a => `<div class="bg-white border border-emerald-200 rounded-lg p-1.5 flex items-center justify-between gap-1"><span class="truncate font-mono text-[10px]">${a.fileName}</span><button type="button" onclick="new Audio('${a.audioDataUrl}').play().catch(()=>{})" class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px] cursor-pointer">▶</button></div>`).join("")
           : `<div class="text-slate-500 py-2">No audio recordings saved yet.</div>`;
       }
       const shotListEl = document.getElementById("viewableScreenshotFilesList");
@@ -1001,9 +1072,14 @@
       document.getElementById("langEnBtn").className = currentMedium === "EN" ? "bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer" : "bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer";
       document.getElementById("langTaBtn").className = currentMedium === "TA" ? "bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer" : "bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer";
       if (currentRows.length > 0) {
-        currentRows = currentRows.map(r => {
+        currentRows = currentRows.map((r, idx) => {
           const built = buildWeightOptions(r.ansGrams, currentMedium);
-          return { ...r, options: built.options, correctIndices: built.correctIndices, answerSummary: built.summaryText };
+          const updatedExpr = idx === 3
+            ? fmtWeight(r.ansGrams * 2, currentMedium) + " ÷ 2"
+            : (idx === 4
+              ? (currentMedium === "TA" ? "மொத்த எடை = _______" : "Total weight = _______")
+              : (currentMedium === "TA" ? r.taExpr : r.enExpr));
+          return { ...r, displayExpr: updatedExpr, options: built.options, correctIndices: built.correctIndices, answerSummary: built.summaryText };
         });
         selectedAnswers = Array.from({ length: MAX_Q }, () => []);
       }
@@ -1077,7 +1153,12 @@
       levelCompleted = false;
       currentMedium = getMediumForDay(dNum);
       selectedAnswers = Array.from({ length: MAX_Q }, () => []);
-      currentRows = buildRandomizedQuestions();
+      currentRows = buildRandomizedQuestions().map((r, idx) => ({
+        ...r,
+        displayExpr: idx === 4
+          ? (currentMedium === "TA" ? "மொத்த எடை = _______" : "Total weight = _______")
+          : (currentMedium === "TA" ? r.taExpr : r.enExpr)
+      }));
 
       document.getElementById("langEnBtn").className = currentMedium === "EN" ? "bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer" : "bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer";
       document.getElementById("langTaBtn").className = currentMedium === "TA" ? "bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer" : "bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer";
@@ -1148,6 +1229,7 @@
       const tbody = document.getElementById("questionsAnswersTableBody");
       tbody.innerHTML = "";
       const optLabels = MEDIUM_TEXT[currentMedium].labels;
+      const uG = currentMedium === "TA" ? "கி" : "g";
 
       currentRows.forEach((row, idx) => {
         const qNum = idx + 1;
@@ -1155,8 +1237,15 @@
         const tag = currentMedium === "EN" ? `q${qNum}` : `a${qNum}`;
         const isAnswerUnlocked = Boolean(helperQuestionCheckedRight[qNum]);
         const pickedList = Array.isArray(selectedAnswers[idx]) ? selectedAnswers[idx] : [];
-        const exprText = currentMedium === "TA" ? row.taExpr : row.enExpr;
-        const questionHTML = `<span class="font-extrabold text-sky-900 mr-1.5">${row.roman}</span> <span class="font-mono font-extrabold">${exprText} = _______</span>`;
+
+        let vegMiniHtml = "";
+        if (row.vegTable) {
+          const vNames = currentMedium === "TA" ? row.vegTable.namesTa : row.vegTable.namesEn;
+          vegMiniHtml = `<table class="veg-mini-tbl"><thead><tr><th>${vNames[0]}</th><th>${vNames[1]}</th><th>${vNames[2]}</th></tr></thead><tbody><tr><td>${row.vegTable.vals[0]} ${uG}</td><td>${row.vegTable.vals[1]} ${uG}</td><td>${row.vegTable.vals[2]} ${uG}</td></tr></tbody></table>`;
+        }
+
+        const exprLine = idx < 3 ? `<span class="font-mono font-extrabold">${row.displayExpr} = _______</span>` : `<span class="font-extrabold">${row.displayExpr}</span>`;
+        const questionHTML = `<span class="font-extrabold text-sky-900 mr-1.5">${row.roman}</span> ${exprLine}${vegMiniHtml}`;
 
         const optionsHTML = row.options.map((opt, oIdx) => {
           const isSelected = isAnswerUnlocked && pickedList.includes(oIdx);
@@ -1176,6 +1265,7 @@
           `;
         }).join("");
 
+        const ttsSpeakStr = currentMedium === "TA" ? row.ttsTa : row.ttsEn;
         const ttsLangArg = currentMedium === "TA" ? "ta-IN" : "en-IN";
         const latestStt = isSttRecallOn(tag)
           ? savedSttRecords.filter(s => s.questionId === qKeyStr && s.medium === currentMedium).slice(-1)[0]
@@ -1198,7 +1288,7 @@
           </td>
           <td class="media-action-cell text-right">
             <div class="inline-flex items-center justify-end gap-0.5 w-auto">
-              <button type="button" onclick="speakText('${exprText.replace(/'/g, "\\'")}', ${qNum}, '${ttsLangArg}')" data-tip="Listen to Q${qNum}" class="tts-btn">🔊</button>
+              <button type="button" onclick="speakText('${ttsSpeakStr.replace(/'/g, "\\'")}', ${qNum}, '${ttsLangArg}')" data-tip="Listen to Q${qNum}" class="tts-btn">🔊</button>
               ${renderAudioControlsCell(tag)}
             </div>
           </td>
@@ -1375,7 +1465,7 @@
       document.getElementById("sumDayNum").textContent = String(currentDay);
       document.getElementById("sumStudentId").textContent = lmsContext.shortCode;
       document.getElementById("sumStudentName").textContent = lmsContext.name;
-      document.getElementById("sumL2").textContent = `${days[currentDay].correct}/${MAX_Q} (${formatSec(totalElapsed())})`;
+      document.getElementById("sumL1").textContent = `${days[currentDay].correct}/${MAX_Q} (${formatSec(totalElapsed())})`;
       document.getElementById("completionModal")?.classList.remove("hidden");
     }
     function closeCompletionModal() { document.getElementById("completionModal")?.classList.add("hidden"); }
@@ -1384,7 +1474,7 @@
     function promptSkipLevel() {
       const entered = prompt("Enter password to skip to Level 3:");
       if (entered && String(entered).trim() === SKIP_PASSWORD) {
-        window.location.href = getLevelUrl(3);
+        window.location.href = `26-27_T2_S5_${lmsContext.gameCode}_L03.html${window.location.search}`;
       }
     }
 
@@ -1405,18 +1495,8 @@
           const rawTranscript = ev.results?.[0]?.[0]?.transcript || "";
           saveStudentSttToDrive(contextTag, convertDigitsToWords(rawTranscript, currentMedium), rawTranscript, usedNow);
         };
-        recognition.onerror = () => {
-          setStatusReadout(`STT paused (${contextTag.toUpperCase()})`);
-        };
-        recognition.onend = () => {
-          if (document.getElementById("liveStatusReadout")?.textContent?.startsWith("Listening")) {
-            setStatusReadout("Ready");
-          }
-        };
         recognition.start();
-      } catch (e) {
-        setStatusReadout("STT error");
-      }
+      } catch (e) {}
     }
 
     function blobToBase64(b) {
@@ -1448,10 +1528,6 @@
         recorder.ondataavailable = e => { if (e.data.size > 0) slot.chunks.push(e.data); };
         recorder.onstop = async () => {
           stopSlotTimer(slot);
-          if (slot.stream) {
-            try { slot.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
-            slot.stream = null;
-          }
           slot.blob = new Blob(slot.chunks, { type: recorder.mimeType || "audio/webm" });
           slot.url = URL.createObjectURL(slot.blob);
           const qNum = getQNumberFromTag(contextTag);
@@ -1471,7 +1547,6 @@
         setStatusReadout(`Recording [${contextTag}]...`);
         return true;
       } catch (err) {
-        showCenterAlert("Microphone Permission Needed", "Allow microphone access in browser settings to record student audio.", true);
         return false;
       }
     }
