@@ -427,16 +427,31 @@
       return arr;
     }
 
+    function formatRupeesPaise(totalPaise, lang) {
+      const safeP = Math.max(25, Math.round(Number(totalPaise) || 0));
+      const rs = Math.floor(safeP / 100);
+      const remP = safeP % 100;
+      const sym = lang === "TA" ? "ரூ " : "₹";
+      const pLbl = lang === "TA" ? "காசு" : "p";
+      if (rs > 0 && remP > 0) return `${sym}${rs} + ${remP} ${pLbl}`;
+      if (rs > 0) return `${sym}${rs}`;
+      return `${remP} ${pLbl}`;
+    }
+
     function buildMoneyOptions(totalPaise, lang) {
       const safeP = Math.max(25, Math.round(Number(totalPaise) || 0));
       const rs = Math.floor(safeP / 100);
       const remP = safeP % 100;
-      const sym = lang === "TA" ? "ரூ." : "₹";
+      const sym = lang === "TA" ? "ரூ " : "₹";
       const pLbl = lang === "TA" ? "காசு" : "p";
 
-      const form1 = (rs > 0 && remP > 0) ? `${sym}${rs}.${String(remP).padStart(2, "0")}` : (rs > 0 ? `${sym}${rs}` : `${remP} ${pLbl}`);
+      const form1 = (rs > 0 && remP > 0)
+        ? `${sym}${rs} ${remP} ${pLbl}`
+        : (rs > 0 ? `${sym}${rs}` : `${remP} ${pLbl}`);
       const form2 = `${safeP} ${pLbl}`;
-      const form3 = (rs > 0 && remP > 0) ? `${sym}${rs} + ${remP} ${pLbl}` : `${sym}${(safeP / 100).toFixed(2)}`;
+      const form3 = (rs > 0 && remP > 0)
+        ? `${sym}${rs} + ${remP} ${pLbl}`
+        : (lang === "TA" ? `${rs} ரூபாய்` : `Rs ${rs}`);
 
       const rightSet = [];
       const seen = new Set();
@@ -446,7 +461,9 @@
           rightSet.push(lbl);
         }
       });
-      const extras = [`${(safeP / 100).toFixed(2)}`, `Rs.${(safeP / 100).toFixed(2)}`, `${safeP} paise`];
+      const extras = lang === "TA"
+        ? [`${safeP} காசுகள்`, `ரூ ${rs} மற்றும் ${remP} காசு`, `${rs} ரூபாய் ${remP} காசு`]
+        : [`${safeP} paise`, `Rs ${rs} + ${remP} p`, `${rs} rupees ${remP} paise`];
       for (const ex of extras) {
         if (rightSet.length >= 3) break;
         if (!seen.has(ex)) {
@@ -481,10 +498,10 @@
 
       const specs = [
         { ansPaise: p1, taExpr: `${p1} காசு`, enExpr: `${p1} paise` },
-        { ansPaise: r2 * 100 + p2, taExpr: `ரூ.${r2} + ${p2} காசு`, enExpr: `₹${r2} + ${p2} p` },
-        { ansPaise: r3 * 100 + p3, taExpr: `ரூ.${r3}.${String(p3).padStart(2, "0")}`, enExpr: `₹${r3}.${String(p3).padStart(2, "0")}` },
-        { ansPaise: (r4 * 100 + p4) * mult, taExpr: `(ரூ.${r4} + ${p4} காசு) × ${mult}`, enExpr: `(₹${r4} + ${p4} p) × ${mult}` },
-        { ansPaise: eachP5, taExpr: `ரூ.${(eachP5 * div5 / 100).toFixed(2)} ÷ ${div5}`, enExpr: `₹${(eachP5 * div5 / 100).toFixed(2)} ÷ ${div5}` }
+        { ansPaise: r2 * 100 + p2, taExpr: `ரூ ${r2} + ${p2} காசு`, enExpr: `₹${r2} + ${p2} p` },
+        { ansPaise: r3 * 100 + p3, taExpr: `ரூ ${r3} ${p3} காசு`, enExpr: `₹${r3} ${p3} p` },
+        { ansPaise: (r4 * 100 + p4) * mult, taExpr: `(ரூ ${r4} + ${p4} காசு) × ${mult}`, enExpr: `(₹${r4} + ${p4} p) × ${mult}` },
+        { ansPaise: eachP5, taExpr: `(${formatRupeesPaise(eachP5 * div5, "TA")}) ÷ ${div5}`, enExpr: `(${formatRupeesPaise(eachP5 * div5, "EN")}) ÷ ${div5}` }
       ];
 
       return specs.map((sp, idx) => {
@@ -1512,3 +1529,4 @@
   </script>
 </body>
 </html>
+```[cite: 1]
