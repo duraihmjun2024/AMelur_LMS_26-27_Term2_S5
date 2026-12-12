@@ -34,19 +34,19 @@
       background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%) !important;
       border: 2px solid #94a3b8;
       border-radius: 10px;
-      padding: 6px 8px;
+      padding: 6px 9px;
       box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.06);
     }
     .helper-q-chk-label {
       display: inline-flex;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       background: #0f172a;
       color: #f8fafc;
-      border: 1px solid #475569;
-      border-radius: 5px;
-      padding: 1px 5px;
-      font-size: 10px;
+      border: 1.5px solid #475569;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -74,22 +74,22 @@
       pointer-events: none;
     }
     .coin-1 {
-      width: 26px; height: 26px; font-size: 10px;
+      width: 28px; height: 28px; font-size: 11px;
       background: radial-gradient(circle at 30% 30%, #f8fafc, #cbd5e1 65%, #94a3b8);
       border: 1.5px solid #64748b; color: #0f172a;
     }
     .coin-2 {
-      width: 28px; height: 28px; font-size: 10.5px;
+      width: 30px; height: 30px; font-size: 11.5px;
       background: radial-gradient(circle at 30% 30%, #f1f5f9, #94a3b8 70%, #64748b);
       border: 1.5px solid #475569; color: #0f172a;
     }
     .coin-5 {
-      width: 30px; height: 30px; font-size: 11px;
+      width: 32px; height: 32px; font-size: 12px;
       background: radial-gradient(circle at 30% 30%, #fef08a, #eab308 68%, #a16207);
       border: 1.5px solid #854d0e; color: #422006;
     }
     .coin-10 {
-      width: 33px; height: 33px; font-size: 11px;
+      width: 35px; height: 35px; font-size: 12px;
       background: radial-gradient(circle, #f8fafc 0%, #cbd5e1 48%, #eab308 52%, #ca8a04 100%);
       border: 2px solid #854d0e; color: #0f172a;
     }
@@ -98,22 +98,41 @@
       background: #ffffff !important; border: 1.5px solid #38bdf8;
       border-radius: 7px 7px 7px 2px; color: #0369a1 !important;
       font-family: 'Inter', sans-serif; font-weight: 800;
+      white-space: nowrap;
     }
     .instruction-marquee-box {
       overflow: hidden; white-space: nowrap;
       background: #fef9c3 !important; border: 1px solid #eab308;
-      border-radius: 6px; padding: 1px 6px; height: 22px;
-      display: flex; align-items: center; flex: 1 1 auto; min-width: 140px;
+      border-radius: 6px; padding: 1px 8px; height: 23px;
+      display: flex; align-items: center; flex: 1 1 320px; min-width: 240px;
     }
     .instruction-marquee-track {
       display: inline-block; padding-left: 100%;
-      animation: howToPlayScroll 20s linear infinite;
+      animation: howToPlayScroll 22s linear infinite;
       font-size: 13px; font-weight: 800; color: #713f12 !important; line-height: 1.15;
     }
     @keyframes howToPlayScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-100%); }
     }
+    @keyframes nextActionPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 2.5px #facc15, 0 0 10px rgba(250, 204, 21, 0.85);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 4.5px #f97316, 0 0 16px rgba(249, 115, 22, 0.95);
+        transform: scale(1.07);
+      }
+    }
+    .next-action-blink {
+      animation: nextActionPulse 0.95s ease-in-out infinite !important;
+      outline: 2px solid #fde047 !important;
+      outline-offset: 1px;
+      position: relative;
+      z-index: 15;
+    }
+
     .frac {
       display: inline-flex; flex-direction: column; align-items: center;
       justify-content: center; line-height: 1.02; font-family: 'Inter', sans-serif; font-weight: 800;
@@ -207,7 +226,7 @@
   </style>
 </head>
 <body class="flex flex-col items-center justify-start p-1.5 sm:p-2">
-  <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-6xl bg-slate-800 text-white px-2 py-1 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-nowrap items-center justify-between gap-1.5 text-[10.5px]">
+  <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-6xl bg-slate-800 text-white px-2 py-1 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-nowrap items-center justify-between gap-1 text-[10.5px]">
     <div class="flex items-center gap-1 shrink-0">
       <a href="index.html" aria-label="Home" data-tip="Home: Return to index page" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-1.5 py-0.5 rounded border border-slate-500 transition inline-flex items-center justify-center text-[10.5px]">🏠</a>
       <div class="inline-flex items-center bg-slate-700 border border-slate-500 rounded px-0.5 py-0.5 text-[10px]">
@@ -215,13 +234,13 @@
         <button type="button" onclick="toggleFullScreenMode()" data-tip="Toggle Full Screen" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">[]</button>
         <button type="button" onclick="adjustZoom(0.1)" data-tip="Zoom In" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">+</button>
       </div>
-      <div class="badge-l1 px-1.5 py-0.5 text-[10px] tracking-tight" id="badgeActivityCode" data-tip="Activity: Fractions of Coins (MQ52)">MQ52</div>
-      <span id="mainQuestionTitle" data-tip="Question instruction" class="bg-sky-900 border border-sky-400/60 text-sky-100 font-extrabold px-1.5 py-0.5 rounded text-[11.5px] whitespace-nowrap">சரியான விடைகளைத் தேர்ந்தெடு (5 × 1 = 5)</span>
+      <div class="badge-l1 px-1.5 py-0.5 text-[10px] tracking-tight" id="badgeActivityCode" data-tip="Activity: Fractions of Coins (MQ52 L01)">MQ52 L01</div>
+      <span id="mainQuestionTitle" data-tip="Question instruction" class="bg-sky-900 border border-sky-400/60 text-sky-100 font-extrabold px-1.5 py-0.5 rounded text-[11px] whitespace-nowrap">சரியான 3 விடைகளைத் தேர்ந்தெடு</span>
       <span id="topBarStuIdentity" data-tip="Stu_ID / Mem_ID (4 Chars) & Name" class="bg-indigo-700 border border-indigo-400 text-white font-mono font-extrabold px-1.5 py-0.5 rounded text-[10px] whitespace-nowrap">5B15 • Admin</span>
     </div>
 
     <div class="instruction-marquee-box" data-tip="How to play scrolling instructions">
-      <div class="instruction-marquee-track" id="howToPlayScrollingTrack">விளையாடும் முறை: நாணயப் பலகையில் சரியான நாணயங்களைத் தேர்ந்தெடுத்து OK அழுத்திய பிறகே விடைகள் காட்டப்படும்; 3 சரியான விடைகளைத் தேர்ந்தெடுத்து 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்.</div>
+      <div class="instruction-marquee-track" id="howToPlayScrollingTrack">விளையாடும் முறை: நாணயப் பலகையில் சரியான நாணயங்களைத் தேர்ந்தெடுத்து OK அழுத்திய பிறகே விடைகள் காட்டப்படும்; எல்லா கேள்விகளுக்கும் TTS, STT மற்றும் ஒலிப்பதிவு முயற்சிகளை முடித்து 3 சரியான விடைகளைத் தேர்ந்தெடுத்து 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்.</div>
     </div>
 
     <div class="flex items-center gap-1 shrink-0">
@@ -232,7 +251,7 @@
       </div>
       <span class="bg-slate-700 px-1.5 py-0.5 rounded text-sky-300 font-mono font-bold text-[10px]" id="timerDisplay" data-tip="Elapsed time (no time limit)">00:00:00</span>
       <span class="bg-indigo-700 px-1.5 py-0.5 rounded text-indigo-100 font-bold border border-indigo-500 text-[10px]" id="dayBadge" data-tip="Current day out of 3">D1/3</span>
-      <button id="checkBtn" onclick="checkAnswers()" aria-label="Submit" data-tip="Submit answers (100% score required)" class="px-1.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] cursor-pointer">✔</button>
+      <button id="checkBtn" onclick="checkAnswers()" aria-label="Submit" data-tip="Submit answers (100% score + TTS/STT/Audio required)" class="px-1.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] cursor-pointer">✔</button>
       <button id="clearBtn" onclick="clearCurrentSlots()" aria-label="Clear" data-tip="Clear selected answers" class="px-1.5 py-0.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[10px] cursor-pointer">🧹</button>
       <button type="button" id="viewReportsLeaderboardBtn" onclick="openReportsAndLeaderboardModal(false)" data-tip="View Reports & LeaderBoard in full screen" class="px-1.5 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-[10px] cursor-pointer whitespace-nowrap">LB</button>
       <button id="day2Btn" onclick="startDay(2, true)" aria-label="Day 2" data-tip="Start Day 2 (English Medium)" class="px-1.5 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-[10px] cursor-pointer">D2</button>
@@ -253,7 +272,7 @@
 
       <div class="option-bank px-2.5 py-2 mt-2">
         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-orange-900/90 tracking-wide px-0.5">
-          <span id="coinLegendText">Indian Coins: ₹1 • ₹2 • ₹5 • ₹10 • Confirm coins with OK to reveal 3 correct combinations &amp; 1 distractor per question</span>
+          <span id="coinLegendText">Indian Coins: ₹1 • ₹2 • ₹5 • ₹10 • Confirm coins with OK to reveal 3 distinct answers &amp; 1 distractor per question</span>
           <span id="liveStatusReadout" data-tip="Live voice, recording, and recall status" class="font-semibold text-slate-800">Ready</span>
         </div>
       </div>
@@ -266,7 +285,7 @@
     <div id="centerAlertCard" class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border-2 border-sky-400 text-center space-y-3 animate-pop">
       <div id="centerAlertIcon" class="w-12 h-12 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center mx-auto text-2xl font-extrabold">i</div>
       <h3 id="centerAlertTitle" class="text-base font-extrabold text-slate-900">Notice</h3>
-      <p id="centerAlertText" class="text-xs sm:text-sm font-bold text-slate-700 leading-relaxed"></p>
+      <p id="centerAlertText" class="text-xs sm:text-sm font-bold text-slate-700 leading-relaxed whitespace-pre-line"></p>
       <button type="button" onclick="closeCenterAlert()" class="w-full py-2 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs cursor-pointer">OK</button>
     </div>
   </div>
@@ -334,7 +353,7 @@
       <button type="button" onclick="closeCompletionModal()" aria-label="Close Pop-up" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs cursor-pointer">✕</button>
       <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl font-extrabold">★</div>
       <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">26-27_T2_S5_MQ52_L01 Complete!</h2>
-      <p class="text-xs sm:text-sm text-slate-600 font-medium">100% Score Submission, Recalled TTS &amp; Fullscreen Screenshot saved for Day <span id="sumDayNum">1</span>/3.</p>
+      <p class="text-xs sm:text-sm text-slate-600 font-medium">100% Score Submission, TTS/STT/Audio Attempts &amp; Fullscreen Screenshot saved for Day <span id="sumDayNum">1</span>/3.</p>
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-left text-xs sm:text-sm space-y-1.5">
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Stu_ID (4):</span> <span class="font-bold text-indigo-700 font-mono" id="sumStudentId">--</span></div>
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Name:</span> <span class="font-bold text-slate-800" id="sumStudentName">--</span></div>
@@ -343,11 +362,15 @@
       </div>
       <div class="flex flex-col sm:flex-row gap-2 pt-1">
         <button type="button" onclick="openReportsAndLeaderboardModal(true)" class="flex-1 py-2.5 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs sm:text-sm cursor-pointer">View Reports &amp; LeaderBoard</button>
-        <a href="26-27_T2_S5_MQ52_L2.html" class="flex-1 py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm text-center">Next: Level 2 →</a>
+        <a id="nextLevelLink" href="26-27_T2_S5_MQ52_L02.html" class="flex-1 py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm text-center">Next: Level 2 →</a>
       </div>
       <button type="button" onclick="closeCompletionModal()" class="w-full py-1.5 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">Close Pop-up</button>
     </div>
   </div>
+
+
+
+
 
   <script>
     const MAX_Q = 5;
@@ -356,7 +379,7 @@
     const ADMIN_SHORT_CODE = "5B15";
     const SKIP_PASSWORD = "DURAI";
     const MAX_CHANCES_PER_ITEM_LANG = 3;
-    const GOOGLE_SCRIPT_URL = "AKfycbzCg1lBrSVDcCeL68_2-SdOQU7OeVM_rBO-cOe3gGrtnmlHG5lIV7Dz_L5yjr055EWL";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzCg1lBrSVDcCeL68_2-SdOQU7OeVM_rBO-cOe3gGrtnmlHG5lIV7Dz_L5yjr055EWL/exec";
     const SCREENSHOT_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
     const AUDIO_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link";
     const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -379,13 +402,13 @@
     let currentZoom = 1;
     const MEDIUM_TEXT = {
       EN: {
-        title: "Choose all 3 correct coin sets (5 × 1 = 5)",
-        howToPlay: "How to play: Select matching coins in Coin Helper and click OK to reveal options, pick all 3 right coin sets (avoiding the 1 distractor), and submit with 100% score.",
+        title: "Choose all 3 correct coin sets",
+        howToPlay: "How to play: Tick Q1–Q5, select matching coins in Coin Helper and click OK to reveal options, pick all 3 right answers, complete TTS/STT/Audio on every question, and submit with 100% score.",
         labels: ["A)", "B)", "C)", "D)"]
       },
       TA: {
-        title: "சரியான 3 விடைகளைத் தேர்ந்தெடு (5 × 1 = 5)",
-        howToPlay: "விளையாடும் முறை: நாணயப் பலகையில் சரியான நாணயங்களைத் தேர்ந்தெடுத்து OK அழுத்திய பிறகே விடைகள் காட்டப்படும்; 3 சரியான விடைகளைத் தேர்ந்தெடுத்து 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்.",
+        title: "சரியான 3 விடைகளைத் தேர்ந்தெடு",
+        howToPlay: "விளையாடும் முறை: நாணயப் பலகையில் சரியான நாணயங்களைத் தேர்ந்தெடுத்து OK அழுத்திய பிறகே விடைகள் காட்டப்படும்; எல்லா கேள்விகளுக்கும் TTS, STT மற்றும் ஒலிப்பதிவு முயற்சிகளை முடித்து 3 சரியான விடைகளைத் தேர்ந்தெடுத்து 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்.",
         labels: ["அ)", "ஆ)", "இ)", "ஈ)"]
       }
     };
@@ -425,23 +448,79 @@
         : (urlParams.has("pinCode") ? String(urlParams.get("pinCode") || "").trim() : "630561")
     };
 
-    function getThreeDistinctCoinSetsForAmount(amt) {
+    function syncTopBarAndLinks() {
+      const badgeEl = document.getElementById("badgeActivityCode");
+      if (badgeEl) badgeEl.textContent = `${lmsContext.gameCode} L0${LEVEL_NUM}`;
+      const nextLink = document.getElementById("nextLevelLink");
+      if (nextLink) {
+        const nextLvlCode = String(LEVEL_NUM + 1).padStart(2, "0");
+        nextLink.href = `26-27_T2_S5_${lmsContext.gameCode}_L${nextLvlCode}.html${window.location.search}`;
+      }
+    }
+
+    const RUPEE_WORDS_TA = {
+      1: "ஒரு ரூபாய்", 2: "இரண்டு ரூபாய்", 3: "மூன்று ரூபாய்", 4: "நான்கு ரூபாய்",
+      5: "ஐந்து ரூபாய்", 6: "ஆறு ரூபாய்", 8: "எட்டு ரூபாய்", 9: "ஒன்பது ரூபாய்",
+      10: "பத்து ரூபாய்", 12: "பன்னிரண்டு ரூபாய்", 15: "பதினைந்து ரூபாய்"
+    };
+    const RUPEE_WORDS_EN = {
+      1: "One rupee", 2: "Two rupees", 3: "Three rupees", 4: "Four rupees",
+      5: "Five rupees", 6: "Six rupees", 8: "Eight rupees", 9: "Nine rupees",
+      10: "Ten rupees", 12: "Twelve rupees", 15: "Fifteen rupees"
+    };
+
+    function getAmountInWords(amt, lang = currentMedium) {
       const n = Number(amt);
-      const pools = {
-        1:  [[1], [1], [1]],
-        2:  [[2], [1, 1], [1, 1]],
-        3:  [[2, 1], [1, 1, 1], [1, 2]],
-        4:  [[2, 2], [2, 1, 1], [1, 1, 2]],
-        5:  [[5], [2, 2, 1], [2, 1, 2]],
-        6:  [[5, 1], [2, 2, 2], [1, 5]],
-        8:  [[5, 2, 1], [2, 2, 2, 2], [5, 1, 2]],
+      if (lang === "TA") return RUPEE_WORDS_TA[n] || `${numberToTamilWords(n)} ரூபாய்`;
+      const w = RUPEE_WORDS_EN[n] || `${numberToEnglishWords(n)} rupees`;
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    }
+
+    function getDistinctAnswerRepresentationsForAmount(amt) {
+      const n = Number(amt);
+      const uniqueCoinPools = {
+        1:  [[1]],
+        2:  [[2], [1, 1]],
+        3:  [[2, 1], [1, 1, 1]],
+        4:  [[2, 2], [2, 1, 1], [1, 1, 1, 1]],
+        5:  [[5], [2, 2, 1], [2, 1, 1, 1]],
+        6:  [[5, 1], [2, 2, 2], [2, 2, 1, 1]],
+        8:  [[5, 2, 1], [2, 2, 2, 2], [5, 1, 1, 1]],
+        9:  [[5, 2, 2], [5, 2, 1, 1], [2, 2, 2, 2, 1]],
         10: [[10], [5, 5], [5, 2, 2, 1]],
-        12: [[10, 2], [5, 5, 2], [2, 10]],
-        15: [[10, 5], [5, 5, 5], [5, 10]]
+        12: [[10, 2], [5, 5, 2], [10, 1, 1]],
+        15: [[10, 5], [5, 5, 5], [10, 2, 2, 1]]
       };
-      const base = pools[n];
-      if (base) return base.slice(0, 3);
-      return [[n], [n], [n]];
+      const sets = uniqueCoinPools[n] || [[n]];
+      const items = sets.slice(0, 3).map(coins => ({
+        kind: "coins",
+        val: n,
+        coins,
+        isCorrect: true
+      }));
+      while (items.length < 3) {
+        items.push({
+          kind: "words",
+          val: n,
+          coins: [],
+          isCorrect: true
+        });
+      }
+      return items;
+    }
+
+    function formatTamilFractionTts(num, den) {
+      if (num === 1 && den === 2) return "அரை பங்கு";
+      if (num === 1 && den === 4) return "கால் பங்கு";
+      if (num === 3 && den === 4) return "முக்கால் பங்கு";
+      return `${den}ல் ${num} பங்கு`;
+    }
+
+    function formatEnglishFractionTts(num, den) {
+      if (num === 1 && den === 2) return "half";
+      if (num === 1 && den === 4) return "one fourth";
+      if (num === 3 && den === 4) return "three fourths";
+      return `${num} by ${den}`;
     }
 
     function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
@@ -486,17 +565,15 @@
         { type: "coins", promptCoins: q5Pick.coins, amount: q5Pick.total, num: 1, den: 4, ansVal: q5Pick.ans }
       ];
 
-      const allPossibleVals = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15];
+      const allPossibleVals = [1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15];
       return rawSpecs.map((spec, idx) => {
-        const rightSets = getThreeDistinctCoinSetsForAmount(spec.ansVal);
+        const rightItems = getDistinctAnswerRepresentationsForAmount(spec.ansVal);
         const distractorVal = pickRandom(allPossibleVals.filter(v => v !== spec.ansVal));
-        const distractorCoins = getThreeDistinctCoinSetsForAmount(distractorVal)[0];
+        const distractorCoins = getDistinctAnswerRepresentationsForAmount(distractorVal)[0].coins;
 
         const options = shuffleArray([
-          { val: spec.ansVal, coins: rightSets[0], isCorrect: true },
-          { val: spec.ansVal, coins: rightSets[1], isCorrect: true },
-          { val: spec.ansVal, coins: rightSets[2], isCorrect: true },
-          { val: distractorVal, coins: distractorCoins, isCorrect: false }
+          ...rightItems,
+          { kind: "coins", val: distractorVal, coins: distractorCoins, isCorrect: false }
         ]);
         const correctIndices = options.map((o, i) => o.isCorrect ? i : -1).filter(i => i >= 0);
         return { roman: roman[idx], ...spec, options, correctIndices };
@@ -520,8 +597,11 @@
     const sessionRecordingLinks = [];
     let sheetGameRecords = [];
     const sttRecallToggle = {};
-    const audioRecallToggle = {};
     const recalledTtsByQ = {};
+
+    const ttsAttemptsByQ = {};
+    const sttAttemptsByQ = {};
+    const audioAttemptsByQ = {};
 
     let selectedHelperQuestionIdx = null;
     const helperQuestionCheckedRight = {};
@@ -535,12 +615,108 @@
       return m ? Number(m[1]) : 1;
     }
 
+    function recordTtsAttempt(qNum) {
+      const n = Number(qNum);
+      if (n >= 1 && n <= MAX_Q) {
+        ttsAttemptsByQ[n] = (ttsAttemptsByQ[n] || 0) + 1;
+      }
+    }
+
+    function recordSttAttempt(qNum) {
+      const n = Number(qNum);
+      if (n >= 1 && n <= MAX_Q) {
+        sttAttemptsByQ[n] = (sttAttemptsByQ[n] || 0) + 1;
+      }
+    }
+
+    function recordAudioAttempt(qNum) {
+      const n = Number(qNum);
+      if (n >= 1 && n <= MAX_Q) {
+        audioAttemptsByQ[n] = (audioAttemptsByQ[n] || 0) + 1;
+      }
+    }
+
     function resetMandatoryUsageTicks() {
       selectedHelperQuestionIdx = null;
       chosenHelperCoins = [];
       for (let i = 1; i <= MAX_Q; i++) {
         delete helperQuestionCheckedRight[i];
         delete recalledTtsByQ[i];
+        delete ttsAttemptsByQ[i];
+        delete sttAttemptsByQ[i];
+        delete audioAttemptsByQ[i];
+      }
+    }
+
+    function getNextActionTarget() {
+      if (levelCompleted) return null;
+      for (let idx = 0; idx < MAX_Q; idx++) {
+        const qNum = idx + 1;
+        const row = currentRows[idx];
+        if (!row) continue;
+
+        if (!helperQuestionCheckedRight[qNum]) {
+          if (selectedHelperQuestionIdx !== idx) {
+            return { type: "qCheckbox", qNum };
+          }
+          const chosenSum = chosenHelperCoins.reduce((a, b) => a + b, 0);
+          if (chosenSum === row.ansVal && chosenHelperCoins.length > 0) {
+            return { type: "helperOk", qNum };
+          }
+          return { type: "helperCoin", qNum, needed: Math.max(0, row.ansVal - chosenSum) };
+        }
+
+        if (!isQuestionAnsweredCorrectly(row, selectedAnswers[idx])) {
+          return { type: "mcqOption", qIdx: idx, qNum };
+        }
+        if ((ttsAttemptsByQ[qNum] || 0) < 1) {
+          return { type: "tts", qNum };
+        }
+        if ((sttAttemptsByQ[qNum] || 0) < 1) {
+          return { type: "stt", qNum };
+        }
+        const tag = currentMedium === "EN" ? `q${qNum}` : `a${qNum}`;
+        const slot = getAudioSlot(tag);
+        if ((audioAttemptsByQ[qNum] || 0) < 1 || slot.mode !== "record") {
+          return { type: "audio", qNum, mode: slot.mode };
+        }
+      }
+      return { type: "submit" };
+    }
+
+    function applyNextActionBlink() {
+      document.querySelectorAll(".next-action-blink").forEach(el => el.classList.remove("next-action-blink"));
+      const next = getNextActionTarget();
+      if (!next) return;
+
+      if (next.type === "qCheckbox") {
+        document.getElementById(`helper-q-label-${next.qNum}`)?.classList.add("next-action-blink");
+      } else if (next.type === "helperCoin") {
+        const rem = next.needed;
+        const bestCoin = [10, 5, 2, 1].find(c => c <= rem) || 1;
+        document.getElementById(`helper-coin-btn-${bestCoin}`)?.classList.add("next-action-blink");
+      } else if (next.type === "helperOk") {
+        document.getElementById("helperConfirmOkBtn")?.classList.add("next-action-blink");
+      } else if (next.type === "mcqOption") {
+        const row = currentRows[next.qIdx];
+        const picked = new Set(selectedAnswers[next.qIdx] || []);
+        const wrongPicked = [...picked].find(i => !row.correctIndices.includes(i));
+        if (wrongPicked !== undefined) {
+          document.getElementById(`mcq-opt-${next.qIdx}-${wrongPicked}`)?.classList.add("next-action-blink");
+        } else {
+          const missingIdx = row.correctIndices.find(i => !picked.has(i));
+          if (missingIdx !== undefined) {
+            document.getElementById(`mcq-opt-${next.qIdx}-${missingIdx}`)?.classList.add("next-action-blink");
+          }
+        }
+      } else if (next.type === "tts") {
+        document.getElementById(`tts-btn-${next.qNum}`)?.classList.add("next-action-blink");
+      } else if (next.type === "stt") {
+        document.getElementById(`stt-btn-${next.qNum}`)?.classList.add("next-action-blink");
+      } else if (next.type === "audio") {
+        document.getElementById(`audio-btn-${next.qNum}`)?.classList.add("next-action-blink");
+      } else if (next.type === "submit") {
+        document.getElementById("checkBtn")?.classList.add("next-action-blink");
       }
     }
 
@@ -584,16 +760,19 @@
       if (chosenHelperCoins.length >= 12) return;
       chosenHelperCoins.push(Number(coinVal));
       renderCoinHelper();
+      applyNextActionBlink();
     }
 
     function removeHelperCoinAt(idx) {
       chosenHelperCoins.splice(idx, 1);
       renderCoinHelper();
+      applyNextActionBlink();
     }
 
     function clearHelperCoins() {
       chosenHelperCoins = [];
       renderCoinHelper();
+      applyNextActionBlink();
     }
 
     function confirmHelperCoinsOk() {
@@ -609,7 +788,15 @@
       if (row && Math.abs(targetVal - row.ansVal) < 0.01 && chosenSum === targetVal && chosenHelperCoins.length > 0) {
         helperQuestionCheckedRight[qNum] = true;
         playSound("place");
-        setStatusReadout(`Q${qNum} coins confirmed (₹${chosenSum}) ✓ — Pick 3 right coin sets`);
+        setStatusReadout(`Q${qNum} coins confirmed (₹${chosenSum}) ✓ — Pick 3 right answers`);
+        const nextPendingIdx = currentRows.findIndex((_, i) => !helperQuestionCheckedRight[i + 1]);
+        if (nextPendingIdx >= 0) {
+          selectedHelperQuestionIdx = nextPendingIdx;
+          helperTotalRupees = currentRows[nextPendingIdx].amount;
+          helperFractionNum = currentRows[nextPendingIdx].num;
+          helperFractionDen = currentRows[nextPendingIdx].den;
+          chosenHelperCoins = [];
+        }
       } else {
         helperQuestionCheckedRight[qNum] = false;
         playSound("remove");
@@ -626,7 +813,7 @@
 
       const totals = [2, 4, 6, 8, 10, 12, 16, 20];
       const totalBtns = totals.map(t =>
-        `<button type="button" onclick="setHelperTotal(${t})" data-tip="Amount ₹${t}" class="px-1.5 py-0.5 rounded border text-[11px] font-extrabold cursor-pointer ${helperTotalRupees === t ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">₹${t}</button>`
+        `<button type="button" onclick="setHelperTotal(${t})" data-tip="Amount ₹${t}" class="px-2 py-0.5 rounded border text-[12.5px] font-extrabold cursor-pointer ${helperTotalRupees === t ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">₹${t}</button>`
       ).join("");
 
       const fracs = [
@@ -635,53 +822,52 @@
         { num: 3, den: 4, label: "3/4" }
       ];
       const fracBtns = fracs.map(f =>
-        `<button type="button" onclick="setHelperFraction(${f.num},${f.den})" data-tip="Fraction ${f.label}" class="px-2 py-0.5 rounded border text-[11px] font-extrabold cursor-pointer ${(helperFractionNum === f.num && helperFractionDen === f.den) ? 'bg-amber-500 text-slate-950 border-amber-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-amber-50'}">${f.label}</button>`
+        `<button type="button" onclick="setHelperFraction(${f.num},${f.den})" data-tip="Fraction ${f.label}" class="px-2.5 py-0.5 rounded border text-[12.5px] font-extrabold cursor-pointer ${(helperFractionNum === f.num && helperFractionDen === f.den) ? 'bg-amber-500 text-slate-950 border-amber-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-amber-50'}">${f.label}</button>`
       ).join("");
 
       const coinPickerBtns = [1, 2, 5, 10].map(cVal =>
-        `<button type="button" onclick="addHelperCoin(${cVal})" data-tip="Add ₹${cVal} coin" class="indian-coin coin-${cVal} cursor-pointer hover:scale-105 transition">₹${cVal}</button>`
+        `<button type="button" id="helper-coin-btn-${cVal}" onclick="addHelperCoin(${cVal})" data-tip="Add ₹${cVal} coin" class="indian-coin coin-${cVal} cursor-pointer hover:scale-105 transition">₹${cVal}</button>`
       ).join("");
 
       const chosenCoinsHTML = chosenHelperCoins.length
         ? chosenHelperCoins.map((cVal, idx) =>
             `<button type="button" onclick="removeHelperCoinAt(${idx})" title="Remove ₹${cVal}" class="indian-coin coin-${cVal} cursor-pointer hover:opacity-80">₹${cVal}</button>`
           ).join("")
-        : `<span class="text-[11px] text-slate-400 font-semibold">Pick coins →</span>`;
+        : `<span class="text-[12px] text-slate-300 font-semibold">Pick coins →</span>`;
 
       const checkboxesHTML = Array.from({ length: MAX_Q }, (_, idx) => {
         const qNum = idx + 1;
         const isSel = selectedHelperQuestionIdx === idx;
         const isRight = Boolean(helperQuestionCheckedRight[qNum]);
         const stateCls = isRight ? "verified-right" : (isSel ? "selected-q" : "");
-        return `<label class="helper-q-chk-label ${stateCls}" data-tip="Link Coin Helper to Q${qNum}"><input type="checkbox" ${isSel ? "checked" : ""} onchange="selectHelperQuestionCheckbox(${qNum})" class="w-3 h-3 cursor-pointer" /><span>Q${qNum}${isRight ? "✓" : ""}</span></label>`;
+        return `<label id="helper-q-label-${qNum}" class="helper-q-chk-label ${stateCls}" data-tip="Link Coin Helper to Q${qNum}"><input type="checkbox" ${isSel ? "checked" : ""} onchange="selectHelperQuestionCheckbox(${qNum})" class="w-3.5 h-3.5 cursor-pointer" /><span>Q${qNum}${isRight ? "✓" : ""}</span></label>`;
       }).join("");
 
       container.innerHTML = `
         <div class="coin-helper-panel">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-1 flex-wrap">
-              <span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-0.5">Amount:</span>
+            <div class="flex items-center gap-1.5 flex-wrap">
               ${totalBtns}
-              <span class="mx-1 text-slate-400 font-bold">•</span>
+              <span class="mx-0.5 text-slate-400 font-bold text-sm">•</span>
               ${fracBtns}
-              <span class="mx-1 text-slate-400 font-bold">•</span>
-              <span class="text-[11px] font-extrabold text-slate-700 mr-0.5">Coins:</span>
-              <span class="inline-flex items-center gap-1">${coinPickerBtns}</span>
+              <span class="mx-0.5 text-slate-400 font-bold text-sm">•</span>
+              <span class="inline-flex items-center gap-1.5">${coinPickerBtns}</span>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap">
-              <div class="bg-slate-800 border border-slate-700 text-white px-2 py-1 rounded-md text-[11.5px] font-extrabold flex items-center gap-1.5 flex-wrap">
+              <div class="bg-slate-800 border border-slate-700 text-white px-2.5 py-1 rounded-md text-[13px] font-extrabold flex items-center gap-1.5 flex-wrap">
                 <span>${helperFractionNum}/${helperFractionDen} of ₹${helperTotalRupees}</span>
                 <span class="text-slate-400">|</span>
                 <span class="inline-flex items-center gap-1 flex-wrap">${chosenCoinsHTML}</span>
                 <span class="text-sky-300 font-mono">= ₹${chosenSum}</span>
-                <button type="button" onclick="confirmHelperCoinsOk()" data-tip="Confirm chosen coins" class="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[10.5px] font-black cursor-pointer">OK</button>
-                <button type="button" onclick="clearHelperCoins()" data-tip="Clear chosen coins" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-[10px] text-slate-200 cursor-pointer">✕</button>
+                <button type="button" id="helperConfirmOkBtn" onclick="confirmHelperCoinsOk()" data-tip="Confirm chosen coins" class="px-2.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[11.5px] font-black cursor-pointer">OK</button>
+                <button type="button" onclick="clearHelperCoins()" data-tip="Clear chosen coins" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-[11px] text-slate-200 cursor-pointer">✕</button>
               </div>
               <span class="inline-flex items-center gap-1">${checkboxesHTML}</span>
             </div>
           </div>
         </div>
       `;
+      applyNextActionBlink();
     }
 
     function handleSttButtonAction(e, contextTag) { toggleSpeechToText(contextTag); }
@@ -694,9 +880,12 @@
     function recallAllTtsTextsOnScreen() {
       currentRows.forEach((row, idx) => {
         const qNum = idx + 1;
-        recalledTtsByQ[qNum] = currentMedium === "TA"
-          ? `ரூபாய் ${row.amount} இல் ${row.num}/${row.den} பகுதி = ₹${row.ansVal}`
-          : `${row.num}/${row.den} of ₹${row.amount} = ₹${row.ansVal}`;
+        if (!recalledTtsByQ[qNum]) {
+          recalledTtsByQ[qNum] = currentMedium === "TA"
+            ? `ரூபாய் ${row.amount} இல் ${formatTamilFractionTts(row.num, row.den)} = ₹${row.ansVal}`
+            : `${formatEnglishFractionTts(row.num, row.den)} of ₹${row.amount} = ₹${row.ansVal}`;
+        }
+        recordTtsAttempt(qNum);
       });
       renderBoard();
     }
@@ -777,7 +966,7 @@
           gameCode: lmsContext.gameCode, shortCode: lmsContext.shortCode,
           stuId: lmsContext.stuId15, studentName: lmsContext.name,
           level: String(LEVEL_NUM), levelTag: LEVEL_TAG,
-          questionId: qKey, mediaType: "ST", dayId: `L1-D${currentDay}`,
+          questionId: qKey, mediaType: "ST", dayId: `L01-D${currentDay}`,
           medium: currentMedium, chance: String(chanceNum),
           sttWords: safeWordsText, fileName, audioMime: "text/plain",
           audioBase64: textToBase64Utf8(sttFileContent)
@@ -796,7 +985,7 @@
       const sTok = String(lmsContext.shortCode || ADMIN_SHORT_CODE).toUpperCase().slice(0, 4).padEnd(4, "0");
       const qTok = String(questionId || "Q1").toUpperCase().startsWith("Q") ? String(questionId).toUpperCase() : `Q${questionId}`;
       const mTok = String(mediaTag || "AU").toUpperCase() === "ST" ? "ST" : "AU";
-      return `${gTok}_${sTok}_L${LEVEL_NUM}_${qTok}_${mTok}_${formatDriveDateDDMMMYY(now)}-${formatDriveTimeHHMMSS(now)}.${ext}`;
+      return `${gTok}_${sTok}_L0${LEVEL_NUM}_${qTok}_${mTok}_${formatDriveDateDDMMMYY(now)}-${formatDriveTimeHHMMSS(now)}.${ext}`;
     }
 
     function showCenterAlert(title, message, isError = false) {
@@ -878,10 +1067,12 @@
     }
 
     async function handleAudioCycleButton(contextTag = "q1") {
+      const qNum = getQNumberFromTag(contextTag);
       const slot = getAudioSlot(contextTag);
       if (slot.mode === "record") {
         if (!isAdminUser && getUsedChances("REC", contextTag, currentMedium) >= MAX_CHANCES_PER_ITEM_LANG) return;
         if (!consumeChance("REC", contextTag, currentMedium)) return;
+        recordAudioAttempt(qNum);
         const started = await startSlotRecording(contextTag);
         if (started) setSlotAudioMode(contextTag, "stop");
         renderBoard();
@@ -1018,6 +1209,7 @@
     function speakText(txt, qNum = 0, explicitLang = null) {
       if (qNum >= 1 && qNum <= MAX_Q) {
         recalledTtsByQ[qNum] = txt;
+        recordTtsAttempt(qNum);
         renderBoard();
       }
       if (!("speechSynthesis" in window)) return;
@@ -1081,6 +1273,7 @@
       document.getElementById("clearBtn").classList.remove("hidden");
       document.getElementById("feedbackBanner").classList.add("hidden");
       document.getElementById("dayBadge").textContent = `D${currentDay}/3`;
+      syncTopBarAndLinks();
       renderCoinHelper();
       applyMediumHeaders();
       startTimer();
@@ -1133,9 +1326,9 @@
       const sttLeft = Math.max(0, MAX_CHANCES_PER_ITEM_LANG - getUsedChances("STT", tag, currentMedium));
 
       return `
-        <button type="button" ${(!isAdminUser && sttLeft <= 0) ? "disabled" : ""} onclick="handleSttButtonAction(event, '${tag}')" data-tip="${currentMedium} STT (${sttLeft}/3)" class="stt-cycle-btn">🎤${sttLeft}</button>
+        <button type="button" id="stt-btn-${qNum}" ${(!isAdminUser && sttLeft <= 0) ? "disabled" : ""} onclick="handleSttButtonAction(event, '${tag}')" data-tip="${currentMedium} STT (${sttLeft}/3)" class="stt-cycle-btn">🎤${sttLeft}</button>
         <button type="button" onclick="toggleSttRecallMode('${tag}')" data-tip="STT Recall" class="toggle-pill-btn ${isSttRecallOn(tag) ? 'active-on' : 'active-off'}">↺</button>
-        <button type="button" ${(!isAdminUser && slot.mode === "record" && recLeft <= 0) ? "disabled" : ""} onclick="handleAudioCycleButton('${tag}')" data-tip="${meta.tip}" class="audio-cycle-btn ${meta.cls}">${meta.icon}${recLeft}</button>
+        <button type="button" id="audio-btn-${qNum}" ${(!isAdminUser && slot.mode === "record" && recLeft <= 0) ? "disabled" : ""} onclick="handleAudioCycleButton('${tag}')" data-tip="${meta.tip}" class="audio-cycle-btn ${meta.cls}">${meta.icon}${recLeft}</button>
       `;
     }
 
@@ -1155,11 +1348,11 @@
         let questionHTML = "";
         if (row.type === "text") {
           questionHTML = currentMedium === "TA"
-            ? `<span class="font-extrabold text-sky-900 mr-1.5">${row.roman}</span> <span>₹${row.amount} இல் ${fracHTML} பகுதி = _________</span>`
+            ? `<span class="font-extrabold text-sky-900 mr-1.5">${row.roman}</span> <span>₹${row.amount} இல் ${fracHTML} பங்கு = _________</span>`
             : `<span class="font-extrabold text-sky-900 mr-1.5">${row.roman}</span> <span>${fracHTML} of ₹${row.amount} = _________</span>`;
         } else {
           questionHTML = currentMedium === "TA"
-            ? `<span class="font-extrabold text-sky-900 mr-1.5">${row.roman}</span> <span class="inline-flex items-center gap-1.5 flex-wrap">${renderCoinsHTML(row.promptCoins)} <span>-இதில் ${fracHTML} பகுதி = _________</span></span>`
+            ? `<span class="font-extrabold text-sky-900 mr-1.5">${row.roman}</span> <span class="inline-flex items-center gap-1.5 flex-wrap">${renderCoinsHTML(row.promptCoins)} <span>-இதில் ${fracHTML} பங்கு = _________</span></span>`
             : `<span class="font-extrabold text-sky-900 mr-1.5">${row.roman}</span> <span class="inline-flex items-center gap-1.5 flex-wrap"><span>${fracHTML} of</span> ${renderCoinsHTML(row.promptCoins)} <span>= _________</span></span>`;
         }
 
@@ -1167,12 +1360,15 @@
           const isSelected = isAnswerUnlocked && pickedList.includes(oIdx);
           const showCorrectTick = isAnswerUnlocked && levelCompleted && isSelected && opt.isCorrect;
           const cls = showCorrectTick ? "correct" : (isSelected ? "selected" : "");
+          const optBody = opt.kind === "words"
+            ? `<span class="text-xs font-extrabold text-indigo-900">${getAmountInWords(opt.val, currentMedium)}</span>`
+            : renderCoinsHTML(opt.coins);
           const optionContent = isAnswerUnlocked
-            ? `${renderCoinsHTML(opt.coins)}${showCorrectTick ? `<span class="text-emerald-700 font-black text-xs">✓</span>` : ""}`
+            ? `${optBody}${showCorrectTick ? `<span class="text-emerald-700 font-black text-xs">✓</span>` : ""}`
             : `<span class="text-[11px] font-extrabold text-slate-400">Locked</span>`;
 
           return `
-            <button type="button" ${levelCompleted ? "disabled" : ""} onclick="selectMcqOption(${idx}, ${oIdx})"
+            <button type="button" id="mcq-opt-${idx}-${oIdx}" ${levelCompleted ? "disabled" : ""} onclick="selectMcqOption(${idx}, ${oIdx})"
               data-tip="${isAnswerUnlocked ? `Option ${optLabels[oIdx]} (multi-select)` : `Tick Q${qNum} in Coin Helper, choose coins & click OK to reveal`}"
               class="mcq-option-btn ${cls}">
               <span class="font-extrabold text-xs text-slate-800">${optLabels[oIdx]}</span>
@@ -1182,8 +1378,8 @@
         }).join("");
 
         const ttsSpeakArg = currentMedium === "TA"
-          ? `ரூபாய் ${row.amount} இல் ${row.num} கீழ் ${row.den} பகுதி எவ்வளவு?`
-          : `What is ${row.num} by ${row.den} of ${row.amount} rupees?`;
+          ? `ரூபாய் ${row.amount} இல் ${formatTamilFractionTts(row.num, row.den)} எவ்வளவு?`
+          : `What is ${formatEnglishFractionTts(row.num, row.den)} of ${row.amount} rupees?`;
         const ttsLangArg = currentMedium === "TA" ? "ta-IN" : "en-IN";
 
         const latestStt = isSttRecallOn(tag)
@@ -1207,13 +1403,14 @@
           </td>
           <td class="media-action-cell text-right">
             <div class="inline-flex items-center justify-end gap-0.5 w-auto">
-              <button type="button" onclick="speakText('${ttsSpeakArg}', ${qNum}, '${ttsLangArg}')" data-tip="Listen to Q${qNum}" class="tts-btn">🔊</button>
+              <button type="button" id="tts-btn-${qNum}" onclick="speakText('${ttsSpeakArg}', ${qNum}, '${ttsLangArg}')" data-tip="Listen to Q${qNum}" class="tts-btn">🔊</button>
               ${renderAudioControlsCell(tag, qNum)}
             </div>
           </td>
         `;
         tbody.appendChild(tr);
       });
+      applyNextActionBlink();
     }
 
     function showBanner(msg, type) {
@@ -1236,10 +1433,73 @@
       }
     }
 
+    async function waitForTtsToFinish(maxWaitMs = 2500) {
+      if (!("speechSynthesis" in window)) return;
+      const start = Date.now();
+      while (window.speechSynthesis.speaking && (Date.now() - start) < maxWaitMs) {
+        await new Promise(r => setTimeout(r, 120));
+      }
+    }
+
+    async function finalizeAndUploadAllAudioSlots() {
+      const keys = Object.keys(audioSlots);
+      for (const key of keys) {
+        const slot = getAudioSlot(key);
+        if (slot.mode === "stop" || slot.mediaRecorder?.state === "recording") {
+          stopSlotTimer(slot);
+          await new Promise(resolve => {
+            const prevStop = slot.mediaRecorder?.onstop;
+            if (slot.mediaRecorder && slot.mediaRecorder.state === "recording") {
+              slot.mediaRecorder.onstop = async (ev) => {
+                if (typeof prevStop === "function") await prevStop(ev);
+                resolve();
+              };
+              try { slot.mediaRecorder.stop(); } catch (e) { resolve(); }
+            } else {
+              resolve();
+            }
+          });
+          slot.mode = "play";
+        }
+        if (slot.blob && !slot.uploaded) {
+          await uploadSlotRecordingNow(key);
+          slot.mode = "record";
+        }
+      }
+      renderBoard();
+    }
+
+    function verifyMediaAttemptsBeforeSubmit() {
+      const missingTts = [];
+      const missingStt = [];
+      const missingAudio = [];
+
+      for (let q = 1; q <= MAX_Q; q++) {
+        const qKey = `Q${q}`;
+        if ((ttsAttemptsByQ[q] || 0) < 1) missingTts.push(qKey);
+        if ((sttAttemptsByQ[q] || 0) < 1) missingStt.push(qKey);
+        if ((audioAttemptsByQ[q] || 0) < 1) missingAudio.push(qKey);
+      }
+
+      if (missingTts.length > 0 || missingStt.length > 0 || missingAudio.length > 0) {
+        const parts = [];
+        if (missingTts.length) parts.push(`TTS attempts (🔊): ${missingTts.join(", ")}`);
+        if (missingStt.length) parts.push(`STT attempts (🎤): ${missingStt.join(", ")}`);
+        if (missingAudio.length) parts.push(`Audio recording attempts (●/■/▶/☁): ${missingAudio.join(", ")}`);
+        showCenterAlert(
+          "Complete TTS, STT & Audio Attempts",
+          `At least 1 attempt is required on every question before submitting:\n• ${parts.join("\n• ")}`,
+          false
+        );
+        return false;
+      }
+      return true;
+    }
+
     async function checkAnswers() {
       if (levelCompleted) return;
       if (selectedAnswers.some(arr => !Array.isArray(arr) || arr.length === 0)) {
-        showCenterAlert("100% Score Required", `Please confirm coins with OK in Coin Helper and select the 3 right coin options for all ${MAX_Q} questions to submit.`, false);
+        showCenterAlert("100% Score Required", `Please confirm coins with OK in Coin Helper and select the 3 right answers for all ${MAX_Q} questions to submit.`, false);
         return;
       }
 
@@ -1251,7 +1511,14 @@
       renderBoard();
 
       if (c < MAX_Q) {
-        showCenterAlert("100% Score Required", `Current score: ${c}/${MAX_Q}. Select all 3 correct coin sets (and exclude the 1 distractor) for all ${MAX_Q} questions to submit.`, false);
+        showCenterAlert("100% Score Required", `Current score: ${c}/${MAX_Q}. Select all 3 correct answers (and exclude the 1 distractor) for all ${MAX_Q} questions to submit.`, false);
+        return;
+      }
+
+      await finalizeAndUploadAllAudioSlots();
+      await waitForTtsToFinish();
+
+      if (!verifyMediaAttemptsBeforeSubmit()) {
         return;
       }
 
@@ -1262,6 +1529,7 @@
 
       document.getElementById("checkBtn").classList.add("hidden");
       document.getElementById("clearBtn").classList.add("hidden");
+      document.querySelectorAll(".next-action-blink").forEach(el => el.classList.remove("next-action-blink"));
 
       recallAllTtsTextsOnScreen();
       await ensureFullScreenForCapture();
@@ -1282,7 +1550,7 @@
           });
           const dataUrl = canvas.toDataURL("image/png", 0.9);
           const fileName = buildMediaFileName("Q1", "png", new Date(), "AU");
-          sessionScreenshots.unshift({ levelTag: LEVEL_TAG, day: `L${LEVEL_NUM}-D${currentDay}`, fileName, viewUrl: AUDIO_DRIVE_FOLDER_URL, savedAt: new Date().toLocaleTimeString(), dataUrl });
+          sessionScreenshots.unshift({ levelTag: LEVEL_TAG, day: `L0${LEVEL_NUM}-D${currentDay}`, fileName, viewUrl: AUDIO_DRIVE_FOLDER_URL, savedAt: new Date().toLocaleTimeString(), dataUrl });
           return dataUrl;
         }
       } catch (e) {}
@@ -1310,6 +1578,7 @@
     }
 
     function openSummary() {
+      syncTopBarAndLinks();
       document.getElementById("sumDayNum").textContent = String(currentDay);
       document.getElementById("sumStudentId").textContent = lmsContext.shortCode;
       document.getElementById("sumStudentName").textContent = lmsContext.name;
@@ -1322,14 +1591,16 @@
     function promptSkipLevel() {
       const entered = prompt("Enter password to skip to Level 2:");
       if (entered && String(entered).trim() === SKIP_PASSWORD) {
-        window.location.href = `26-27_T2_S5_${lmsContext.gameCode}_L2.html${window.location.search}`;
+        window.location.href = `26-27_T2_S5_${lmsContext.gameCode}_L02.html${window.location.search}`;
       }
     }
 
     function toggleSpeechToText(contextTag = "q1") {
+      const qNum = getQNumberFromTag(contextTag);
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) { showCenterAlert("STT Unavailable", "Speech-to-Text is not supported in this browser.", false); return; }
       if (!consumeChance("STT", contextTag, currentMedium)) return;
+      recordSttAttempt(qNum);
       const usedNow = getUsedChances("STT", contextTag, currentMedium);
       renderBoard();
       try {
@@ -1368,7 +1639,7 @@
       cleanupSlotRecorder(slot);
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        slot.stream = stream; slot.chunks = []; slot.blob = null;
+        slot.stream = stream; slot.chunks = []; slot.blob = null; slot.uploaded = false;
         const recorder = new MediaRecorder(stream, { audioBitsPerSecond: 16000 });
         slot.mediaRecorder = recorder;
         recorder.ondataavailable = e => { if (e.data.size > 0) slot.chunks.push(e.data); };
@@ -1413,7 +1684,7 @@
           stuId: lmsContext.stuId15, studentName: lmsContext.name,
           level: String(LEVEL_NUM), levelTag: LEVEL_TAG,
           questionId: String(contextTag || "Q1").toUpperCase(),
-          mediaType: "AU", medium: currentMedium, dayId: `L1-D${currentDay}`,
+          mediaType: "AU", medium: currentMedium, dayId: `L01-D${currentDay}`,
           fileName, audioMime, audioBase64: b64
         }).toString()
       }).catch(() => {});
@@ -1423,10 +1694,10 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       initUniversalTooltips();
+      syncTopBarAndLinks();
       setupDay(initialDayParam);
       fetchSheetGameRecords();
     });
   </script>
 </body>
 </html>
-```[cite: 6]
