@@ -229,7 +229,7 @@
           Panchayat Union Primary School, Anjalam Melur &bull; <span class="text-emerald-400">AMelur-LMS-26-27T2</span>
         </h1>
         <p class="text-[11px] text-slate-400 font-semibold">
-          6 Games x 8+ Levels/Week &bull; Active: M514, MQ52 &bull; Admin: <span class="text-amber-300 font-mono">5B15</span>
+          6 Games x 8+ Levels/Week (Auto-Expandable) &bull; Active: M514, MQ52 &bull; Admin: <span class="text-amber-300 font-mono">5B15</span>
         </p>
       </div>
     </div>
@@ -255,7 +255,6 @@
     <!-- ==================== TAB 1: TABLE 1, TABLE 2 & TABLE 3 ==================== -->
     <section id="portalView" class="space-y-3">
 
-      <!-- Table 1: 6 Games x 8+ Levels Weekly Plan + Standard Tabs + Term-2 Game Codes -->
       <div class="panel-box p-2.5 sm:p-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <div class="flex flex-wrap items-center gap-2">
@@ -263,13 +262,13 @@
               TABLE 1
             </span>
             <h2 class="text-xs sm:text-sm font-extrabold text-white">
-              Weekly 6-Game Plan (Min. 8 Levels / Game) &amp; Term-2 Game Code Selector:
+              Weekly 6-Game Plan (Min. 8+ Levels / Game) &amp; Term-2 Game Code Selector:
             </h2>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
             <div id="selectedGameBanner" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-sky-300">
-              Selected Game: <span id="selectedGameLabel">M514 (8 Levels &bull; Std-5 Term-2 Maths &amp; Story)</span>
+              Selected Game: <span id="selectedGameLabel">M514 (8+ Levels &bull; Std-5 Term-2 Maths &amp; Story)</span>
             </div>
 
             <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-700" id="table1StdBar">
@@ -282,14 +281,13 @@
           </div>
         </div>
 
-        <!-- 6 Games x Minimum 8 Levels Per Week Strip -->
         <div class="mb-3 bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="text-xs font-extrabold text-emerald-400">
-              6 Weekly Games &times; Minimum 8 Levels Each (48 Weekly Levels &bull; 3 Days/Level = 144 Days)
+              6 Weekly Games &times; Minimum 8+ Levels Each (Auto-Expands as New Level HTMLs Are Added)
             </span>
             <span class="text-[11px] font-mono text-slate-300">
-              Available Now: <strong class="text-emerald-300">M514 (L1–L8) • MQ52 (L1)</strong>
+              Available Now: <strong class="text-emerald-300">M514 (L1–L8+) • MQ52 (L1–L8+)</strong>
             </span>
           </div>
           <div id="weeklySixGamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2"></div>
@@ -429,8 +427,8 @@
           <div class="flex items-center gap-2">
             <select id="reportGameFilter" onchange="renderReportsTab()" class="lms-select !w-auto text-xs">
               <option value="ALL">All Listed Codes</option>
-              <option value="M514">M514 (8 Levels)</option>
-              <option value="MQ52">MQ52 (Fractions of Coins)</option>
+              <option value="M514">M514 (8+ Levels)</option>
+              <option value="MQ52">MQ52 (8+ Levels)</option>
               <option value="E529">E529</option>
             </select>
             <button type="button" onclick="fetchDashboardFromServer(true)"
@@ -642,7 +640,7 @@
               placeholder="630561" class="lms-input font-mono dimmed-prefill" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-300 mb-1">Level (Finished dimmed)</label>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">Level (Auto-Expanded)</label>
             <select id="stuLevelSelect" onchange="syncModalDayOptions()" class="lms-select"></select>
           </div>
           <div>
@@ -668,7 +666,7 @@
   </div>
 
   <script>
-    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwvDb-bsKPiQZkpXcDjTdlTLWJQKDjOPQdp0eyPC7OLfcgvUYOGRm0V4-6BRpPHItad/exec";
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzCg1lBrSVDcCeL68_2-SdOQU7OeVM_rBO-cOe3gGrtnmlHG5lIV7Dz_L5yjr055EWL/exec";
     const SHEET_ID = "1NS4mHUb_pouzET4ugHOEjC-gI1L8WtcEyh9RwuuZ04g";
     const ADMIN_SHORT_CODE = "5B15";
     const MIN_LEVELS_PER_GAME = 8;
@@ -701,10 +699,10 @@
       {
         slot: "W1-G2",
         code: "MQ52",
-        title: "Fractions of Coins",
+        title: "Fractions & Measurements",
         std: 5,
         subject: "Mathematics",
-        levelsCount: 1,
+        levelsCount: 8,
         active: true,
         targetFile: "26-27_T2_S5_MQ52_L{lvl}.html"
       },
@@ -754,7 +752,7 @@
 
     const GAME_META = {
       M514: { code: "M514", title: "Term-2 Maths & Story", std: 5, subject: "Mathematics", levels: 8 },
-      MQ52: { code: "MQ52", title: "Fractions of Coins", std: 5, subject: "Mathematics", levels: 1 },
+      MQ52: { code: "MQ52", title: "Fractions & Measurements", std: 5, subject: "Mathematics", levels: 8 },
       M515: { code: "M515", title: "Measurements & Fractions", std: 5, subject: "Mathematics", levels: 8 },
       E530: { code: "E530", title: "Reading & Grammar", std: 5, subject: "English", levels: 8 },
       S515: { code: "S515", title: "Science Activity", std: 5, subject: "Science", levels: 8 },
@@ -868,6 +866,59 @@
         return `${String(Math.floor(sec / 3600)).padStart(2, "0")}:${String(Math.floor((sec % 3600) / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
       }
       return s.slice(0, 8);
+    }
+
+    function getDynamicMaxLevelForGame(gameCode) {
+      const gNorm = normalizeGameKey(gameCode);
+      const meta = GAME_META[gNorm] || { levels: MIN_LEVELS_PER_GAME };
+      let maxLvl = Math.max(MIN_LEVELS_PER_GAME, Number(meta.levels || MIN_LEVELS_PER_GAME));
+
+      (state.records || []).forEach(r => {
+        if (normalizeGameKey(r.gameCode) === gNorm) {
+          const lvl = Number(r.level || 0);
+          if (lvl > maxLvl) maxLvl = lvl;
+        }
+      });
+
+      Object.values(state.dayHistoryByStudent || {}).forEach(stuGames => {
+        const gObj = (stuGames && stuGames[gNorm]) || {};
+        Object.keys(gObj).forEach(k => {
+          const m = k.match(/^L(\d+)-/i);
+          if (m) {
+            const lvl = Number(m[1]);
+            if (lvl > maxLvl) maxLvl = lvl;
+          }
+        });
+      });
+
+      const sCode = formatId4(state.selectedShortCode);
+      if (!isAdminShortCode(sCode)) {
+        let highestCompleted = 0;
+        for (let l = 1; l <= maxLvl; l++) {
+          if (getLevelDayProgress(sCode, gNorm, l).isLevelFinished) {
+            highestCompleted = l;
+          }
+        }
+        if (highestCompleted >= maxLvl) {
+          maxLvl = highestCompleted + 1;
+        }
+      }
+      return maxLvl;
+    }
+
+    function syncExpandedLevelCounts() {
+      WEEKLY_SIX_GAMES.forEach(g => {
+        const dyn = getDynamicMaxLevelForGame(g.code);
+        g.levelsCount = dyn;
+        if (GAME_META[g.code]) GAME_META[g.code].levels = dyn;
+      });
+      const selCode = state.selectedGameCode || "M514";
+      const meta = GAME_META[selCode] || { code: selCode, title: selCode, std: 5, levels: MIN_LEVELS_PER_GAME };
+      const lbl = document.getElementById("selectedGameLabel");
+      if (lbl) {
+        lbl.textContent = `${selCode} (${meta.levels}+ Levels • Std-${meta.std} ${meta.title})`;
+      }
+      renderWeeklySixGamesStrip();
     }
 
     function showCenterPopup(title, message, isError = true) {
@@ -1039,7 +1090,7 @@
             <div class="flex items-center justify-between gap-1 mb-1">
               <span class="font-mono font-black text-xs text-white">${g.code}</span>
               <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded border ${badgeClass}">
-                ${g.active ? `${g.levelsCount} Level${g.levelsCount > 1 ? "s" : ""}` : "Planned"}
+                ${g.active ? `${g.levelsCount}+ Levels` : "Planned"}
               </span>
             </div>
             <div class="text-xs font-bold text-slate-200 truncate">${g.title}</div>
@@ -1053,10 +1104,7 @@
       const clean = String(code || "").trim().toUpperCase();
       if (!ACTIVE_GAME_CODES.has(clean)) return;
       state.selectedGameCode = clean;
-      const meta = GAME_META[clean] || { code: clean, title: clean, std: 5, levels: MIN_LEVELS_PER_GAME };
-      document.getElementById("selectedGameLabel").textContent =
-        `${clean} (${meta.levels} Level${meta.levels > 1 ? "s" : ""} • Std-${meta.std} ${meta.title})`;
-      renderWeeklySixGamesStrip();
+      syncExpandedLevelCounts();
       renderTable1Tables();
       renderShortCodeGrids();
       renderTable3DayStatusMatrix();
@@ -1193,6 +1241,7 @@
     function onStudentCodeClick(code) {
       const cleanCode = formatId4(code);
       state.selectedShortCode = cleanCode;
+      syncExpandedLevelCounts();
       renderShortCodeGrids();
       renderTable3DayStatusMatrix();
 
@@ -1224,6 +1273,7 @@
     function openMemberLoginModal() {
       const code = "MB01";
       state.selectedShortCode = code;
+      syncExpandedLevelCounts();
       renderTable3DayStatusMatrix();
 
       if (hasSubmittedTodayForGame(code, state.selectedGameCode)) {
@@ -1261,8 +1311,7 @@
     function renderTable3DayStatusMatrix() {
       const shortCode = formatId4(state.selectedShortCode || ADMIN_SHORT_CODE);
       const gameCode = state.selectedGameCode || "M514";
-      const meta = GAME_META[gameCode] || { levels: MIN_LEVELS_PER_GAME };
-      const maxLvl = Math.max(1, Number(meta.levels || MIN_LEVELS_PER_GAME));
+      const maxLvl = getDynamicMaxLevelForGame(gameCode);
 
       document.getElementById("preStatusShortCode").textContent = shortCode;
       document.getElementById("preStatusGameCode").textContent = gameCode;
@@ -1350,8 +1399,8 @@
       const shortCode = formatId4(state.selectedShortCode);
       const isAdmin = isAdminShortCode(shortCode);
       const gameCode = state.selectedGameCode;
-      const meta = GAME_META[gameCode] || { levels: MIN_LEVELS_PER_GAME };
-      const maxLvl = Math.max(1, Number(meta.levels || MIN_LEVELS_PER_GAME));
+      const baseMax = getDynamicMaxLevelForGame(gameCode);
+      const maxLvl = isAdmin ? Math.max(baseMax, 12) : baseMax;
 
       let firstChoosable = null;
       const optionsHtml = [];
@@ -1883,6 +1932,7 @@
               state.studentNames[s4] = r.studentName;
             }
           });
+          syncExpandedLevelCounts();
           renderShortCodeGrids();
           renderTable3DayStatusMatrix();
           renderReportsTab();
@@ -1948,7 +1998,7 @@
 
     (function initPortal() {
       setupNoPasteHandlers();
-      renderWeeklySixGamesStrip();
+      syncExpandedLevelCounts();
       selectStandardTab(5);
       renderTable3DayStatusMatrix();
       fetchDashboardFromServer(false);
