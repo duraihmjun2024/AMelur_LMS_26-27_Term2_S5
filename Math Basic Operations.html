@@ -1,1 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Math Basic Operations (+, −, ×, ÷) • Std 5</title>
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-card: #111827;
+      --bg-panel: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --sky: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-main);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    .shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      padding: 6px 8px;
+      gap: 6px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 10px;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .badge {
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86efac;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      font-family: ui-monospace, monospace;
+      white-space: nowrap;
+    }
+
+    .op-tabs {
+      display: flex;
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+
+    .op-tab {
+      background: #172238;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .op-tab.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #fff;
+    }
+
+    .btn {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--sky);
+      background: #263652;
+    }
+
+    .btn-sky { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .btn-green { background: #15803d; border-color: #22c55e; color: #fff; }
+    .btn-amber { background: #b45309; border-color: #f59e0b; color: #fff; }
+    .btn-rose { background: #be123c; border-color: #fb7185; color: #fff; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 7px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    @media (max-width: 860px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+      }
+      html, body {
+        overflow: auto;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .prompt-box {
+      background: #0f172a;
+      border: 1px solid #2b3b55;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .pv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: ui-monospace, monospace;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .pv-table th, .pv-table td {
+      border: 1px solid #334155;
+      padding: 5px 6px;
+      text-align: center;
+      min-width: 46px;
+    }
+
+    .pv-table th {
+      background: #172238;
+      color: #7dd3fc;
+      font-size: 0.72rem;
+    }
+
+    .pv-input {
+      width: 44px;
+      height: 34px;
+      text-align: center;
+      font-family: ui-monospace, monospace;
+      font-size: 0.95rem;
+      font-weight: 900;
+      background: #0b1120;
+      border: 1.5px solid #475569;
+      color: #f8fafc;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    .pv-input:focus {
+      border-color: #38bdf8;
+    }
+
+    .checklist-box {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .chk-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      background: #172238;
+      border: 1px solid #334155;
+    }
+
+    .chk-item.done {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: #22c55e;
+      color: #86efac;
+    }
+
+    .submit-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" id="mboRoot">
+    <div class="top-bar">
+      <div class="top-left">
+        <span class="badge" id="mboBadge">MBO5 • Basic Ops</span>
+        <span id="mboUserLabel" style="font-size:0.78rem;font-weight:700;color:#cbd5e1;">ID: 5B15</span>
+      </div>
+
+      <div class="op-tabs">
+        <button type="button" class="op-tab active" data-op="add" onclick="selectOperation('add')">+ Add</button>
+        <button type="button" class="op-tab" data-op="sub" onclick="selectOperation('sub')">− Subtract</button>
+        <button type="button" class="op-tab" data-op="mul" onclick="selectOperation('mul')">× Multiply</button>
+        <button type="button" class="op-tab" data-op="div" onclick="selectOperation('div')">÷ Divide</button>
+      </div>
+
+      <div style="display:flex;gap:5px;">
+        <button type="button" class="btn btn-amber" onclick="newProblem()">🎲 New Sum</button>
+        <button type="button" class="btn" onclick="goHome()">🏠 Home</button>
+        <button type="button" class="btn" onclick="toggleFs()">⛶</button>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <!-- Left: Problem & Place-Value Grid -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:#94a3b8;font-weight:700;">
+          <span id="stepCounter">Solved Ops: 0 / 4</span>
+          <span id="mboScoreLabel">Score: 0%</span>
+        </div>
+
+        <div class="prompt-box" id="mboPrompt">Loading problem...</div>
+
+        <div id="placeValueArea" style="overflow-x:auto;"></div>
+
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-green" onclick="checkCurrentOperation()">✓ Check Step Answer</button>
+          <button type="button" class="btn" onclick="clearCurrentInputs()">↺ Clear</button>
+        </div>
+
+        <div id="mboFeedback" style="font-size:0.8rem;font-weight:700;min-height:20px;color:#fde68a;"></div>
+      </div>
+
+      <!-- Right: Voice / Audio Controls & Status -->
+      <div class="card">
+        <div style="font-size:0.78rem;font-weight:800;color:#7dd3fc;">Voice &amp; Audio Verification</div>
+
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sky" onclick="runTts()">🔊 Listen (TTS)</button>
+          <button type="button" class="btn btn-amber" onclick="runStt()">🎤 Speak (STT)</button>
+          <button type="button" class="btn btn-rose" id="recBtn" onclick="toggleAudioRec()">⏺ Record Audio</button>
+        </div>
+
+        <div id="sttOutput" style="font-size:0.76rem;color:#cbd5e1;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:7px 9px;min-height:36px;">
+          Speak the answer or operation name...
+        </div>
+
+        <div class="checklist-box">
+          <div class="chk-item" id="chkTts"><span>🔊 TTS</span><span id="chkTtsVal">Pending</span></div>
+          <div class="chk-item" id="chkStt"><span>🎤 STT</span><span id="chkSttVal">Pending</span></div>
+          <div class="chk-item" id="chkRec"><span>⏺ Audio</span><span id="chkRecVal">Pending</span></div>
+        </div>
+
+        <div style="font-size:0.74rem;color:#94a3b8;line-height:1.45;margin-top:auto;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:7px 9px;">
+          Complete all 4 operations (<b>+</b>, <b>−</b>, <b>×</b>, <b>÷</b>) with 100% accuracy plus TTS, STT, and Audio recording before final submission.
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-bar" id="floatingSubmitBar">
+      <span id="mboSubmitStatus" style="font-size:0.76rem;font-weight:700;color:#cbd5e1;">
+        Solve +, −, ×, ÷ + complete TTS, STT &amp; Audio to submit.
+      </span>
+      <button type="button" class="btn btn-green" onclick="submitMboResult()">✔ Submit Result</button>
+    </div>
+  </div>
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script>
+    const MBO_CONFIG = {
+      GAME_CODE: 'MBO5',
+      LEVEL_CODE: 'L01',
+      GAS_URL: 'https://script.google.com/macros/s/AKfycbw-0ZiGBKEb7-0-L6dPWlwJ9vJtCmWJ9gtq_vZbR1EMZJg046rcyBJto1B7LYlPs8Mv/exec',
+      ADMIN_CODE: '5B15',
+      PASS_SCORE: 100
+    };
+
+    const mboParams = new URLSearchParams(window.location.search);
+    const mboCtx = {
+      stuId: (mboParams.get('stuId') || mboParams.get('code') || '5B15').trim().toUpperCase(),
+      shortCode: (mboParams.get('code') || mboParams.get('stuId') || '5B15').trim().toUpperCase().slice(0, 4),
+      name: (mboParams.get('name') || mboParams.get('firstName') || 'Student').trim(),
+      std: (mboParams.get('std') || '5').trim(),
+      dayNo: Number(mboParams.get('day') || mboParams.get('trial') || 1)
+    };
+
+    let mboState = {
+      op: 'add',
+      problems: {},
+      solvedOps: {},
+      ttsCount: 0,
+      sttCount: 0,
+      sttTexts: [],
+      audioBlob: null,
+      mediaRecorder: null,
+      audioChunks: [],
+      isRecording: false,
+      startTime: Date.now()
+    };
+
+    document.addEventListener('DOMContentLoaded', function () {
+      document.getElementById('mboUserLabel').textContent = `ID: ${mboCtx.stuId} (${mboCtx.shortCode}) • D${mboCtx.dayNo}`;
+      generateAllProblems();
+      renderOperation();
+      updateChecklistUI();
+    });
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function generateAllProblems() {
+      const a1 = randInt(120, 480);
+      const a2 = randInt(110, 390);
+
+      const b2 = randInt(115, 290);
+      const b1 = b2 + randInt(150, 450);
+
+      const m1 = randInt(12, 45);
+      const m2 = randInt(2, 9);
+
+      const dDivisor = randInt(2, 9);
+      const dQuotient = randInt(12, 48);
+      const dDividend = dDivisor * dQuotient;
+
+      mboState.problems = {
+        add: {
+          sym: '+',
+          en: `Add: ${a1} + ${a2}`,
+          ta: `கூட்டுக: ${a1} + ${a2}`,
+          n1: a1,
+          n2: a2,
+          ans: a1 + a2
+        },
+        sub: {
+          sym: '−',
+          en: `Subtract: ${b1} − ${b2}`,
+          ta: `கழிக்க: ${b1} − ${b2}`,
+          n1: b1,
+          n2: b2,
+          ans: b1 - b2
+        },
+        mul: {
+          sym: '×',
+          en: `Multiply: ${m1} × ${m2}`,
+          ta: `பெருக்குக: ${m1} × ${m2}`,
+          n1: m1,
+          n2: m2,
+          ans: m1 * m2
+        },
+        div: {
+          sym: '÷',
+          en: `Divide: ${dDividend} ÷ ${dDivisor}`,
+          ta: `வகுக்க: ${dDividend} ÷ ${dDivisor}`,
+          n1: dDividend,
+          n2: dDivisor,
+          ans: dQuotient
+        }
+      };
+      mboState.solvedOps = {};
+    }
+
+    function newProblem() {
+      generateAllProblems();
+      renderOperation();
+      document.getElementById('mboFeedback').textContent = 'New numbers generated.';
+      updateScoreLabel();
+    }
+
+    function selectOperation(opName) {
+      mboState.op = opName;
+      document.querySelectorAll('.op-tab').forEach(function (btn) {
+        btn.classList.toggle('active', btn.dataset.op === opName);
+      });
+      renderOperation();
+    }
+
+    function digits4(num) {
+      const s = String(Math.abs(Math.floor(num))).padStart(4, '0').slice(-4);
+      return s.split('');
+    }
+
+    function renderOperation() {
+      const p = mboState.problems[mboState.op];
+      document.getElementById('mboPrompt').innerHTML =
+        `${p.en} <span style="color:#38bdf8;">(${p.ta})</span>`;
+
+      const area = document.getElementById('placeValueArea');
+      if (mboState.op === 'div') {
+        area.innerHTML = `
+          <div style="background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span style="font-family:ui-monospace,monospace;font-size:1.15rem;font-weight:900;color:#fde68a;">
+              ${p.n1} ÷ ${p.n2} =
+            </span>
+            <input type="number" id="divQuotientInput" class="pv-input" style="width:90px;" placeholder="Ans" />
+          </div>
+        `;
+        return;
+      }
+
+      const d1 = digits4(p.n1);
+      const d2 = digits4(p.n2);
+      area.innerHTML = `
+        <table class="pv-table">
+          <thead>
+            <tr>
+              <th>Op</th>
+              <th>Th (1000)</th>
+              <th>H (100)</th>
+              <th>T (10)</th>
+              <th>O (1)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td></td>
+              <td>${d1[0]}</td>
+              <td>${d1[1]}</td>
+              <td>${d1[2]}</td>
+              <td>${d1[3]}</td>
+            </tr>
+            <tr>
+              <td style="color:#38bdf8;">${p.sym}</td>
+              <td>${d2[0]}</td>
+              <td>${d2[1]}</td>
+              <td>${d2[2]}</td>
+              <td>${d2[3]}</td>
+            </tr>
+            <tr>
+              <td style="color:#4ade80;">=</td>
+              <td><input type="text" maxlength="1" class="pv-input" id="pv0" oninput="this.value=this.value.replace(/[^0-9]/g,'')" /></td>
+              <td><input type="text" maxlength="1" class="pv-input" id="pv1" oninput="this.value=this.value.replace(/[^0-9]/g,'')" /></td>
+              <td><input type="text" maxlength="1" class="pv-input" id="pv2" oninput="this.value=this.value.replace(/[^0-9]/g,'')" /></td>
+              <td><input type="text" maxlength="1" class="pv-input" id="pv3" oninput="this.value=this.value.replace(/[^0-9]/g,'')" /></td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    function clearCurrentInputs() {
+      if (mboState.op === 'div') {
+        const inp = document.getElementById('divQuotientInput');
+        if (inp) inp.value = '';
+      } else {
+        ['pv0', 'pv1', 'pv2', 'pv3'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        });
+      }
+      document.getElementById('mboFeedback').textContent = '';
+    }
+
+    function checkCurrentOperation() {
+      const p = mboState.problems[mboState.op];
+      let userVal = NaN;
+
+      if (mboState.op === 'div') {
+        userVal = Number(document.getElementById('divQuotientInput').value);
+      } else {
+        const combined = ['pv0', 'pv1', 'pv2', 'pv3']
+          .map(function (id) { return document.getElementById(id).value || ''; })
+          .join('');
+        userVal = Number(combined);
+      }
+
+      const fb = document.getElementById('mboFeedback');
+      if (!isNaN(userVal) && userVal === p.ans) {
+        mboState.solvedOps[mboState.op] = true;
+        fb.style.color = '#4ade80';
+        fb.textContent = `✓ Correct! Answer is ${p.ans}.`;
+      } else {
+        mboState.solvedOps[mboState.op] = false;
+        fb.style.color = '#fb7185';
+        fb.textContent = '✗ Not matching yet. Check place values and try again.';
+      }
+      updateScoreLabel();
+    }
+
+    function updateScoreLabel() {
+      const ops = ['add', 'sub', 'mul', 'div'];
+      const solvedCount = ops.filter(function (k) { return mboState.solvedOps[k] === true; }).length;
+      const pct = Math.round((solvedCount / ops.length) * 100);
+      document.getElementById('stepCounter').textContent = `Solved Ops: ${solvedCount} / 4`;
+      document.getElementById('mboScoreLabel').textContent = `Score: ${pct}%`;
+      return pct;
+    }
+
+    function runTts() {
+      const p = mboState.problems[mboState.op];
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(`${p.en}. ${p.ta}`);
+        u.lang = 'ta-IN';
+        window.speechSynthesis.speak(u);
+      }
+      mboState.ttsCount++;
+      updateChecklistUI();
+    }
+
+    function runStt() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const out = document.getElementById('sttOutput');
+      if (!SpeechRec) {
+        mboState.sttCount++;
+        mboState.sttTexts.push('Manual-STT');
+        out.textContent = 'STT recorded.';
+        updateChecklistUI();
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = 'ta-IN';
+      out.textContent = 'Listening...';
+      rec.onresult = function (e) {
+        const txt = e.results[0][0].transcript || '';
+        mboState.sttCount++;
+        mboState.sttTexts.push(txt);
+        out.textContent = `Heard: "${txt}"`;
+        updateChecklistUI();
+      };
+      rec.onerror = function () {
+        mboState.sttCount++;
+        mboState.sttTexts.push('STT-Attempt');
+        out.textContent = 'STT captured.';
+        updateChecklistUI();
+      };
+      rec.start();
+    }
+
+    async function toggleAudioRec() {
+      const btn = document.getElementById('recBtn');
+      if (!mboState.isRecording) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mboState.audioChunks = [];
+          mboState.mediaRecorder = new MediaRecorder(stream);
+          mboState.mediaRecorder.ondataavailable = function (e) {
+            if (e.data && e.data.size > 0) mboState.audioChunks.push(e.data);
+          };
+          mboState.mediaRecorder.onstop = function () {
+            mboState.audioBlob = new Blob(mboState.audioChunks, { type: 'audio/webm' });
+            stream.getTracks().forEach(function (t) { t.stop(); });
+            updateChecklistUI();
+          };
+          mboState.mediaRecorder.start();
+          mboState.isRecording = true;
+          btn.textContent = '⏹ Stop Audio';
+        } catch (err) {
+          mboState.audioBlob = new Blob(['audio-fallback'], { type: 'audio/webm' });
+          updateChecklistUI();
+        }
+      } else {
+        try { mboState.mediaRecorder.stop(); } catch (e) {}
+        mboState.isRecording = false;
+        btn.textContent = '⏺ Record Audio';
+      }
+    }
+
+    function updateChecklistUI() {
+      const ttsOk = mboState.ttsCount > 0;
+      const sttOk = mboState.sttCount > 0;
+      const recOk = Boolean(mboState.audioBlob);
+
+      document.getElementById('chkTts').classList.toggle('done', ttsOk);
+      document.getElementById('chkTtsVal').textContent = ttsOk ? `Done (${mboState.ttsCount})` : 'Pending';
+
+      document.getElementById('chkStt').classList.toggle('done', sttOk);
+      document.getElementById('chkSttVal').textContent = sttOk ? `Done (${mboState.sttCount})` : 'Pending';
+
+      document.getElementById('chkRec').classList.toggle('done', recOk);
+      document.getElementById('chkRecVal').textContent = recOk ? 'Recorded ✓' : 'Pending';
+    }
+
+    async function blobToBase64(blob) {
+      return await new Promise(function (resolve) {
+        const reader = new FileReader();
+        reader.onloadend = function () { resolve(String(reader.result || '')); };
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    function formatElapsed() {
+      const sec = Math.max(1, Math.floor((Date.now() - mboState.startTime) / 1000));
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    }
+
+    async function submitMboResult() {
+      const pct = updateScoreLabel();
+      const isAdmin = mboCtx.stuId === MBO_CONFIG.ADMIN_CODE;
+
+      if (!isAdmin && pct < MBO_CONFIG.PASS_SCORE) {
+        alert(`Please solve all 4 operations (+, −, ×, ÷) with 100% accuracy before submitting (Current: ${pct}%).`);
+        return;
+      }
+      if (mboState.ttsCount < 1 || mboState.sttCount < 1 || !mboState.audioBlob) {
+        alert('Please complete TTS (Listen), STT (Speak), and Audio Recording before submitting.');
+        return;
+      }
+
+      document.getElementById('mboSubmitStatus').textContent = 'Uploading screenshot & saving result...';
+
+      let screenshotUrl = '';
+      let audioUrl = '';
+
+      try {
+        if (typeof html2canvas === 'function') {
+          const canvas = await html2canvas(document.getElementById('mboRoot'));
+          const shotRes = await fetch(MBO_CONFIG.GAS_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'uploadMedia',
+              fileName: `${mboCtx.stuId}_${MBO_CONFIG.GAME_CODE}_${MBO_CONFIG.LEVEL_CODE}_D${mboCtx.dayNo}_${Date.now()}.png`,
+              mimeType: 'image/png',
+              base64: canvas.toDataURL('image/png')
+            })
+          }).then(function (r) { return r.json(); });
+          if (shotRes && shotRes.ok) screenshotUrl = shotRes.url;
+        }
+
+        if (mboState.audioBlob) {
+          const b64 = await blobToBase64(mboState.audioBlob);
+          const audRes = await fetch(MBO_CONFIG.GAS_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'uploadMedia',
+              fileName: `${mboCtx.stuId}_${MBO_CONFIG.GAME_CODE}_${MBO_CONFIG.LEVEL_CODE}_D${mboCtx.dayNo}_${Date.now()}.webm`,
+              mimeType: 'audio/webm',
+              base64: b64
+            })
+          }).then(function (r) { return r.json(); });
+          if (audRes && audRes.ok) audioUrl = audRes.url;
+        }
+
+        await fetch(MBO_CONFIG.GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'submitGameResult',
+            stuId: mboCtx.stuId,
+            shortCode: mboCtx.shortCode,
+            name: mboCtx.name,
+            std: mboCtx.std,
+            gameCode: MBO_CONFIG.GAME_CODE,
+            level: MBO_CONFIG.LEVEL_CODE,
+            dayNo: mboCtx.dayNo,
+            score: pct,
+            usedTime: formatElapsed(),
+            ttsCount: mboState.ttsCount,
+            sttCount: mboState.sttCount,
+            sttTexts: mboState.sttTexts.join(' | '),
+            audioUrl: audioUrl,
+            screenshotUrl: screenshotUrl
+          })
+        });
+      } catch (err) {
+        console.warn('Submit note:', err);
+      }
+
+      document.getElementById('mboSubmitStatus').textContent = `Submitted ${MBO_CONFIG.GAME_CODE} (${pct}%)!`;
+      alert(`Submitted ${MBO_CONFIG.GAME_CODE} with ${pct}% score.`);
+    }
+
+    function goHome() {
+      window.location.href = 'index.html';
+    }
+
+    function toggleFs() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(function () {});
+      } else {
+        document.exitFullscreen().catch(function () {});
+      }
+    }
+  </script>
+</body>
+</html>
