@@ -115,33 +115,6 @@
       0% { transform: translateX(0); }
       100% { transform: translateX(-100%); }
     }
-    @keyframes nextActionPulse {
-      0%, 100% {
-        box-shadow: 0 0 0 2.5px #facc15, 0 0 10px rgba(250, 204, 21, 0.85);
-        transform: scale(1);
-      }
-      50% {
-        box-shadow: 0 0 0 4.5px #f97316, 0 0 16px rgba(249, 115, 22, 0.95);
-        transform: scale(1.07);
-      }
-    }
-    .next-action-blink {
-      animation: nextActionPulse 0.95s ease-in-out infinite !important;
-      outline: 2px solid #fde047 !important;
-      outline-offset: 1px;
-      position: relative;
-      z-index: 15;
-    }
-    @keyframes tooltipBlink {
-      0%, 100% {
-        border-color: #38bdf8;
-        box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.55);
-      }
-      50% {
-        border-color: #facc15;
-        box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.9);
-      }
-    }
 
     .frac {
       display: inline-flex; flex-direction: column; align-items: center;
@@ -228,10 +201,6 @@
       opacity: 0; transition: opacity 0.15s ease;
     }
     #universalTooltipToast.visible { opacity: 1; }
-    #universalTooltipToast.blinking-tip {
-      opacity: 1;
-      animation: tooltipBlink 0.9s ease-in-out infinite;
-    }
     @keyframes popIn {
       0% { transform: scale(0.85); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
@@ -381,8 +350,6 @@
       <button type="button" onclick="closeCompletionModal()" class="w-full py-1.5 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">Close Pop-up</button>
     </div>
   </div>
-
-
 
 
 
@@ -660,71 +627,6 @@
       }
     }
 
-    function getNextActionHint() {
-      if (levelCompleted) return null;
-      const optLabels = MEDIUM_TEXT[currentMedium].labels;
-      for (let idx = 0; idx < MAX_Q; idx++) {
-        const qNum = idx + 1;
-        const row = currentRows[idx];
-        if (!row) continue;
-
-        if (!helperQuestionCheckedRight[qNum]) {
-          if (selectedHelperQuestionIdx !== idx) {
-            return { elId: `helper-q-label-${qNum}`, tip: `Click Q${qNum} checkbox in Coin Helper` };
-          }
-          const chosenSum = chosenHelperCoins.reduce((a, b) => a + b, 0);
-          if (chosenSum === row.ansVal && chosenHelperCoins.length > 0) {
-            return { elId: "helperConfirmOkBtn", tip: `Click OK to confirm ₹${chosenSum} coins for Q${qNum}` };
-          }
-          const rem = Math.max(0, row.ansVal - chosenSum);
-          const bestCoin = [10, 5, 2, 1].find(c => c <= rem) || 1;
-          return { elId: `helper-coin-btn-${bestCoin}`, tip: `Click right coins for Q${qNum} (need ₹${rem} more)` };
-        }
-
-        if (!isQuestionAnsweredCorrectly(row, selectedAnswers[idx])) {
-          const picked = new Set(selectedAnswers[idx] || []);
-          const wrongPicked = [...picked].find(i => !row.correctIndices.includes(i));
-          if (wrongPicked !== undefined) {
-            return { elId: `mcq-opt-${idx}-${wrongPicked}`, tip: `Unselect ${optLabels[wrongPicked]} and click the 3 right answers for Q${qNum}` };
-          }
-          const missingIdx = row.correctIndices.find(i => !picked.has(i));
-          if (missingIdx !== undefined) {
-            return { elId: `mcq-opt-${idx}-${missingIdx}`, tip: `Click right answer ${optLabels[missingIdx]} for Q${qNum}` };
-          }
-        }
-        if ((ttsAttemptsByQ[qNum] || 0) < 1) {
-          return { elId: `tts-btn-${qNum}`, tip: `Click 🔊 to listen to Q${qNum}` };
-        }
-        if ((sttAttemptsByQ[qNum] || 0) < 1) {
-          return { elId: `stt-btn-${qNum}`, tip: `Click 🎤 to speak Q${qNum}` };
-        }
-        const tag = currentMedium === "EN" ? `q${qNum}` : `a${qNum}`;
-        const slot = getAudioSlot(tag);
-        if ((audioAttemptsByQ[qNum] || 0) < 1 || slot.mode !== "record") {
-          return { elId: `audio-btn-${qNum}`, tip: `Click audio control on Q${qNum} (${slot.mode})` };
-        }
-      }
-      return { elId: "checkBtn", tip: "Click ✔ to submit 100% score" };
-    }
-
-    function applyNextActionBlink() {
-      document.querySelectorAll(".next-action-blink").forEach(el => el.classList.remove("next-action-blink"));
-      const toast = document.getElementById("universalTooltipToast");
-      const hint = getNextActionHint();
-      if (!hint) {
-        toast?.classList.remove("blinking-tip");
-        return;
-      }
-      const targetEl = document.getElementById(hint.elId);
-      if (targetEl && !targetEl.classList.contains("mcq-option-btn")) {
-        targetEl.classList.add("next-action-blink");
-      }
-      if (toast && hint.tip) {
-        toast.textContent = hint.tip;
-        toast.classList.add("visible", "blinking-tip");
-      }
-    }
-
     function selectHelperQuestionCheckbox(qNum) {
       const n = Number(qNum);
       if (n >= 1 && n <= MAX_Q) {
@@ -746,19 +648,16 @@
       if (chosenHelperCoins.length >= 12) return;
       chosenHelperCoins.push(Number(coinVal));
       renderCoinHelper();
-      applyNextActionBlink();
     }
 
     function removeHelperCoinAt(idx) {
       chosenHelperCoins.splice(idx, 1);
       renderCoinHelper();
-      applyNextActionBlink();
     }
 
     function clearHelperCoins() {
       chosenHelperCoins = [];
       renderCoinHelper();
-      applyNextActionBlink();
     }
 
     function confirmHelperCoinsOk() {
@@ -829,7 +728,6 @@
           </div>
         </div>
       `;
-      applyNextActionBlink();
     }
 
     function handleSttButtonAction(e, contextTag) { toggleSpeechToText(contextTag); }
@@ -977,10 +875,7 @@
       toast.textContent = text;
       toast.classList.add("visible");
       if (tooltipHideTimer) clearTimeout(tooltipHideTimer);
-      tooltipHideTimer = setTimeout(() => {
-        toast.classList.remove("visible");
-        applyNextActionBlink();
-      }, durationMs);
+      tooltipHideTimer = setTimeout(() => toast.classList.remove("visible"), durationMs);
     }
     function initUniversalTooltips() {
       document.addEventListener("mouseover", (e) => {
@@ -1331,7 +1226,7 @@
 
           return `
             <button type="button" id="mcq-opt-${idx}-${oIdx}" ${levelCompleted ? "disabled" : ""} onclick="selectMcqOption(${idx}, ${oIdx})"
-              data-tip="${isAnswerUnlocked ? `Click right answers for Q${qNum} (${optLabels[oIdx]})` : `Tick Q${qNum} in Coin Helper, choose coins & click OK to reveal`}"
+              data-tip="${isAnswerUnlocked ? `Option ${optLabels[oIdx]} (multi-select)` : `Tick Q${qNum} in Coin Helper, choose coins & click OK to reveal`}"
               class="mcq-option-btn ${cls}">
               <span class="font-extrabold text-xs text-slate-800">${optLabels[oIdx]}</span>
               ${optionContent}
@@ -1372,7 +1267,6 @@
         `;
         tbody.appendChild(tr);
       });
-      applyNextActionBlink();
     }
 
     function showBanner(msg, type) {
@@ -1491,8 +1385,6 @@
 
       document.getElementById("checkBtn").classList.add("hidden");
       document.getElementById("clearBtn").classList.add("hidden");
-      document.querySelectorAll(".next-action-blink").forEach(el => el.classList.remove("next-action-blink"));
-      document.getElementById("universalTooltipToast")?.classList.remove("blinking-tip");
 
       recallAllTtsTextsOnScreen();
       await ensureFullScreenForCapture();
@@ -1663,5 +1555,6 @@
     });
   </script>
 </body>
-</html>  
+</html>
+
   
