@@ -132,6 +132,16 @@
       position: relative;
       z-index: 15;
     }
+    @keyframes tooltipBlink {
+      0%, 100% {
+        border-color: #38bdf8;
+        box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.55);
+      }
+      50% {
+        border-color: #facc15;
+        box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.9);
+      }
+    }
 
     .frac {
       display: inline-flex; flex-direction: column; align-items: center;
@@ -213,11 +223,15 @@
     #universalTooltipToast {
       position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%);
       z-index: 70; max-width: min(92vw, 640px); background: rgba(15, 23, 42, 0.95);
-      color: #f8fafc; border: 1px solid #38bdf8; border-radius: 8px;
+      color: #f8fafc; border: 1.5px solid #38bdf8; border-radius: 8px;
       padding: 5px 10px; font-size: 11px; font-weight: 700; pointer-events: none;
       opacity: 0; transition: opacity 0.15s ease;
     }
     #universalTooltipToast.visible { opacity: 1; }
+    #universalTooltipToast.blinking-tip {
+      opacity: 1;
+      animation: tooltipBlink 0.9s ease-in-out infinite;
+    }
     @keyframes popIn {
       0% { transform: scale(0.85); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
@@ -372,7 +386,8 @@
 
 
 
-  <script>
+
+<script>
     const MAX_Q = 5;
     const LEVEL_NUM = 1;
     const LEVEL_TAG = "26-27_T2_S5_MQ52_L01";
@@ -605,9 +620,6 @@
 
     let selectedHelperQuestionIdx = null;
     const helperQuestionCheckedRight = {};
-    let helperTotalRupees = 10;
-    let helperFractionDen = 2;
-    let helperFractionNum = 1;
     let chosenHelperCoins = [];
 
     function getQNumberFromTag(tag) {
@@ -648,8 +660,9 @@
       }
     }
 
-    function getNextActionTarget() {
+    function getNextActionHint() {
       if (levelCompleted) return null;
+      const optLabels = MEDIUM_TEXT[currentMedium].labels;
       for (let idx = 0; idx < MAX_Q; idx++) {
         const qNum = idx + 1;
         const row = currentRows[idx];
@@ -657,66 +670,58 @@
 
         if (!helperQuestionCheckedRight[qNum]) {
           if (selectedHelperQuestionIdx !== idx) {
-            return { type: "qCheckbox", qNum };
+            return { elId: `helper-q-label-${qNum}`, tip: `Click Q${qNum} checkbox in Coin Helper` };
           }
           const chosenSum = chosenHelperCoins.reduce((a, b) => a + b, 0);
           if (chosenSum === row.ansVal && chosenHelperCoins.length > 0) {
-            return { type: "helperOk", qNum };
+            return { elId: "helperConfirmOkBtn", tip: `Click OK to confirm ₹${chosenSum} coins for Q${qNum}` };
           }
-          return { type: "helperCoin", qNum, needed: Math.max(0, row.ansVal - chosenSum) };
+          const rem = Math.max(0, row.ansVal - chosenSum);
+          const bestCoin = [10, 5, 2, 1].find(c => c <= rem) || 1;
+          return { elId: `helper-coin-btn-${bestCoin}`, tip: `Click right coins for Q${qNum} (need ₹${rem} more)` };
         }
 
         if (!isQuestionAnsweredCorrectly(row, selectedAnswers[idx])) {
-          return { type: "mcqOption", qIdx: idx, qNum };
+          const picked = new Set(selectedAnswers[idx] || []);
+          const wrongPicked = [...picked].find(i => !row.correctIndices.includes(i));
+          if (wrongPicked !== undefined) {
+            return { elId: `mcq-opt-${idx}-${wrongPicked}`, tip: `Unselect ${optLabels[wrongPicked]} and click the 3 right answers for Q${qNum}` };
+          }
+          const missingIdx = row.correctIndices.find(i => !picked.has(i));
+          if (missingIdx !== undefined) {
+            return { elId: `mcq-opt-${idx}-${missingIdx}`, tip: `Click right answer ${optLabels[missingIdx]} for Q${qNum}` };
+          }
         }
         if ((ttsAttemptsByQ[qNum] || 0) < 1) {
-          return { type: "tts", qNum };
+          return { elId: `tts-btn-${qNum}`, tip: `Click 🔊 to listen to Q${qNum}` };
         }
         if ((sttAttemptsByQ[qNum] || 0) < 1) {
-          return { type: "stt", qNum };
+          return { elId: `stt-btn-${qNum}`, tip: `Click 🎤 to speak Q${qNum}` };
         }
         const tag = currentMedium === "EN" ? `q${qNum}` : `a${qNum}`;
         const slot = getAudioSlot(tag);
         if ((audioAttemptsByQ[qNum] || 0) < 1 || slot.mode !== "record") {
-          return { type: "audio", qNum, mode: slot.mode };
+          return { elId: `audio-btn-${qNum}`, tip: `Click audio control on Q${qNum} (${slot.mode})` };
         }
       }
-      return { type: "submit" };
+      return { elId: "checkBtn", tip: "Click ✔ to submit 100% score" };
     }
 
     function applyNextActionBlink() {
       document.querySelectorAll(".next-action-blink").forEach(el => el.classList.remove("next-action-blink"));
-      const next = getNextActionTarget();
-      if (!next) return;
-
-      if (next.type === "qCheckbox") {
-        document.getElementById(`helper-q-label-${next.qNum}`)?.classList.add("next-action-blink");
-      } else if (next.type === "helperCoin") {
-        const rem = next.needed;
-        const bestCoin = [10, 5, 2, 1].find(c => c <= rem) || 1;
-        document.getElementById(`helper-coin-btn-${bestCoin}`)?.classList.add("next-action-blink");
-      } else if (next.type === "helperOk") {
-        document.getElementById("helperConfirmOkBtn")?.classList.add("next-action-blink");
-      } else if (next.type === "mcqOption") {
-        const row = currentRows[next.qIdx];
-        const picked = new Set(selectedAnswers[next.qIdx] || []);
-        const wrongPicked = [...picked].find(i => !row.correctIndices.includes(i));
-        if (wrongPicked !== undefined) {
-          document.getElementById(`mcq-opt-${next.qIdx}-${wrongPicked}`)?.classList.add("next-action-blink");
-        } else {
-          const missingIdx = row.correctIndices.find(i => !picked.has(i));
-          if (missingIdx !== undefined) {
-            document.getElementById(`mcq-opt-${next.qIdx}-${missingIdx}`)?.classList.add("next-action-blink");
-          }
-        }
-      } else if (next.type === "tts") {
-        document.getElementById(`tts-btn-${next.qNum}`)?.classList.add("next-action-blink");
-      } else if (next.type === "stt") {
-        document.getElementById(`stt-btn-${next.qNum}`)?.classList.add("next-action-blink");
-      } else if (next.type === "audio") {
-        document.getElementById(`audio-btn-${next.qNum}`)?.classList.add("next-action-blink");
-      } else if (next.type === "submit") {
-        document.getElementById("checkBtn")?.classList.add("next-action-blink");
+      const toast = document.getElementById("universalTooltipToast");
+      const hint = getNextActionHint();
+      if (!hint) {
+        toast?.classList.remove("blinking-tip");
+        return;
+      }
+      const targetEl = document.getElementById(hint.elId);
+      if (targetEl && !targetEl.classList.contains("mcq-option-btn")) {
+        targetEl.classList.add("next-action-blink");
+      }
+      if (toast && hint.tip) {
+        toast.textContent = hint.tip;
+        toast.classList.add("visible", "blinking-tip");
       }
     }
 
@@ -731,29 +736,10 @@
           return;
         }
         selectedHelperQuestionIdx = n - 1;
-        const row = currentRows[selectedHelperQuestionIdx];
-        if (row) {
-          helperTotalRupees = row.amount;
-          helperFractionNum = row.num;
-          helperFractionDen = row.den;
-        }
         chosenHelperCoins = [];
         renderCoinHelper();
         renderBoard();
       }
-    }
-
-    function setHelperFraction(num, den) {
-      helperFractionNum = num;
-      helperFractionDen = den;
-      renderCoinHelper();
-      renderBoard();
-    }
-
-    function setHelperTotal(val) {
-      helperTotalRupees = Number(val) || 4;
-      renderCoinHelper();
-      renderBoard();
     }
 
     function addHelperCoin(coinVal) {
@@ -782,19 +768,15 @@
       }
       const qNum = selectedHelperQuestionIdx + 1;
       const row = currentRows[selectedHelperQuestionIdx];
-      const targetVal = (helperTotalRupees * helperFractionNum) / helperFractionDen;
       const chosenSum = chosenHelperCoins.reduce((a, b) => a + b, 0);
 
-      if (row && Math.abs(targetVal - row.ansVal) < 0.01 && chosenSum === targetVal && chosenHelperCoins.length > 0) {
+      if (row && chosenSum === row.ansVal && chosenHelperCoins.length > 0) {
         helperQuestionCheckedRight[qNum] = true;
         playSound("place");
         setStatusReadout(`Q${qNum} coins confirmed (₹${chosenSum}) ✓ — Pick 3 right answers`);
         const nextPendingIdx = currentRows.findIndex((_, i) => !helperQuestionCheckedRight[i + 1]);
         if (nextPendingIdx >= 0) {
           selectedHelperQuestionIdx = nextPendingIdx;
-          helperTotalRupees = currentRows[nextPendingIdx].amount;
-          helperFractionNum = currentRows[nextPendingIdx].num;
-          helperFractionDen = currentRows[nextPendingIdx].den;
           chosenHelperCoins = [];
         }
       } else {
@@ -811,20 +793,6 @@
       if (!container) return;
       const chosenSum = chosenHelperCoins.reduce((a, b) => a + b, 0);
 
-      const totals = [2, 4, 6, 8, 10, 12, 16, 20];
-      const totalBtns = totals.map(t =>
-        `<button type="button" onclick="setHelperTotal(${t})" data-tip="Amount ₹${t}" class="px-2 py-0.5 rounded border text-[12.5px] font-extrabold cursor-pointer ${helperTotalRupees === t ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">₹${t}</button>`
-      ).join("");
-
-      const fracs = [
-        { num: 1, den: 2, label: "1/2" },
-        { num: 1, den: 4, label: "1/4" },
-        { num: 3, den: 4, label: "3/4" }
-      ];
-      const fracBtns = fracs.map(f =>
-        `<button type="button" onclick="setHelperFraction(${f.num},${f.den})" data-tip="Fraction ${f.label}" class="px-2.5 py-0.5 rounded border text-[12.5px] font-extrabold cursor-pointer ${(helperFractionNum === f.num && helperFractionDen === f.den) ? 'bg-amber-500 text-slate-950 border-amber-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-amber-50'}">${f.label}</button>`
-      ).join("");
-
       const coinPickerBtns = [1, 2, 5, 10].map(cVal =>
         `<button type="button" id="helper-coin-btn-${cVal}" onclick="addHelperCoin(${cVal})" data-tip="Add ₹${cVal} coin" class="indian-coin coin-${cVal} cursor-pointer hover:scale-105 transition">₹${cVal}</button>`
       ).join("");
@@ -833,7 +801,7 @@
         ? chosenHelperCoins.map((cVal, idx) =>
             `<button type="button" onclick="removeHelperCoinAt(${idx})" title="Remove ₹${cVal}" class="indian-coin coin-${cVal} cursor-pointer hover:opacity-80">₹${cVal}</button>`
           ).join("")
-        : `<span class="text-[12px] text-slate-300 font-semibold">Pick coins →</span>`;
+        : `<span class="text-[12.5px] text-slate-300 font-semibold">Pick coins →</span>`;
 
       const checkboxesHTML = Array.from({ length: MAX_Q }, (_, idx) => {
         const qNum = idx + 1;
@@ -846,21 +814,15 @@
       container.innerHTML = `
         <div class="coin-helper-panel">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              ${totalBtns}
-              <span class="mx-0.5 text-slate-400 font-bold text-sm">•</span>
-              ${fracBtns}
-              <span class="mx-0.5 text-slate-400 font-bold text-sm">•</span>
+            <div class="flex items-center gap-2 flex-wrap">
               <span class="inline-flex items-center gap-1.5">${coinPickerBtns}</span>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap">
               <div class="bg-slate-800 border border-slate-700 text-white px-2.5 py-1 rounded-md text-[13px] font-extrabold flex items-center gap-1.5 flex-wrap">
-                <span>${helperFractionNum}/${helperFractionDen} of ₹${helperTotalRupees}</span>
-                <span class="text-slate-400">|</span>
                 <span class="inline-flex items-center gap-1 flex-wrap">${chosenCoinsHTML}</span>
                 <span class="text-sky-300 font-mono">= ₹${chosenSum}</span>
-                <button type="button" id="helperConfirmOkBtn" onclick="confirmHelperCoinsOk()" data-tip="Confirm chosen coins" class="px-2.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[11.5px] font-black cursor-pointer">OK</button>
-                <button type="button" onclick="clearHelperCoins()" data-tip="Clear chosen coins" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-[11px] text-slate-200 cursor-pointer">✕</button>
+                <button type="button" id="helperConfirmOkBtn" onclick="confirmHelperCoinsOk()" data-tip="Confirm chosen coins" class="px-2.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[12px] font-black cursor-pointer">OK</button>
+                <button type="button" onclick="clearHelperCoins()" data-tip="Clear chosen coins" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-[12px] text-slate-200 cursor-pointer">✕</button>
               </div>
               <span class="inline-flex items-center gap-1">${checkboxesHTML}</span>
             </div>
@@ -1015,7 +977,10 @@
       toast.textContent = text;
       toast.classList.add("visible");
       if (tooltipHideTimer) clearTimeout(tooltipHideTimer);
-      tooltipHideTimer = setTimeout(() => toast.classList.remove("visible"), durationMs);
+      tooltipHideTimer = setTimeout(() => {
+        toast.classList.remove("visible");
+        applyNextActionBlink();
+      }, durationMs);
     }
     function initUniversalTooltips() {
       document.addEventListener("mouseover", (e) => {
@@ -1265,9 +1230,6 @@
       setMedium(getMediumForDay(dNum));
       selectedAnswers = Array.from({ length: MAX_Q }, () => []);
       currentRows = buildRandomizedQuestions();
-      helperTotalRupees = currentRows[0].amount;
-      helperFractionNum = currentRows[0].num;
-      helperFractionDen = currentRows[0].den;
 
       document.getElementById("checkBtn").classList.remove("hidden");
       document.getElementById("clearBtn").classList.remove("hidden");
@@ -1369,7 +1331,7 @@
 
           return `
             <button type="button" id="mcq-opt-${idx}-${oIdx}" ${levelCompleted ? "disabled" : ""} onclick="selectMcqOption(${idx}, ${oIdx})"
-              data-tip="${isAnswerUnlocked ? `Option ${optLabels[oIdx]} (multi-select)` : `Tick Q${qNum} in Coin Helper, choose coins & click OK to reveal`}"
+              data-tip="${isAnswerUnlocked ? `Click right answers for Q${qNum} (${optLabels[oIdx]})` : `Tick Q${qNum} in Coin Helper, choose coins & click OK to reveal`}"
               class="mcq-option-btn ${cls}">
               <span class="font-extrabold text-xs text-slate-800">${optLabels[oIdx]}</span>
               ${optionContent}
@@ -1530,6 +1492,7 @@
       document.getElementById("checkBtn").classList.add("hidden");
       document.getElementById("clearBtn").classList.add("hidden");
       document.querySelectorAll(".next-action-blink").forEach(el => el.classList.remove("next-action-blink"));
+      document.getElementById("universalTooltipToast")?.classList.remove("blinking-tip");
 
       recallAllTtsTextsOnScreen();
       await ensureFullScreenForCapture();
@@ -1700,4 +1663,5 @@
     });
   </script>
 </body>
-</html>
+</html>  
+  
