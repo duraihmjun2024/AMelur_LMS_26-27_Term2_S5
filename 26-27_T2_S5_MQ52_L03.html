@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AMelur-LMS-26-27_T2_S5_MQ52_L03-Multiples &amp; LCM (மடங்குகள் / மீ.பொ.ம)</title>
-  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
-  <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap)" rel="stylesheet">
-  <script src="[https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js](https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js)"></script>
-  <script src="[https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js](https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js)"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     html, body { color-scheme: light; }
     body {
@@ -34,19 +34,19 @@
       background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%) !important;
       border: 2px solid #94a3b8;
       border-radius: 10px;
-      padding: 6px 8px;
+      padding: 6px 9px;
       box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.06);
     }
     .helper-q-chk-label {
       display: inline-flex;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       background: #0f172a;
       color: #f8fafc;
-      border: 1px solid #475569;
-      border-radius: 5px;
-      padding: 1px 5px;
-      font-size: 10px;
+      border: 1.5px solid #475569;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -61,10 +61,10 @@
       font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
       font-weight: 900;
       line-height: 1;
-      padding: 0 8px;
-      height: 26px;
-      font-size: 11px;
-      box-shadow: inset 0 1px 2px rgba(255,255,255,0.6), 0 1px 3px rgba(15,23,42,0.2);
+      padding: 0 9px;
+      height: 29px;
+      font-size: 11.5px;
+      box-shadow: inset 0 2px 3px rgba(255,255,255,0.7), inset 0 -2px 3px rgba(0,0,0,0.22), 0 2px 4px rgba(15,23,42,0.2);
       flex-shrink: 0;
     }
     .num-mult {
@@ -82,35 +82,63 @@
       background: #ffffff !important; border: 1.5px solid #38bdf8;
       border-radius: 7px 7px 7px 2px; color: #0369a1 !important;
       font-family: 'Inter', sans-serif; font-weight: 800;
+      white-space: nowrap;
     }
     .instruction-marquee-box {
       overflow: hidden; white-space: nowrap;
       background: #fef9c3 !important; border: 1px solid #eab308;
-      border-radius: 6px; padding: 1px 6px; height: 22px;
-      display: flex; align-items: center; flex: 1 1 auto; min-width: 140px;
+      border-radius: 6px; padding: 1px 8px; height: 23px;
+      display: flex; align-items: center; flex: 1 1 220px; min-width: 160px;
     }
     .instruction-marquee-track {
       display: inline-block; padding-left: 100%;
-      animation: howToPlayScroll 20s linear infinite;
+      animation: howToPlayScroll 22s linear infinite;
       font-size: 13px; font-weight: 800; color: #713f12 !important; line-height: 1.15;
     }
     @keyframes howToPlayScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-100%); }
     }
+    @keyframes nextActionPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 2.5px #facc15, 0 0 10px rgba(250, 204, 21, 0.85);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 4.5px #f97316, 0 0 16px rgba(249, 115, 22, 0.95);
+        transform: scale(1.07);
+      }
+    }
+    .next-action-blink {
+      animation: nextActionPulse 0.95s ease-in-out infinite !important;
+      outline: 2px solid #fde047 !important;
+      outline-offset: 1px;
+      position: relative;
+      z-index: 15;
+    }
+    @keyframes tooltipBlink {
+      0%, 100% {
+        border-color: #38bdf8;
+        box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.55);
+      }
+      50% {
+        border-color: #facc15;
+        box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.9);
+      }
+    }
 
     .mcq-option-btn {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 4px 8px;
+      padding: 4px 9px;
       border-radius: 10px;
       border: 2px solid #cbd5e1;
       background: #ffffff !important;
       cursor: pointer;
       transition: all 0.15s ease;
-      min-height: 38px;
-      font-size: 11.5px;
+      min-height: 40px;
+      font-size: 12px;
       font-weight: 800;
       color: #0f172a;
     }
@@ -169,16 +197,20 @@
     .audio-mode-play { background-color: #059669 !important; }
     .audio-mode-save { background-color: #4f46e5 !important; }
     .unified-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .unified-table td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; vertical-align: middle; }
+    .unified-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: middle; }
     .media-action-cell { width: 1% !important; white-space: nowrap !important; }
     #universalTooltipToast {
       position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%);
       z-index: 70; max-width: min(92vw, 640px); background: rgba(15, 23, 42, 0.95);
-      color: #f8fafc; border: 1px solid #38bdf8; border-radius: 8px;
+      color: #f8fafc; border: 1.5px solid #38bdf8; border-radius: 8px;
       padding: 5px 10px; font-size: 11px; font-weight: 700; pointer-events: none;
       opacity: 0; transition: opacity 0.15s ease;
     }
     #universalTooltipToast.visible { opacity: 1; }
+    #universalTooltipToast.blinking-tip {
+      opacity: 1;
+      animation: tooltipBlink 0.9s ease-in-out infinite;
+    }
     @keyframes popIn {
       0% { transform: scale(0.85); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
@@ -187,22 +219,22 @@
   </style>
 </head>
 <body class="flex flex-col items-center justify-start p-1.5 sm:p-2">
-  <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-6xl bg-slate-800 text-white px-2 py-1 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-nowrap items-center justify-between gap-1.5 text-[10.5px]">
+  <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-6xl bg-slate-800 text-white px-2 py-1 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-wrap lg:flex-nowrap items-center justify-between gap-1 text-[10.5px]">
     <div class="flex items-center gap-1 shrink-0">
       <a href="index.html" aria-label="Home" data-tip="Home: Return to index page" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-1.5 py-0.5 rounded border border-slate-500 transition inline-flex items-center justify-center text-[10.5px]">🏠</a>
-      <button type="button" onclick="goToBasicOperations()" data-tip="Open Math Basic Operations (+, −, ×, ÷)" class="bg-amber-600 hover:bg-amber-500 text-white font-extrabold px-1.5 py-0.5 rounded border border-amber-300/60 transition inline-flex items-center justify-center text-[10px] cursor-pointer whitespace-nowrap">🧮 Basic Ops</button>
+      <button type="button" onclick="goToBasicOperations()" data-tip="Open Math Basic Operations (+, −, ×, ÷)" class="bg-amber-600 hover:bg-amber-500 text-white font-extrabold px-1.5 py-0.5 rounded border border-amber-300/60 transition inline-flex items-center justify-center text-[10px] cursor-pointer whitespace-nowrap">🧮 Ops</button>
       <div class="inline-flex items-center bg-slate-700 border border-slate-500 rounded px-0.5 py-0.5 text-[10px]">
         <button type="button" onclick="adjustZoom(-0.1)" data-tip="Zoom Out" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">-</button>
         <button type="button" onclick="toggleFullScreenMode()" data-tip="Toggle Full Screen" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">[]</button>
         <button type="button" onclick="adjustZoom(0.1)" data-tip="Zoom In" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">+</button>
       </div>
       <div class="badge-l3 px-1.5 py-0.5 text-[10px] tracking-tight" id="badgeActivityCode" data-tip="Activity: Multiples & LCM (MQ52 L03)">MQ52 L03</div>
-      <span id="mainQuestionTitle" data-tip="Question instruction" class="bg-sky-900 border border-sky-400/60 text-sky-100 font-extrabold px-1.5 py-0.5 rounded text-[11.5px] whitespace-nowrap">விடை காண்க (5 × 1 = 5)</span>
+      <span id="mainQuestionTitle" data-tip="Question instruction" class="bg-sky-900 border border-sky-400/60 text-sky-100 font-extrabold px-1.5 py-0.5 rounded text-[11px] whitespace-nowrap">சரியான 3 விடைகளைத் தேர்ந்தெடு</span>
       <span id="topBarStuIdentity" data-tip="Stu_ID / Mem_ID (4 Chars) & Name" class="bg-indigo-700 border border-indigo-400 text-white font-mono font-extrabold px-1.5 py-0.5 rounded text-[10px] whitespace-nowrap">5B15 • Admin</span>
     </div>
 
     <div class="instruction-marquee-box" data-tip="How to play scrolling instructions">
-      <div class="instruction-marquee-track" id="howToPlayScrollingTrack">விளையாடும் முறை: எண் பலகையில் சரியான விடையைத் தேர்ந்தெடுத்து OK அழுத்திய பிறகே விடைகள் காட்டப்படும்; எல்லா கேள்விகளுக்கும் TTS, STT மற்றும் ஒலிப்பதிவு முயற்சிகளை முடித்து 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்.</div>
+      <div class="instruction-marquee-track" id="howToPlayScrollingTrack">விளையாடும் முறை: எண் பலகையில் சரியான விடையைத் தேர்ந்தெடுத்து OK அழுத்திய பிறகே விடைகள் காட்டப்படும்; எல்லா கேள்விகளுக்கும் TTS, STT மற்றும் ஒலிப்பதிவு முயற்சிகளை முடித்து 3 சரியான விடைகளைத் தேர்ந்தெடுத்து 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்.</div>
     </div>
 
     <div class="flex items-center gap-1 shrink-0">
@@ -213,7 +245,7 @@
       </div>
       <span class="bg-slate-700 px-1.5 py-0.5 rounded text-sky-300 font-mono font-bold text-[10px]" id="timerDisplay" data-tip="Elapsed time (no time limit)">00:00:00</span>
       <span class="bg-indigo-700 px-1.5 py-0.5 rounded text-indigo-100 font-bold border border-indigo-500 text-[10px]" id="dayBadge" data-tip="Current day out of 3">D1/3</span>
-      <button id="checkBtn" onclick="checkAnswers()" aria-label="Submit" data-tip="Submit answers (100% score + TTS/STT/Audio attempts required)" class="px-1.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] cursor-pointer">✔</button>
+      <button id="checkBtn" onclick="checkAnswers()" aria-label="Submit" data-tip="Submit answers (100% score + TTS/STT/Audio required)" class="px-1.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] cursor-pointer">✔</button>
       <button id="clearBtn" onclick="clearCurrentSlots()" aria-label="Clear" data-tip="Clear selected answers" class="px-1.5 py-0.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[10px] cursor-pointer">🧹</button>
       <button type="button" id="viewReportsLeaderboardBtn" onclick="openReportsAndLeaderboardModal(false)" data-tip="View Reports & LeaderBoard in full screen" class="px-1.5 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-[10px] cursor-pointer whitespace-nowrap">LB</button>
       <button id="day2Btn" onclick="startDay(2, true)" aria-label="Day 2" data-tip="Start Day 2 (English Medium)" class="px-1.5 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-[10px] cursor-pointer">D2</button>
@@ -247,7 +279,7 @@
     <div id="centerAlertCard" class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border-2 border-sky-400 text-center space-y-3 animate-pop">
       <div id="centerAlertIcon" class="w-12 h-12 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center mx-auto text-2xl font-extrabold">i</div>
       <h3 id="centerAlertTitle" class="text-base font-extrabold text-slate-900">Notice</h3>
-      <p id="centerAlertText" class="text-xs sm:text-sm font-bold text-slate-700 leading-relaxed"></p>
+      <p id="centerAlertText" class="text-xs sm:text-sm font-bold text-slate-700 leading-relaxed whitespace-pre-line"></p>
       <button type="button" onclick="closeCenterAlert()" class="w-full py-2 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs cursor-pointer">OK</button>
     </div>
   </div>
@@ -337,9 +369,9 @@
     const ADMIN_SHORT_CODE = "5B15";
     const SKIP_PASSWORD = "DURAI";
     const MAX_CHANCES_PER_ITEM_LANG = 3;
-    const GOOGLE_SCRIPT_URL = "[https://script.google.com/macros/s/AKfycbzCg1lBrSVDcCeL68_2-SdOQU7OeVM_rBO-cOe3gGrtnmlHG5lIV7Dz_L5yjr055EWL/exec](https://script.google.com/macros/s/AKfycbzCg1lBrSVDcCeL68_2-SdOQU7OeVM_rBO-cOe3gGrtnmlHG5lIV7Dz_L5yjr055EWL/exec)";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzCg1lBrSVDcCeL68_2-SdOQU7OeVM_rBO-cOe3gGrtnmlHG5lIV7Dz_L5yjr055EWL/exec";
     const SCREENSHOT_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
-    const AUDIO_DRIVE_FOLDER_URL = "[https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link](https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link)";
+    const AUDIO_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link";
     const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -360,13 +392,13 @@
     let currentZoom = 1;
     const MEDIUM_TEXT = {
       EN: {
-        title: "Find Multiples & LCM — 3 right answers + 1 distractor (5 × 1 = 5)",
-        howToPlay: "How to play: Pick numbers in the helper bar and click OK to unlock options, complete TTS/STT/Audio attempts for all questions, select all 3 right answers, and submit with 100% score.",
+        title: "Choose all 3 right answers",
+        howToPlay: "How to play: Tick Q1–Q5, select matching numbers in Helper and click OK to reveal options, pick all 3 right answers, complete TTS/STT/Audio on every question, and submit with 100% score.",
         labels: ["A)", "B)", "C)", "D)"]
       },
       TA: {
-        title: "மடங்குகள் & மீ.பொ.ம காண்க — 3 சரியான விடைகள் + 1 தவறான விடை (5 × 1 = 5)",
-        howToPlay: "விளையாடும் முறை: எண் பலகையில் சரியான விடையைத் தேர்ந்தெடுத்து OK அழுத்திய பிறகே விடைகள் காட்டப்படும்; எல்லா கேள்விகளுக்கும் TTS, STT மற்றும் ஒலிப்பதிவு முயற்சிகளை முடித்து 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்.",
+        title: "சரியான 3 விடைகளைத் தேர்ந்தெடு",
+        howToPlay: "விளையாடும் முறை: எண் பலகையில் சரியான விடையைத் தேர்ந்தெடுத்து OK அழுத்திய பிறகே விடைகள் காட்டப்படும்; எல்லா கேள்விகளுக்கும் TTS, STT மற்றும் ஒலிப்பதிவு முயற்சிகளை முடித்து 3 சரியான விடைகளைத் தேர்ந்தெடுத்து 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்.",
         labels: ["அ)", "ஆ)", "இ)", "ஈ)"]
       }
     };
@@ -410,7 +442,9 @@
       window.location.href = `Math-Basic Operations.html${window.location.search}`;
     }
 
-    function syncNextLevelHref() {
+    function syncTopBarAndLinks() {
+      const badgeEl = document.getElementById("badgeActivityCode");
+      if (badgeEl) badgeEl.textContent = `${lmsContext.gameCode} L0${LEVEL_NUM}`;
       const nextLink = document.getElementById("nextLevelLink");
       if (nextLink) {
         nextLink.href = `index.html${window.location.search}`;
@@ -430,7 +464,7 @@
     function buildMultipleOptions(baseNum, multFactor, lang) {
       const targetVal = baseNum * multFactor;
       const right1 = `${targetVal}`;
-      const right2 = lang === "TA" ? `${baseNum} × ${multFactor}` : `${baseNum} × ${multFactor}`;
+      const right2 = `${baseNum} × ${multFactor}`;
       const right3 = lang === "TA" ? `${baseNum}-இன் ${multFactor}-ஆம் மடங்கு` : `${multFactor}th multiple of ${baseNum}`;
 
       let wrongVal = targetVal + pickRandom([1, 2, -1]);
@@ -455,7 +489,7 @@
         ? `மீ.பொ.ம(${a}, ${b}) × ${kMul}`
         : `LCM(${a}, ${b}) × ${kMul}`;
       const right3 = lang === "TA"
-        ? `${a} மற்றும் ${b}-இன் பொது மடங்கு (${targetVal})`
+        ? `${a}, ${b} பொது மடங்கு (${targetVal})`
         : `Common multiple of ${a} & ${b} (${targetVal})`;
 
       let wrongVal = targetVal + pickRandom([1, 2, 3]);
@@ -615,6 +649,71 @@
       }
     }
 
+    function getNextActionHint() {
+      if (levelCompleted) return null;
+      const optLabels = MEDIUM_TEXT[currentMedium].labels;
+      for (let idx = 0; idx < MAX_Q; idx++) {
+        const qNum = idx + 1;
+        const row = currentRows[idx];
+        if (!row) continue;
+
+        if (!helperQuestionCheckedRight[qNum]) {
+          if (selectedHelperQuestionIdx !== idx) {
+            return { elId: `helper-q-label-${qNum}`, tip: `Click Q${qNum} checkbox in Multiples / LCM Helper` };
+          }
+          const chosenSum = chosenHelperNumbers.reduce((a, b) => a + b, 0);
+          if (chosenSum === row.ansVal && chosenHelperNumbers.length > 0) {
+            return { elId: "helperConfirmOkBtn", tip: `Click OK to confirm ${chosenSum} for Q${qNum}` };
+          }
+          const rem = Math.max(0, row.ansVal - chosenSum);
+          const bestVal = [30, 24, 20, 12, 10, 6].find(v => v <= rem) || 6;
+          return { elId: `helper-num-btn-${bestVal}`, tip: `Click numbers summing to ${row.ansVal} for Q${qNum} (need ${rem} more)` };
+        }
+
+        if (!isQuestionAnsweredCorrectly(row, selectedAnswers[idx])) {
+          const picked = new Set(selectedAnswers[idx] || []);
+          const wrongPicked = [...picked].find(i => !row.correctIndices.includes(i));
+          if (wrongPicked !== undefined) {
+            return { elId: `mcq-opt-${idx}-${wrongPicked}`, tip: `Unselect ${optLabels[wrongPicked]} and click the 3 right answers for Q${qNum}` };
+          }
+          const missingIdx = row.correctIndices.find(i => !picked.has(i));
+          if (missingIdx !== undefined) {
+            return { elId: `mcq-opt-${idx}-${missingIdx}`, tip: `Click right answer ${optLabels[missingIdx]} for Q${qNum}` };
+          }
+        }
+        if ((ttsAttemptsByQ[qNum] || 0) < 1) {
+          return { elId: `tts-btn-${qNum}`, tip: `Click 🔊 to listen to Q${qNum}` };
+        }
+        if ((sttAttemptsByQ[qNum] || 0) < 1) {
+          return { elId: `stt-btn-${qNum}`, tip: `Click 🎤 to speak Q${qNum}` };
+        }
+        const tag = currentMedium === "EN" ? `q${qNum}` : `a${qNum}`;
+        const slot = getAudioSlot(tag);
+        if ((audioAttemptsByQ[qNum] || 0) < 1 || slot.mode !== "record") {
+          return { elId: `audio-btn-${qNum}`, tip: `Click audio control on Q${qNum} (${slot.mode})` };
+        }
+      }
+      return { elId: "checkBtn", tip: "Click ✔ to submit 100% score" };
+    }
+
+    function applyNextActionBlink() {
+      document.querySelectorAll(".next-action-blink").forEach(el => el.classList.remove("next-action-blink"));
+      const toast = document.getElementById("universalTooltipToast");
+      const hint = getNextActionHint();
+      if (!hint) {
+        toast?.classList.remove("blinking-tip");
+        return;
+      }
+      const targetEl = document.getElementById(hint.elId);
+      if (targetEl && !targetEl.classList.contains("mcq-option-btn")) {
+        targetEl.classList.add("next-action-blink");
+      }
+      if (toast && hint.tip) {
+        toast.textContent = hint.tip;
+        toast.classList.add("visible", "blinking-tip");
+      }
+    }
+
     function selectHelperQuestionCheckbox(qNum) {
       const n = Number(qNum);
       if (n >= 1 && n <= MAX_Q) {
@@ -636,21 +735,24 @@
       if (chosenHelperNumbers.length >= 12) return;
       chosenHelperNumbers.push(Number(val));
       renderLcmHelper();
+      applyNextActionBlink();
     }
 
     function removeHelperNumberAt(idx) {
       chosenHelperNumbers.splice(idx, 1);
       renderLcmHelper();
+      applyNextActionBlink();
     }
 
     function clearHelperNumbers() {
       chosenHelperNumbers = [];
       renderLcmHelper();
+      applyNextActionBlink();
     }
 
     function confirmHelperNumberOk() {
       if (selectedHelperQuestionIdx === null) {
-        showCenterAlert("Select Question First", "Please tick Q1–Q5 in the Number Helper bar, pick numbers summing to the answer, and click OK.", false);
+        showCenterAlert("Select Question First", "Please tick Q1–Q5 in the Multiples / LCM Helper bar, pick numbers summing to the answer, and click OK.", false);
         return;
       }
       const qNum = selectedHelperQuestionIdx + 1;
@@ -661,6 +763,11 @@
         helperQuestionCheckedRight[qNum] = true;
         playSound("place");
         setStatusReadout(`Q${qNum} value confirmed (${chosenSum}) ✓ — Pick 3 right answers`);
+        const nextPendingIdx = currentRows.findIndex((_, i) => !helperQuestionCheckedRight[i + 1]);
+        if (nextPendingIdx >= 0) {
+          selectedHelperQuestionIdx = nextPendingIdx;
+          chosenHelperNumbers = [];
+        }
       } else {
         helperQuestionCheckedRight[qNum] = false;
         playSound("remove");
@@ -685,42 +792,43 @@
       ];
 
       const pickerBtns = numDefs.map(n =>
-        `<button type="button" onclick="addHelperNumber(${n.v})" data-tip="Add ${n.lbl}" class="num-badge ${n.cls} cursor-pointer hover:scale-105 transition">${n.lbl}</button>`
+        `<button type="button" id="helper-num-btn-${n.v}" onclick="addHelperNumber(${n.v})" data-tip="Add ${n.lbl}" class="num-badge ${n.cls} cursor-pointer hover:scale-105 transition">${n.lbl}</button>`
       ).join("");
 
       const chosenHTML = chosenHelperNumbers.length
         ? chosenHelperNumbers.map((v, idx) =>
             `<button type="button" onclick="removeHelperNumberAt(${idx})" title="Remove ${v}" class="num-badge num-mult cursor-pointer hover:opacity-80">${v}</button>`
           ).join("")
-        : `<span class="text-[11px] text-slate-400 font-semibold">Pick numbers →</span>`;
+        : `<span class="text-[12.5px] text-slate-300 font-semibold">Pick numbers →</span>`;
 
       const checkboxesHTML = Array.from({ length: MAX_Q }, (_, idx) => {
         const qNum = idx + 1;
         const isSel = selectedHelperQuestionIdx === idx;
         const isRight = Boolean(helperQuestionCheckedRight[qNum]);
         const stateCls = isRight ? "verified-right" : (isSel ? "selected-q" : "");
-        return `<label class="helper-q-chk-label ${stateCls}" data-tip="Link Helper to Q${qNum}"><input type="checkbox" ${isSel ? "checked" : ""} onchange="selectHelperQuestionCheckbox(${qNum})" class="w-3 h-3 cursor-pointer" /><span>Q${qNum}${isRight ? "✓" : ""}</span></label>`;
+        return `<label id="helper-q-label-${qNum}" class="helper-q-chk-label ${stateCls}" data-tip="Link Helper to Q${qNum}"><input type="checkbox" ${isSel ? "checked" : ""} onchange="selectHelperQuestionCheckbox(${qNum})" class="w-3.5 h-3.5 cursor-pointer" /><span>Q${qNum}${isRight ? "✓" : ""}</span></label>`;
       }).join("");
 
       container.innerHTML = `
         <div class="lcm-helper-panel">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-1 flex-wrap">
+            <div class="flex items-center gap-1.5 flex-wrap">
               <span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-0.5">Multiples / LCM:</span>
-              <span class="inline-flex items-center gap-1 flex-wrap">${pickerBtns}</span>
+              <span class="inline-flex items-center gap-1.5 flex-wrap">${pickerBtns}</span>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap">
-              <div class="bg-slate-800 border border-slate-700 text-white px-2 py-1 rounded-md text-[11.5px] font-extrabold flex items-center gap-1.5 flex-wrap">
+              <div class="bg-slate-800 border border-slate-700 text-white px-2.5 py-1 rounded-md text-[13px] font-extrabold flex items-center gap-1.5 flex-wrap">
                 <span class="inline-flex items-center gap-1 flex-wrap">${chosenHTML}</span>
                 <span class="text-sky-300 font-mono">= ${chosenSum}</span>
-                <button type="button" onclick="confirmHelperNumberOk()" data-tip="Confirm chosen numbers" class="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[10.5px] font-black cursor-pointer">OK</button>
-                <button type="button" onclick="clearHelperNumbers()" data-tip="Clear chosen numbers" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-xs text-slate-200 cursor-pointer">✕</button>
+                <button type="button" id="helperConfirmOkBtn" onclick="confirmHelperNumberOk()" data-tip="Confirm chosen numbers" class="px-2.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[12px] font-black cursor-pointer">OK</button>
+                <button type="button" onclick="clearHelperNumbers()" data-tip="Clear chosen numbers" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-[12px] text-slate-200 cursor-pointer">✕</button>
               </div>
               <span class="inline-flex items-center gap-1">${checkboxesHTML}</span>
             </div>
           </div>
         </div>
       `;
+      applyNextActionBlink();
     }
 
     function handleSttButtonAction(e, contextTag) { toggleSpeechToText(contextTag); }
@@ -868,7 +976,10 @@
       toast.textContent = text;
       toast.classList.add("visible");
       if (tooltipHideTimer) clearTimeout(tooltipHideTimer);
-      tooltipHideTimer = setTimeout(() => toast.classList.remove("visible"), durationMs);
+      tooltipHideTimer = setTimeout(() => {
+        toast.classList.remove("visible");
+        applyNextActionBlink();
+      }, durationMs);
     }
     function initUniversalTooltips() {
       document.addEventListener("mouseover", (e) => {
@@ -1134,7 +1245,7 @@
       document.getElementById("clearBtn").classList.remove("hidden");
       document.getElementById("feedbackBanner").classList.add("hidden");
       document.getElementById("dayBadge").textContent = `D${currentDay}/3`;
-      syncNextLevelHref();
+      syncTopBarAndLinks();
       renderLcmHelper();
       applyMediumHeaders();
       startTimer();
@@ -1158,7 +1269,7 @@
       if (levelCompleted) return;
       const qNum = qIdx + 1;
       if (!helperQuestionCheckedRight[qNum]) {
-        showCenterAlert("Helper Confirmation Required", `Please tick Q${qNum} in the Helper bar, pick numbers summing to the answer, and click OK first to reveal & select answers.`, false);
+        showCenterAlert("Helper Confirmation Required", `Please tick Q${qNum} in the Multiples / LCM Helper bar, pick numbers summing to the answer, and click OK first to reveal & select answers.`, false);
         return;
       }
       const arr = Array.isArray(selectedAnswers[qIdx]) ? [...selectedAnswers[qIdx]] : [];
@@ -1180,16 +1291,16 @@
       return picked.length === expected.length && picked.every((v, i) => v === expected[i]);
     }
 
-    function renderAudioControlsCell(tag) {
+    function renderAudioControlsCell(tag, qNum) {
       const slot = getAudioSlot(tag);
       const meta = getAudioCycleMeta(slot.mode, tag);
       const recLeft = Math.max(0, MAX_CHANCES_PER_ITEM_LANG - getUsedChances("REC", tag, currentMedium));
       const sttLeft = Math.max(0, MAX_CHANCES_PER_ITEM_LANG - getUsedChances("STT", tag, currentMedium));
 
       return `
-        <button type="button" ${(!isAdminUser && sttLeft <= 0) ? "disabled" : ""} onclick="handleSttButtonAction(event, '${tag}')" data-tip="${currentMedium} STT (${sttLeft}/3)" class="stt-cycle-btn">🎤${sttLeft}</button>
+        <button type="button" id="stt-btn-${qNum}" ${(!isAdminUser && sttLeft <= 0) ? "disabled" : ""} onclick="handleSttButtonAction(event, '${tag}')" data-tip="${currentMedium} STT (${sttLeft}/3)" class="stt-cycle-btn">🎤${sttLeft}</button>
         <button type="button" onclick="toggleSttRecallMode('${tag}')" data-tip="STT Recall" class="toggle-pill-btn ${isSttRecallOn(tag) ? 'active-on' : 'active-off'}">↺</button>
-        <button type="button" ${(!isAdminUser && slot.mode === "record" && recLeft <= 0) ? "disabled" : ""} onclick="handleAudioCycleButton('${tag}')" data-tip="${meta.tip}" class="audio-cycle-btn ${meta.cls}">${meta.icon}${recLeft}</button>
+        <button type="button" id="audio-btn-${qNum}" ${(!isAdminUser && slot.mode === "record" && recLeft <= 0) ? "disabled" : ""} onclick="handleAudioCycleButton('${tag}')" data-tip="${meta.tip}" class="audio-cycle-btn ${meta.cls}">${meta.icon}${recLeft}</button>
       `;
     }
 
@@ -1216,8 +1327,8 @@
             : `<span class="text-[11px] font-extrabold text-slate-400">Locked</span>`;
 
           return `
-            <button type="button" ${levelCompleted ? "disabled" : ""} onclick="selectMcqOption(${idx}, ${oIdx})"
-              data-tip="${isAnswerUnlocked ? `Option ${optLabels[oIdx]} (multi-select)` : `Tick Q${qNum} in Helper, pick numbers & click OK to reveal`}"
+            <button type="button" id="mcq-opt-${idx}-${oIdx}" ${levelCompleted ? "disabled" : ""} onclick="selectMcqOption(${idx}, ${oIdx})"
+              data-tip="${isAnswerUnlocked ? `Click right answers for Q${qNum} (${optLabels[oIdx]})` : `Tick Q${qNum} in Helper, pick numbers & click OK to reveal`}"
               class="mcq-option-btn ${cls}">
               <span class="font-extrabold text-xs text-slate-800">${optLabels[oIdx]}</span>
               ${optionContent}
@@ -1248,13 +1359,14 @@
           </td>
           <td class="media-action-cell text-right">
             <div class="inline-flex items-center justify-end gap-0.5 w-auto">
-              <button type="button" onclick="speakText('${ttsSpeakStr.replace(/'/g, "\\'")}', ${qNum}, '${ttsLangArg}')" data-tip="Listen to Q${qNum}" class="tts-btn">🔊</button>
-              ${renderAudioControlsCell(tag)}
+              <button type="button" id="tts-btn-${qNum}" onclick="speakText('${ttsSpeakStr.replace(/'/g, "\\'")}', ${qNum}, '${ttsLangArg}')" data-tip="Listen to Q${qNum}" class="tts-btn">🔊</button>
+              ${renderAudioControlsCell(tag, qNum)}
             </div>
           </td>
         `;
         tbody.appendChild(tr);
       });
+      applyNextActionBlink();
     }
 
     function showBanner(msg, type) {
@@ -1373,6 +1485,8 @@
 
       document.getElementById("checkBtn").classList.add("hidden");
       document.getElementById("clearBtn").classList.add("hidden");
+      document.querySelectorAll(".next-action-blink").forEach(el => el.classList.remove("next-action-blink"));
+      document.getElementById("universalTooltipToast")?.classList.remove("blinking-tip");
 
       recallAllTtsTextsOnScreen();
       await ensureFullScreenForCapture();
@@ -1421,7 +1535,7 @@
     }
 
     function openSummary() {
-      syncNextLevelHref();
+      syncTopBarAndLinks();
       document.getElementById("sumDayNum").textContent = String(currentDay);
       document.getElementById("sumStudentId").textContent = lmsContext.shortCode;
       document.getElementById("sumStudentName").textContent = lmsContext.name;
@@ -1537,14 +1651,10 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       initUniversalTooltips();
-      syncNextLevelHref();
+      syncTopBarAndLinks();
       setupDay(initialDayParam);
       fetchSheetGameRecords();
     });
   </script>
 </body>
 </html>
-
-
-
-
