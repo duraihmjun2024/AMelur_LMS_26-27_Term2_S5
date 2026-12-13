@@ -68,6 +68,66 @@
       flex-shrink: 0;
     }
 
+    .row-spinner-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 5px;
+      padding: 1px 4px;
+    }
+
+    .row-spinner-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+
+    .row-spinner-input {
+      width: 42px;
+      height: 22px;
+      background: #172238;
+      border: 1px solid #38bdf8;
+      border-radius: 4px;
+      color: #f8fafc;
+      font-family: ui-monospace, monospace;
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-align: center;
+      outline: none;
+    }
+
+    .user-top-inputs {
+      display: none;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .user-top-inputs.visible {
+      display: inline-flex;
+    }
+
+    .top-num-input {
+      width: 72px;
+      height: 22px;
+      background: #0f172a;
+      border: 1px solid #22c55e;
+      border-radius: 4px;
+      color: #f8fafc;
+      font-family: ui-monospace, monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0 4px;
+      outline: none;
+    }
+
+    .top-num-input:focus {
+      border-color: #fde047;
+    }
+
     .top-instruction {
       font-size: 0.8rem;
       font-weight: 800;
@@ -77,6 +137,10 @@
       border-radius: 6px;
       padding: 2px 6px;
       white-space: nowrap;
+    }
+
+    .top-instruction.hidden-in-user {
+      display: none;
     }
 
     .op-tabs, .mode-tabs, .lang-tabs {
@@ -242,7 +306,7 @@
 
     .pv-table th, .pv-table td {
       border: 1px solid #334155;
-      padding: 1px 1px;
+      padding: 2px 1px;
       text-align: center;
     }
 
@@ -262,6 +326,7 @@
       font-size: 1.22rem;
       font-weight: 900;
       cursor: pointer;
+      user-select: none;
       transition: background 0.2s ease;
     }
 
@@ -271,57 +336,6 @@
 
     .clickable-digit-cell.digit-added {
       background: rgba(34, 197, 94, 0.22) !important;
-      color: #86efac;
-    }
-
-    .q-digit-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0px;
-    }
-
-    .q-digit-row {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1px;
-    }
-
-    .q-digit-input {
-      width: 26px;
-      height: 26px;
-      text-align: center;
-      font-family: ui-monospace, monospace;
-      font-size: 1.22rem;
-      font-weight: 900;
-      background: #0f172a;
-      border: 1.5px solid #38bdf8;
-      color: #f8fafc;
-      border-radius: 3px;
-      outline: none;
-    }
-
-    .q-digit-input:focus {
-      border-color: #fde047;
-      box-shadow: 0 0 6px rgba(253, 224, 71, 0.5);
-    }
-
-    .q-bead-trigger {
-      background: #172238;
-      border: 1px solid #38bdf8;
-      color: #7dd3fc;
-      border-radius: 3px;
-      padding: 1px 2px;
-      font-size: 0.62rem;
-      font-weight: 900;
-      cursor: pointer;
-      line-height: 1;
-    }
-
-    .q-bead-trigger.digit-added {
-      background: rgba(34, 197, 94, 0.28);
-      border-color: #22c55e;
       color: #86efac;
     }
 
@@ -670,7 +684,7 @@
 </head>
 <body>
   <div class="shell" id="mboRoot">
-    <!-- Single Merged Top Bar: No Center Gap, No Row Buttons or Right-Sided User Number Inputs -->
+    <!-- Single Merged Top Row: Row Spinner, User Mode Number Inputs, Controls -->
     <div class="top-bar">
       <div class="top-group">
         <div class="lang-tabs">
@@ -681,6 +695,21 @@
         <button type="button" class="btn btn-sky" id="topTtsBtn" onclick="runTts()" title="TTS">🔊</button>
         <button type="button" class="btn btn-amber" id="topSttBtn" onclick="runStt()" title="STT">🎤</button>
         <button type="button" class="btn btn-rose" id="topRecBtn" onclick="toggleAudioRec()" title="Audio">⏺</button>
+
+        <div class="row-spinner-wrap" id="rowSpinnerWrap" title="Rows (2-6)">
+          <span class="row-spinner-label">≡</span>
+          <input type="number" min="2" max="6" step="1" value="6" id="rowCountSpinner" class="row-spinner-input"
+            onchange="setAddRowCount(this.value)" oninput="setAddRowCount(this.value)" />
+        </div>
+
+        <div class="user-top-inputs" id="userTopInputs">
+          <input type="text" id="userNum1" class="top-num-input" placeholder="N1" oninput="onTopUserNumbersChange()" />
+          <input type="text" id="userNum2" class="top-num-input" placeholder="N2" oninput="onTopUserNumbersChange()" />
+          <input type="text" id="userNum3" class="top-num-input" placeholder="N3" oninput="onTopUserNumbersChange()" />
+          <input type="text" id="userNum4" class="top-num-input" placeholder="N4" oninput="onTopUserNumbersChange()" />
+          <input type="text" id="userNum5" class="top-num-input" placeholder="N5" oninput="onTopUserNumbersChange()" />
+          <input type="text" id="userNum6" class="top-num-input" placeholder="N6" oninput="onTopUserNumbersChange()" />
+        </div>
 
         <button type="button" class="btn btn-green" id="checkStepBtn" onclick="checkCurrentOperation()" title="Check">✓</button>
         <button type="button" class="btn" id="clearBtn" onclick="clearCurrentInputs()" title="Clear">↺</button>
@@ -843,7 +872,7 @@
       lang: 'en', // 'en' | 'ta'
       op: 'add',
       questionMode: 'computer', // 'computer' | 'user'
-      addRowCount: 6, // 6 calculation rows for addition
+      addRowCount: 6, // 2..6 rows
       problems: {},
       solvedOps: {},
       activeColIdx: 8,
@@ -892,6 +921,12 @@
       return `<span>${pObj.en}</span>`;
     }
 
+    function syncPromptVisibility() {
+      const promptEl = document.getElementById('mboPrompt');
+      if (!promptEl) return;
+      promptEl.classList.toggle('hidden-in-user', mboState.questionMode === 'user');
+    }
+
     function randInt(min, max) {
       return Math.floor(Math.random() * (max - min + 1)) + min;
     }
@@ -905,16 +940,21 @@
       return Number(s);
     }
 
+    function getActiveTermsAdd(pObj) {
+      const allTerms = [
+        Number(pObj.n1) || 0,
+        Number(pObj.n2) || 0,
+        Number(pObj.n3) || 0,
+        Number(pObj.n4) || 0,
+        Number(pObj.n5) || 0,
+        Number(pObj.n6) || 0
+      ];
+      return allTerms.slice(0, mboState.addRowCount);
+    }
+
     function buildProblemText(opKey, pObj) {
       if (opKey === 'add') {
-        const terms = [
-          Number(pObj.n1) || 0,
-          Number(pObj.n2) || 0,
-          Number(pObj.n3) || 0,
-          Number(pObj.n4) || 0,
-          Number(pObj.n5) || 0,
-          Number(pObj.n6) || 0
-        ];
+        const terms = getActiveTermsAdd(pObj);
         pObj.ans = terms.reduce((acc, v) => acc + v, 0);
         const expr = `+ : ${terms.join(' + ')}`;
         pObj.en = expr;
@@ -932,6 +972,72 @@
         pObj.en = `÷ : ${pObj.n1} ÷ ${pObj.n2}`;
         pObj.ta = `÷ : ${pObj.n1} ÷ ${pObj.n2}`;
       }
+    }
+
+    function setAddRowCount(val) {
+      const parsed = Math.max(2, Math.min(6, Number(val) || 6));
+      mboState.addRowCount = parsed;
+      const spinner = document.getElementById('rowCountSpinner');
+      if (spinner && Number(spinner.value) !== parsed) {
+        spinner.value = String(parsed);
+      }
+      syncUserTopInputsVisibility();
+      if (mboState.problems.add) {
+        buildProblemText('add', mboState.problems.add);
+      }
+      renderOperation();
+    }
+
+    function syncUserTopInputsVisibility() {
+      const wrap = document.getElementById('userTopInputs');
+      const isUser = mboState.questionMode === 'user';
+      if (!wrap) return;
+      wrap.classList.toggle('visible', isUser);
+      const visibleCount = mboState.op === 'add' ? mboState.addRowCount : 2;
+      for (let i = 1; i <= 6; i++) {
+        const el = document.getElementById(`userNum${i}`);
+        if (el) {
+          el.style.display = isUser && i <= visibleCount ? 'inline-block' : 'none';
+        }
+      }
+    }
+
+    function populateTopUserInputsFromCurrentProblem() {
+      const p = mboState.problems[mboState.op];
+      if (!p) return;
+      const vals = [p.n1, p.n2, p.n3 || 0, p.n4 || 0, p.n5 || 0, p.n6 || 0];
+      for (let i = 1; i <= 6; i++) {
+        const el = document.getElementById(`userNum${i}`);
+        if (el) {
+          const v = vals[i - 1];
+          el.value = v ? String(v) : '';
+        }
+      }
+    }
+
+    function onTopUserNumbersChange() {
+      if (mboState.questionMode !== 'user') return;
+      const p = mboState.problems[mboState.op];
+      if (!p) return;
+
+      for (let i = 1; i <= 6; i++) {
+        const el = document.getElementById(`userNum${i}`);
+        if (!el) continue;
+        const cleaned = (el.value || '').replace(/[^0-9]/g, '').slice(0, 10);
+        if (el.value !== cleaned) el.value = cleaned;
+        p[`n${i}`] = Number(cleaned) || 0;
+      }
+
+      if (mboState.op === 'sub' && p.n1 < p.n2) {
+        const hi = Math.max(p.n1, p.n2);
+        const lo = Math.min(p.n1, p.n2);
+        p.n1 = hi;
+        p.n2 = lo;
+      }
+
+      mboState.clickedDigitKeys = {};
+      buildProblemText(mboState.op, p);
+      renderOperation();
     }
 
     function generateAllProblems() {
@@ -975,46 +1081,12 @@
         generateAllProblems();
       } else {
         mboState.clickedDigitKeys = {};
+        populateTopUserInputsFromCurrentProblem();
       }
+      syncPromptVisibility();
+      syncUserTopInputsVisibility();
       resetBeadsStand();
       renderOperation();
-    }
-
-    function onUserQuestionDigitChange(rowTag, colIdx, inputEl) {
-      const cleaned = (inputEl.value || '').replace(/[^0-9]/g, '').slice(-1);
-      inputEl.value = cleaned;
-      const p = mboState.problems[mboState.op];
-      const propMap = { top: 'n1', bot: 'n2', third: 'n3', fourth: 'n4', fifth: 'n5', sixth: 'n6' };
-      const propName = propMap[rowTag] || 'n1';
-      const arr = digits10(p[propName] || 0);
-      arr[colIdx] = cleaned || '0';
-      p[propName] = Number(arr.join(''));
-
-      buildProblemText(mboState.op, p);
-      document.getElementById('mboPrompt').innerHTML = getPromptInstructionHtml(p);
-
-      const trigBtn = document.getElementById(`qTrig_${rowTag}_${colIdx}`);
-      if (trigBtn) {
-        trigBtn.textContent = `${arr[colIdx]}`;
-        trigBtn.classList.remove('digit-added');
-      }
-      delete mboState.clickedDigitKeys[`${mboState.op}_${rowTag}_${colIdx}`];
-      refreshExpandedSubDigits();
-      highlightActiveColumn(colIdx);
-    }
-
-    function onUserDivNumberChange() {
-      const p = mboState.problems.div;
-      const n1El = document.getElementById('divUserDividend');
-      const n2El = document.getElementById('divUserDivisor');
-      const v1 = Math.max(0, Number((n1El ? n1El.value : '0').replace(/[^0-9]/g, '')) || 0);
-      const v2 = Math.max(1, Number((n2El ? n2El.value : '1').replace(/[^0-9]/g, '')) || 1);
-      if (n1El) n1El.value = String(v1);
-      if (n2El) n2El.value = String(v2);
-      p.n1 = v1;
-      p.n2 = v2;
-      buildProblemText('div', p);
-      document.getElementById('mboPrompt').innerHTML = getPromptInstructionHtml(p);
     }
 
     function toggleRightPanel() {
@@ -1084,21 +1156,18 @@
           fly.style.transform = 'scale(1.05)';
           document.body.appendChild(fly);
 
-          // Step 1: Move horizontally into side pathway
           setTimeout(function () {
             fly.style.transition = `left ${animSec(0.24)}s ease-out, top ${animSec(0.24)}s ease-out, transform ${animSec(0.24)}s ease`;
             fly.style.left = `${sideLaneX}px`;
             fly.style.top = `${startY}px`;
           }, slotDelay + animMs(20));
 
-          // Step 2: Travel up along side pathway to top U-turn lane
           setTimeout(function () {
             fly.style.transition = `left ${animSec(0.32)}s ease-in-out, top ${animSec(0.32)}s ease-in-out, transform ${animSec(0.32)}s ease`;
             fly.style.left = `${sideLaneX}px`;
             fly.style.top = `${sideTopLaneY}px`;
           }, slotDelay + animMs(260));
 
-          // Step 3: U-turn arc over top of target rod
           setTimeout(function () {
             fly.style.transition = `left ${animSec(0.26)}s ease-in-out, top ${animSec(0.26)}s ease-in-out, transform ${animSec(0.26)}s ease`;
             fly.style.left = `${uTurnEntryX}px`;
@@ -1106,7 +1175,6 @@
             fly.style.transform = 'scale(1.14)';
           }, slotDelay + animMs(590));
 
-          // Step 4: Drop down into target rod stack
           setTimeout(function () {
             fly.style.transition = `left ${animSec(0.26)}s ease-in, top ${animSec(0.26)}s ease-in, transform ${animSec(0.26)}s ease, opacity ${animSec(0.15)}s ease`;
             fly.style.left = `${portCenterX + slipX}px`;
@@ -1384,7 +1452,7 @@
       mboState.roundingRodIdx = -1;
       mboState.roundingPhase = '';
       mboState.clickedDigitKeys = {};
-      document.querySelectorAll('.clickable-digit-cell, .q-bead-trigger').forEach(function (cell) {
+      document.querySelectorAll('.clickable-digit-cell').forEach(function (cell) {
         cell.classList.remove('digit-added');
       });
       buildBeadsStand();
@@ -1480,6 +1548,10 @@
       document.querySelectorAll('.op-tab').forEach(function (btn) {
         btn.classList.toggle('active', btn.dataset.op === opName);
       });
+      syncUserTopInputsVisibility();
+      if (mboState.questionMode === 'user') {
+        populateTopUserInputsFromCurrentProblem();
+      }
       renderOperation();
     }
 
@@ -1489,17 +1561,16 @@
     }
 
     function getExpectedCarriesAdd(pObj) {
-      const d1 = digits10(pObj.n1);
-      const d2 = digits10(pObj.n2);
-      const d3 = digits10(pObj.n3 || 0);
-      const d4 = digits10(pObj.n4 || 0);
-      const d5 = digits10(pObj.n5 || 0);
-      const d6 = digits10(pObj.n6 || 0);
+      const terms = getActiveTermsAdd(pObj);
+      const digitRows = terms.map(function (v) { return digits10(v); });
 
       const carriesAbove = Array(9).fill(0);
       let carryFromRight = 0;
       for (let i = 9; i >= 0; i--) {
-        const sum = Number(d1[i]) + Number(d2[i]) + Number(d3[i]) + Number(d4[i]) + Number(d5[i]) + Number(d6[i]) + carryFromRight;
+        let sum = carryFromRight;
+        for (let r = 0; r < digitRows.length; r++) {
+          sum += Number(digitRows[r][i]);
+        }
         const carryOut = Math.floor(sum / 10);
         if (i > 0) {
           carriesAbove[i - 1] = carryOut;
@@ -1577,27 +1648,11 @@
       }
     }
 
+    /* Non-editable clickable digit cells matching 2nd image setup across both Computer and User modes */
     function renderQuestionCells(digitsArr, rowTag, expPrefix) {
-      const isUserMode = mboState.questionMode === 'user';
       return digitsArr.map(function (dg, idx) {
         const key = `${mboState.op}_${rowTag}_${idx}`;
         const addedCls = mboState.clickedDigitKeys[key] ? ' digit-added' : '';
-        if (isUserMode) {
-          return `
-            <td>
-              <div class="q-digit-wrap">
-                <div class="q-digit-row">
-                  <input type="text" maxlength="1" class="q-digit-input" value="${dg}"
-                    onfocus="highlightActiveColumn(${idx});"
-                    oninput="onUserQuestionDigitChange('${rowTag}', ${idx}, this)" />
-                  <button type="button" id="qTrig_${rowTag}_${idx}" class="q-bead-trigger${addedCls}"
-                    onclick="onCalculationDigitClick(this, ${idx}, Number(this.previousElementSibling.value)||0, '${rowTag}')">${dg}</button>
-                </div>
-                <span class="exp-sub" id="${expPrefix}${idx}"></span>
-              </div>
-            </td>
-          `;
-        }
         return `<td class="clickable-digit-cell${addedCls}" onclick="onCalculationDigitClick(this, ${idx}, ${Number(dg)}, '${rowTag}');">${dg}<span class="exp-sub" id="${expPrefix}${idx}"></span></td>`;
       }).join('');
     }
@@ -1605,26 +1660,16 @@
     function renderOperation() {
       const p = mboState.problems[mboState.op];
       buildProblemText(mboState.op, p);
+      syncPromptVisibility();
       document.getElementById('mboPrompt').innerHTML = getPromptInstructionHtml(p);
 
       const area = document.getElementById('placeValueArea');
       if (mboState.op === 'div') {
-        const divPromptHtml = mboState.questionMode === 'user'
-          ? `
-            <input type="text" id="divUserDividend" class="pv-input" style="width:140px;border-color:#38bdf8;" value="${p.n1}" oninput="onUserDivNumberChange()" />
-            <span style="font-family:ui-monospace,monospace;font-size:1.22rem;font-weight:900;color:#fde68a;">÷</span>
-            <input type="text" id="divUserDivisor" class="pv-input" style="width:60px;border-color:#38bdf8;" value="${p.n2}" oninput="onUserDivNumberChange()" />
-            <span style="font-family:ui-monospace,monospace;font-size:1.22rem;font-weight:900;color:#fde68a;">=</span>
-          `
-          : `
+        area.innerHTML = `
+          <div style="background:#0f172a;border:1px solid #334155;border-radius:6px;padding:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <span style="font-family:ui-monospace,monospace;font-size:1.22rem;font-weight:900;color:#fde68a;">
               ${p.n1} ÷ ${p.n2} =
             </span>
-          `;
-
-        area.innerHTML = `
-          <div style="background:#0f172a;border:1px solid #334155;border-radius:6px;padding:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            ${divPromptHtml}
             <input type="text" id="divQuotientInput" class="pv-input" style="width:150px;" placeholder="÷ ?"
               oninput="onDivInstantCheck(this)" />
           </div>
@@ -1657,13 +1702,21 @@
 
       const n1Cells = renderQuestionCells(d1, 'top', 'expTop');
       const n2Cells = renderQuestionCells(d2, 'bot', 'expBot');
+
+      const extraRowDefs = [
+        { countReq: 3, digits: d3, tag: 'third', exp: 'expThird' },
+        { countReq: 4, digits: d4, tag: 'fourth', exp: 'expFourth' },
+        { countReq: 5, digits: d5, tag: 'fifth', exp: 'expFifth' },
+        { countReq: 6, digits: d6, tag: 'sixth', exp: 'expSixth' }
+      ];
+
       const addExtraRowsHtml = mboState.op === 'add'
-        ? `
-            <tr><td style="color:#38bdf8;">+</td>${renderQuestionCells(d3, 'third', 'expThird')}</tr>
-            <tr><td style="color:#38bdf8;">+</td>${renderQuestionCells(d4, 'fourth', 'expFourth')}</tr>
-            <tr><td style="color:#38bdf8;">+</td>${renderQuestionCells(d5, 'fifth', 'expFifth')}</tr>
-            <tr><td style="color:#38bdf8;">+</td>${renderQuestionCells(d6, 'sixth', 'expSixth')}</tr>
-          `
+        ? extraRowDefs
+            .filter(function (rDef) { return mboState.addRowCount >= rDef.countReq; })
+            .map(function (rDef) {
+              return `<tr><td style="color:#38bdf8;">+</td>${renderQuestionCells(rDef.digits, rDef.tag, rDef.exp)}</tr>`;
+            })
+            .join('')
         : '';
 
       const ansInputCells = digits10(p.ans).map(function (_, idx) {
