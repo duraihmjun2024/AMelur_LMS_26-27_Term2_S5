@@ -189,10 +189,10 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 9px 11px;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
       min-height: 0;
       overflow-y: auto;
     }
@@ -201,14 +201,14 @@
       background: #0f172a;
       border: 1px solid #2b3b55;
       border-radius: 9px;
-      padding: 8px 12px;
+      padding: 7px 11px;
       font-size: 1.04rem;
       font-weight: 800;
-      line-height: 1.45;
+      line-height: 1.4;
       word-break: break-word;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .prompt-top-row {
@@ -227,7 +227,7 @@
       background: #172238;
       border: 1px solid #38bdf8;
       border-radius: 8px;
-      padding: 6px 10px;
+      padding: 5px 9px;
     }
 
     .custom-num-field {
@@ -426,8 +426,8 @@
       border: 1px solid #fb7185;
       color: #fecdd3;
       border-radius: 7px;
-      padding: 6px 10px;
-      font-size: 0.94rem;
+      padding: 5px 10px;
+      font-size: 0.92rem;
       font-weight: 800;
     }
 
@@ -436,10 +436,10 @@
       background: #0f172a;
       border: 1px solid #334155;
       border-radius: 9px;
-      padding: 8px 10px;
+      padding: 7px 10px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .beads-rods {
@@ -700,6 +700,8 @@
       <div class="top-left">
         <span class="badge" id="mboBadge">MBO5 • U-Turn Port Drop</span>
         <span id="mboUserLabel" style="font-size:0.88rem;font-weight:700;color:#cbd5e1;">ID: 5B15</span>
+        <span id="stepCounter" style="font-size:0.86rem;font-weight:800;color:#94a3b8;">0/4</span>
+        <span id="mboScoreLabel" style="font-size:0.86rem;font-weight:800;color:#fde68a;">0%</span>
       </div>
 
       <div class="op-tabs">
@@ -723,11 +725,6 @@
 
     <div class="workspace" id="mboWorkspace">
       <div class="card">
-        <div style="display:flex;justify-content:space-between;font-size:0.92rem;color:#94a3b8;font-weight:800;">
-          <span id="stepCounter">Solved Ops: 0 / 4</span>
-          <span id="mboScoreLabel">Score: 0%</span>
-        </div>
-
         <div class="prompt-box" id="mboPromptBox">
           <div class="prompt-top-row">
             <div id="mboPrompt">Loading problem...</div>
@@ -737,9 +734,9 @@
         </div>
 
         <div class="beads-stand">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span style="font-size:0.92rem;font-weight:800;color:#7dd3fc;">🧮 Beads Stand (rect → mid-stop → 50% slower shrink → instant recolor → move)</span>
-            <button type="button" class="btn" style="padding:3px 9px;font-size:0.8rem;" onclick="resetBeadsStand()">Reset Beads</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span style="font-size:0.88rem;font-weight:800;color:#7dd3fc;">🧮 Beads Stand</span>
+            <button type="button" class="btn" style="padding:2px 8px;font-size:0.78rem;" onclick="resetBeadsStand()">Reset Beads</button>
           </div>
           <div class="beads-rods" id="beadsRodsArea"></div>
         </div>
@@ -749,9 +746,8 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
           <button type="button" class="btn btn-green" onclick="checkCurrentOperation()">✓ Check Step Answer</button>
           <button type="button" class="btn" onclick="clearCurrentInputs()">↺ Clear</button>
+          <span id="mboFeedback" style="font-size:0.9rem;font-weight:800;color:#fde68a;"></span>
         </div>
-
-        <div id="mboFeedback" style="font-size:0.94rem;font-weight:800;min-height:24px;color:#fde68a;"></div>
       </div>
 
       <div class="mid-collapse-wrap">
@@ -939,7 +935,6 @@
       if (mode === 'computer') {
         generateAllProblems();
       } else {
-        // Provide clean default custom numbers for user editing if needed
         mboState.clickedDigitKeys = {};
       }
       resetBeadsStand();
@@ -976,10 +971,10 @@
 
       if (mboState.op === 'sub' && p.n1 < p.n2) {
         document.getElementById('mboFeedback').style.color = '#fde68a';
-        document.getElementById('mboFeedback').textContent = 'Note: Number 1 should be ≥ Number 2 for subtraction.';
+        document.getElementById('mboFeedback').textContent = 'Num 1 ≥ Num 2 for subtraction';
       } else {
         document.getElementById('mboFeedback').style.color = '#4ade80';
-        document.getElementById('mboFeedback').textContent = '✓ Custom numbers applied. Click digits to launch beads or type your answer!';
+        document.getElementById('mboFeedback').textContent = '✓ Applied';
       }
     }
 
@@ -1100,20 +1095,17 @@
           fly.style.transform = 'scale(1.05)';
           document.body.appendChild(fly);
 
-          // Leg 1: Rise slightly to upper highway service road
           setTimeout(function () {
             fly.style.transition = `left ${animSec(0.24)}s ease-out, top ${animSec(0.24)}s ease-out, transform ${animSec(0.24)}s ease`;
             fly.style.top = `${serviceLaneY}px`;
           }, slotDelay + animMs(20));
 
-          // Leg 2: Travel sideways along service road toward target port
           setTimeout(function () {
             fly.style.transition = `left ${animSec(0.42)}s ease-in-out, top ${animSec(0.42)}s ease-in-out, transform ${animSec(0.42)}s ease`;
             fly.style.left = `${uTurnSweepX}px`;
             fly.style.top = `${uTurnApexY}px`;
           }, slotDelay + animMs(250));
 
-          // Leg 3: U-turn over the top of the bead port and align straight above port
           setTimeout(function () {
             fly.style.transition = `left ${animSec(0.22)}s ease-out, top ${animSec(0.22)}s ease-out, transform ${animSec(0.22)}s ease`;
             fly.style.left = `${portCenterX}px`;
@@ -1121,7 +1113,6 @@
             fly.style.transform = 'scale(1.14)';
           }, slotDelay + animMs(680));
 
-          // Leg 4: Drop straight down under gravity to bottom-up stacked slot (with slip if 10..18)
           setTimeout(function () {
             fly.style.transition = `left ${animSec(0.24)}s ease-in, top ${animSec(0.24)}s ease-in, transform ${animSec(0.24)}s ease, opacity ${animSec(0.15)}s ease`;
             fly.style.left = `${portCenterX + slipX}px`;
@@ -1129,7 +1120,6 @@
             fly.style.transform = 'scale(1)';
           }, slotDelay + animMs(910));
 
-          // Bead lands on bottom-up stack: add to rod count only now (not before movement)
           setTimeout(function () {
             if (isCarry) {
               mboState.carryBeadsCounts[targetRodIdx] = Math.min(27, (mboState.carryBeadsCounts[targetRodIdx] || 0) + 1);
@@ -1150,12 +1140,6 @@
       }
     }
 
-    // Sequence on 10+ beads:
-    // 1. 'rect': Put transparent rectangle over the 10 beads
-    // 2. 'midway': Move the 10 beads midway up the column and stop
-    // 3. 'collapse': Shrink the 10 beads downwards onto the lowest bead at 50% reduced speed (6.2s)
-    // 4. 'recolor': Immediately change color of that shrunk bead to golden carry color
-    // 5. Launch THAT exact color-changed bead to the next column on the left
     function normalizeRodCarryOverflow(startColIdx) {
       let idx = startColIdx;
       while (idx >= 0) {
@@ -1166,24 +1150,20 @@
         if (totalHere >= 10) {
           const carryOut = 1;
 
-          // Step 1: Put transparent rectangle over the 10 beads
           mboState.roundingRodIdx = idx;
           mboState.roundingPhase = 'rect';
           buildBeadsStand();
 
           setTimeout(function () {
-            // Step 2: Move 10 beads midway up the column and stop
             mboState.roundingPhase = 'midway';
             buildBeadsStand();
 
             setTimeout(function () {
-              // Step 3: Trigger 6.2s downward shrink cleanly on next animation frame
               requestAnimationFrame(function () {
                 mboState.roundingPhase = 'collapse';
                 buildBeadsStand();
 
                 setTimeout(function () {
-                  // Step 4: Immediately change color of that shrunk bead to golden carry color
                   mboState.roundingPhase = 'recolor';
                   buildBeadsStand();
 
@@ -1191,7 +1171,6 @@
                     const recoloredEl = document.querySelector(`#beadRod${idx} .recolor-downward`);
                     const recoloredRect = recoloredEl ? recoloredEl.getBoundingClientRect() : null;
 
-                    // Step 5: Remove the 10 grouped beads from current rod & move that bead to next column left
                     mboState.roundingRodIdx = -1;
                     mboState.roundingPhase = '';
                     if (dBeads >= 10) {
@@ -1235,7 +1214,6 @@
       refreshExpandedSubDigits();
     }
 
-    // Launch flying beads without pre-filling target rod; beads appear at bottom as they land
     function onCalculationDigitClick(cellEl, colIdx, digitVal, rowTag) {
       mboState.activeColIdx = colIdx;
       const dNum = Math.max(0, Math.min(9, Number(digitVal) || 0));
@@ -1489,7 +1467,7 @@
 
     function newProblem() {
       setQuestionInputMode('computer');
-      document.getElementById('mboFeedback').innerHTML = 'New up-to-10-digit numbers generated.';
+      document.getElementById('mboFeedback').textContent = 'New sum';
       updateScoreLabel();
     }
 
@@ -1543,7 +1521,7 @@
       if (Number(val) !== expectedCarries[colIdx]) {
         inputEl.classList.add('error-blink');
         showInstantError(
-          `Carry error above ${PLACE_META_10[colIdx].short} (${PLACE_META_10[colIdx].en}): You typed "${val}" (= ${expandedCarryVal}). Check the column to its right!`
+          `Carry error above ${PLACE_META_10[colIdx].short} (${PLACE_META_10[colIdx].en}): "${val}" (= ${expandedCarryVal}).`
         );
       } else {
         clearInstantErrorIfNoBlinks();
@@ -1552,7 +1530,7 @@
 
     function showInstantError(message) {
       const fb = document.getElementById('mboFeedback');
-      fb.innerHTML = `<div class="instant-err-banner">⚠ ${message}</div>`;
+      fb.innerHTML = `<span class="instant-err-banner">⚠ ${message}</span>`;
     }
 
     function clearInstantErrorIfNoBlinks() {
@@ -1560,7 +1538,7 @@
       if (!anyBlink) {
         const fb = document.getElementById('mboFeedback');
         fb.style.color = '#4ade80';
-        fb.innerHTML = '✓ Digit looks good so far. Continue to next place.';
+        fb.textContent = '✓ OK';
       }
     }
 
@@ -1584,7 +1562,7 @@
       if (val !== expectedStr) {
         inputEl.classList.add('error-blink');
         showInstantError(
-          `Error at ${PLACE_META_10[colIdx].short} (${PLACE_META_10[colIdx].en}): You typed "${val}" (${Number(val) * PLACE_META_10[colIdx].mult}). Check carry/borrow or calculation!`
+          `Error at ${PLACE_META_10[colIdx].short}: "${val}" (${Number(val) * PLACE_META_10[colIdx].mult}).`
         );
       } else {
         inputEl.classList.add('ok-cell');
@@ -1629,7 +1607,7 @@
         if (mboState.op === 'add') {
           extraCtrl.innerHTML = mboState.hasThirdAddRow
             ? `<button type="button" class="btn btn-rose" style="padding:3px 9px;font-size:0.82rem;" onclick="toggleThirdAddRow()">− Remove 3rd Row</button>`
-            : `<button type="button" class="btn btn-sky" style="padding:3px 9px;font-size:0.82rem;" onclick="toggleThirdAddRow()">+ Add 3rd Row (Optional)</button>`;
+            : `<button type="button" class="btn btn-sky" style="padding:3px 9px;font-size:0.82rem;" onclick="toggleThirdAddRow()">+ Add 3rd Row</button>`;
         } else {
           extraCtrl.innerHTML = '';
         }
@@ -1646,7 +1624,7 @@
               <label class="custom-num-field">Num 1: <input type="text" id="customNum1Input" class="custom-num-input" value="${p.n1}" onkeydown="if(event.key==='Enter')applyCustomUserNumbers()" /></label>
               <label class="custom-num-field">Num 2: <input type="text" id="customNum2Input" class="custom-num-input" value="${p.n2}" onkeydown="if(event.key==='Enter')applyCustomUserNumbers()" /></label>
               ${thirdInputHtml}
-              <button type="button" class="btn btn-sky" style="padding:4px 10px;font-size:0.84rem;" onclick="applyCustomUserNumbers()">✔ Apply Numbers</button>
+              <button type="button" class="btn btn-sky" style="padding:4px 10px;font-size:0.84rem;" onclick="applyCustomUserNumbers()">✔ Apply</button>
             </div>
           `;
         } else {
@@ -1676,7 +1654,7 @@
               oninput="onDivInstantCheck(this)" />
           </div>
         `;
-        document.getElementById('mboFeedback').innerHTML = '';
+        document.getElementById('mboFeedback').textContent = '';
         return;
       }
 
@@ -1735,7 +1713,7 @@
           </tbody>
         </table>
       `;
-      document.getElementById('mboFeedback').innerHTML = '';
+      document.getElementById('mboFeedback').textContent = '';
       highlightActiveColumn(mboState.activeColIdx);
     }
 
@@ -1745,19 +1723,19 @@
       inp.value = cleaned;
       inp.classList.remove('error-blink', 'ok-cell');
       if (!cleaned) {
-        document.getElementById('mboFeedback').innerHTML = '';
+        document.getElementById('mboFeedback').textContent = '';
         return;
       }
       if (!expectedStr.startsWith(cleaned)) {
         inp.classList.add('error-blink');
-        showInstantError(`Error in quotient: "${cleaned}" does not match expected digits.`);
+        showInstantError(`Quotient mismatch: "${cleaned}".`);
       } else if (cleaned === expectedStr) {
         inp.classList.add('ok-cell');
         document.getElementById('mboFeedback').style.color = '#4ade80';
-        document.getElementById('mboFeedback').innerHTML = '✓ Exact quotient entered!';
+        document.getElementById('mboFeedback').textContent = '✓ Exact quotient!';
       } else {
         document.getElementById('mboFeedback').style.color = '#fde68a';
-        document.getElementById('mboFeedback').innerHTML = 'Keep typing remaining digits...';
+        document.getElementById('mboFeedback').textContent = 'Continue typing...';
       }
     }
 
@@ -1789,7 +1767,7 @@
       mboState.roundingRodIdx = -1;
       mboState.roundingPhase = '';
       mboState.clickedDigitKeys = {};
-      document.getElementById('mboFeedback').innerHTML = '';
+      document.getElementById('mboFeedback').textContent = '';
       highlightActiveColumn(mboState.activeColIdx);
     }
 
@@ -1809,7 +1787,7 @@
             if (cVal && Number(cVal) !== expectedCarries[c]) {
               if (crEl) crEl.classList.add('error-blink');
               highlightActiveColumn(c);
-              showInstantError(`Carry error above ${PLACE_META_10[c].short}! Blinking carry box shows where to fix.`);
+              showInstantError(`Carry error above ${PLACE_META_10[c].short}.`);
               mboState.solvedOps[mboState.op] = false;
               updateScoreLabel();
               return;
@@ -1838,9 +1816,7 @@
 
         if (firstWrongIdx >= 0 && userVal !== p.ans) {
           highlightActiveColumn(firstWrongIdx);
-          showInstantError(
-            `Error at ${PLACE_META_10[firstWrongIdx].short} (${PLACE_META_10[firstWrongIdx].en})! Blinking box shows where to fix.`
-          );
+          showInstantError(`Error at ${PLACE_META_10[firstWrongIdx].short}.`);
           mboState.solvedOps[mboState.op] = false;
           updateScoreLabel();
           return;
@@ -1850,10 +1826,10 @@
       if (!isNaN(userVal) && userVal === p.ans) {
         mboState.solvedOps[mboState.op] = true;
         document.getElementById('mboFeedback').style.color = '#4ade80';
-        document.getElementById('mboFeedback').innerHTML = `✓ Correct! Answer is ${p.ans}.`;
+        document.getElementById('mboFeedback').textContent = `✓ ${p.ans}`;
       } else {
         mboState.solvedOps[mboState.op] = false;
-        showInstantError('Answer does not match. Check the blinking field and try again.');
+        showInstantError('Check blinking box.');
       }
       updateScoreLabel();
     }
@@ -1862,8 +1838,8 @@
       const ops = ['add', 'sub', 'mul', 'div'];
       const solvedCount = ops.filter(function (k) { return mboState.solvedOps[k] === true; }).length;
       const pct = Math.round((solvedCount / ops.length) * 100);
-      document.getElementById('stepCounter').textContent = `Solved Ops: ${solvedCount} / 4`;
-      document.getElementById('mboScoreLabel').textContent = `Score: ${pct}%`;
+      document.getElementById('stepCounter').textContent = `${solvedCount}/4`;
+      document.getElementById('mboScoreLabel').textContent = `${pct}%`;
       return pct;
     }
 
@@ -2029,7 +2005,7 @@
             std: mboCtx.std,
             gameCode: MBO_CONFIG.GAME_CODE,
             level: MBO_CONFIG.LEVEL_CODE,
-            dayNo: mboState.dayNo,
+            dayNo: mboCtx.dayNo,
             score: pct,
             usedTime: formatElapsed(),
             ttsCount: mboState.ttsCount,
