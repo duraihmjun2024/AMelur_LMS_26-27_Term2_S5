@@ -1,3 +1,4 @@
+<!-- Part 1 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,21 +41,20 @@
       flex-direction: column;
       height: 100vh;
       width: 100vw;
-      padding: 4px 6px;
-      gap: 4px;
+      padding: 3px 4px;
+      gap: 3px;
       position: relative;
     }
 
-    /* Single Merged Top Row with No Center Gap */
     .top-bar {
       display: flex;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: space-between;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 3px 6px;
-      gap: 3px;
+      border-radius: 7px;
+      padding: 2px 4px;
+      gap: 2px;
       flex-shrink: 0;
       flex-wrap: nowrap;
       overflow-x: auto;
@@ -63,37 +63,39 @@
     .top-group {
       display: flex;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       flex-wrap: nowrap;
-      flex-shrink: 0;
+      flex: 1 1 auto;
+      min-width: 0;
     }
 
     .row-spinner-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 2px;
+      gap: 1px;
       background: #0f172a;
       border: 1px solid #334155;
-      border-radius: 5px;
-      padding: 1px 4px;
+      border-radius: 4px;
+      padding: 0 2px;
+      flex-shrink: 0;
     }
 
     .row-spinner-label {
-      font-size: 0.72rem;
+      font-size: 0.66rem;
       font-weight: 800;
       color: #7dd3fc;
       white-space: nowrap;
     }
 
     .row-spinner-input {
-      width: 42px;
-      height: 22px;
+      width: 30px;
+      height: 20px;
       background: #172238;
       border: 1px solid #38bdf8;
-      border-radius: 4px;
+      border-radius: 3px;
       color: #f8fafc;
       font-family: ui-monospace, monospace;
-      font-size: 0.78rem;
+      font-size: 0.7rem;
       font-weight: 900;
       text-align: center;
       outline: none;
@@ -102,7 +104,7 @@
     .user-top-inputs {
       display: none;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       flex-shrink: 0;
     }
 
@@ -111,16 +113,16 @@
     }
 
     .top-num-input {
-      width: 72px;
-      height: 22px;
+      width: 52px;
+      height: 20px;
       background: #0f172a;
       border: 1px solid #22c55e;
-      border-radius: 4px;
+      border-radius: 3px;
       color: #f8fafc;
       font-family: ui-monospace, monospace;
-      font-size: 0.74rem;
+      font-size: 0.68rem;
       font-weight: 800;
-      padding: 0 4px;
+      padding: 0 2px;
       outline: none;
     }
 
@@ -129,14 +131,18 @@
     }
 
     .top-instruction {
-      font-size: 0.8rem;
+      font-size: 0.68rem;
       font-weight: 800;
       color: #e2e8f0;
       background: #0f172a;
       border: 1px solid #2b3b55;
-      border-radius: 6px;
-      padding: 2px 6px;
+      border-radius: 5px;
+      padding: 1px 4px;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 190px;
+      flex-shrink: 1;
     }
 
     .top-instruction.hidden-in-user {
@@ -145,21 +151,24 @@
 
     .op-tabs, .mode-tabs, .lang-tabs {
       display: flex;
-      gap: 2px;
+      gap: 1px;
       flex-wrap: nowrap;
+      flex-shrink: 0;
     }
 
     .op-tab, .mode-tab, .lang-tab {
       background: #172238;
       border: 1px solid #334155;
       color: #cbd5e1;
-      padding: 3px 6px;
-      border-radius: 5px;
-      font-size: 0.8rem;
+      padding: 2px 3px;
+      min-width: 18px;
+      border-radius: 4px;
+      font-size: 0.68rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-      line-height: 1.15;
+      line-height: 1.1;
+      text-align: center;
     }
 
     .op-tab.active {
@@ -184,17 +193,19 @@
       background: var(--bg-panel);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 3px 6px;
-      border-radius: 5px;
-      font-size: 0.8rem;
+      padding: 2px 3px;
+      min-width: 20px;
+      border-radius: 4px;
+      font-size: 0.68rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 1px;
       white-space: nowrap;
-      line-height: 1.15;
+      line-height: 1.1;
+      flex-shrink: 0;
     }
 
     .btn:hover {
@@ -214,7 +225,7 @@
 
     .workspace {
       display: grid;
-      grid-template-columns: 1fr 20px 136px;
+      grid-template-columns: 1fr 20px 146px;
       gap: 4px;
       flex: 1;
       min-height: 0;
@@ -279,7 +290,6 @@
       overflow-y: auto;
     }
 
-    /* Aligned 10-column calculation table & beads stand */
     .aligned-calc-wrap {
       width: 100%;
       overflow-x: auto;
@@ -339,6 +349,24 @@
       color: #86efac;
     }
 
+    .clickable-digit-cell.digit-blocked {
+      opacity: 1 !important;
+      filter: none !important;
+      cursor: not-allowed;
+      background: inherit !important;
+      color: inherit !important;
+    }
+
+    .clickable-digit-cell.digit-blocked:hover {
+      background: inherit !important;
+    }
+
+    .prefix-zero-blank {
+      opacity: 1;
+      filter: none;
+      cursor: default;
+    }
+
     .exp-sub {
       display: block;
       font-size: 0.58rem;
@@ -366,6 +394,22 @@
       border-style: solid;
     }
 
+    .carry-input.ok-carry,
+    .carry-input.ok-carry.locked-col {
+      background: #15803d !important;
+      border-color: #4ade80 !important;
+      border-style: solid !important;
+      color: #ffffff !important;
+    }
+
+    .carry-input.wrong-carry,
+    .carry-input.wrong-carry.locked-col {
+      background: #dc2626 !important;
+      border-color: #fca5a5 !important;
+      border-style: solid !important;
+      color: #ffffff !important;
+    }
+
     .pv-input {
       width: 34px;
       height: 30px;
@@ -384,23 +428,41 @@
       border-color: #38bdf8;
     }
 
-    .pv-input.ok-cell {
-      border-color: #22c55e;
-      background: rgba(34, 197, 94, 0.14);
-      color: #86efac;
+    .carry-input.locked-col,
+    .pv-input.locked-col {
+      opacity: 1 !important;
+      filter: none !important;
+      cursor: not-allowed;
+      background: #0b1120;
+      border-color: #475569;
+      color: #f8fafc;
+    }
+
+    .pv-input.ok-cell,
+    .pv-input.ok-cell.locked-col {
+      background: #15803d !important;
+      border-color: #4ade80 !important;
+      color: #ffffff !important;
+    }
+
+    .pv-input.wrong-cell,
+    .pv-input.wrong-cell.locked-col {
+      background: #dc2626 !important;
+      border-color: #fca5a5 !important;
+      color: #ffffff !important;
     }
 
     @keyframes errorBlinkAnim {
       0%, 100% {
-        background-color: rgba(244, 63, 94, 0.38);
-        border-color: #fb7185;
-        box-shadow: 0 0 9px rgba(244, 63, 94, 0.9);
-        color: #fecdd3;
+        background-color: #dc2626;
+        border-color: #fca5a5;
+        box-shadow: 0 0 9px rgba(239, 68, 68, 0.9);
+        color: #ffffff;
       }
       50% {
-        background-color: #4c0519;
-        border-color: #f43f5e;
-        box-shadow: 0 0 2px rgba(244, 63, 94, 0.25);
+        background-color: #7f1d1d;
+        border-color: #f87171;
+        box-shadow: 0 0 2px rgba(239, 68, 68, 0.35);
         color: #ffffff;
       }
     }
@@ -409,18 +471,41 @@
       animation: errorBlinkAnim 0.55s infinite ease-in-out !important;
     }
 
+    @keyframes stepRingBlinkAnim {
+      0%, 100% {
+        box-shadow: 0 0 0 2px #fde047, 0 0 12px 2px rgba(250, 204, 21, 0.9) !important;
+        border-color: #fde047 !important;
+      }
+      50% {
+        box-shadow: 0 0 0 2px #38bdf8, 0 0 5px 1px rgba(56, 189, 248, 0.45) !important;
+        border-color: #38bdf8 !important;
+      }
+    }
+
+    .next-action-blink {
+      animation: stepRingBlinkAnim 0.85s infinite ease-in-out !important;
+      position: relative;
+      z-index: 6;
+    }
+
+    td.next-action-blink,
+    th.next-action-blink {
+      outline: 2px solid #fde047 !important;
+      outline-offset: -2px;
+      border-radius: 4px;
+    }
+
     .instant-err-banner {
-      background: rgba(244, 63, 94, 0.18);
-      border: 1px solid #fb7185;
-      color: #fecdd3;
-      border-radius: 5px;
-      padding: 1px 5px;
-      font-size: 0.76rem;
+      background: #991b1b;
+      border: 1px solid #f87171;
+      color: #ffffff;
+      border-radius: 4px;
+      padding: 1px 4px;
+      font-size: 0.68rem;
       font-weight: 800;
       white-space: nowrap;
     }
 
-    /* Beads Stand aligned straight above the 10 place-value columns */
     .beads-stand {
       background: #0f172a;
       border: 1px solid #334155;
@@ -482,7 +567,7 @@
       flex-direction: column;
       align-items: center;
       gap: 0px;
-      min-height: 16px;
+      min-height: 20px;
     }
 
     .rod-stack {
@@ -501,29 +586,20 @@
     .ten-rect-overlay {
       position: absolute;
       left: 50%;
-      transform: translateX(-50%) translateY(0px);
-      width: 34px;
+      transform: translateX(-50%);
+      width: 38px;
       border-radius: 6px;
-      background: rgba(56, 189, 248, 0.16);
-      border: 2px solid rgba(125, 211, 252, 0.88);
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+      background: rgba(56, 189, 248, 0.22);
+      border: 2px solid #7dd3fc;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
       pointer-events: none;
-      z-index: 8;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-                  height 6.2s linear,
-                  opacity 0.5s ease;
-    }
-
-    .ten-rect-overlay.midway {
-      transform: translateX(-50%) translateY(-24px);
-      border-color: #fde047;
-      box-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
+      z-index: 9;
+      transition: height 6s linear, opacity 0.4s ease;
     }
 
     .ten-rect-overlay.shrinking {
-      transform: translateX(-50%) translateY(-24px);
       height: 10px !important;
-      opacity: 0.4;
+      opacity: 0.45;
     }
 
     .bead-pill {
@@ -534,11 +610,11 @@
       border: 1px solid #64748b;
       cursor: pointer;
       position: relative;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      transition: transform 0.28s ease,
                   background 0s linear,
                   border-color 0s linear,
                   box-shadow 0s linear,
-                  opacity 6.2s linear;
+                  opacity 0.25s linear;
     }
 
     .bead-pill.active {
@@ -560,21 +636,19 @@
       box-shadow: 0 0 6px rgba(129, 140, 248, 0.7);
     }
 
-    .bead-pill.rect-highlight,
-    .bead-pill.midway-group {
+    .bead-pill.rect-highlight {
       width: 24px !important;
       height: 6px !important;
       border-radius: 999px !important;
-      z-index: 6;
+      box-shadow: 0 0 6px rgba(125, 211, 252, 0.85) !important;
+      z-index: 7;
     }
 
     .bead-pill.collapse-downward {
       width: 24px !important;
       height: 6px !important;
       border-radius: 999px !important;
-      transition: transform 6.2s linear,
-                  opacity 6.2s linear !important;
-      z-index: 6;
+      z-index: 7;
     }
 
     .bead-pill.recolor-downward {
@@ -585,7 +659,7 @@
       border-color: #fef08a !important;
       box-shadow: 0 0 14px rgba(245, 158, 11, 1) !important;
       transition: none !important;
-      z-index: 7;
+      z-index: 8;
     }
 
     .rod-bottom-meta {
@@ -603,16 +677,18 @@
 
     .rod-count {
       font-family: ui-monospace, monospace;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 900;
       color: #fde68a;
+      line-height: 1.1;
     }
 
     .rod-carry-tag {
       font-family: ui-monospace, monospace;
-      font-size: 0.58rem;
+      font-size: 0.64rem;
       font-weight: 800;
       color: #fbbf24;
+      line-height: 1.05;
     }
 
     .flying-bead {
@@ -682,9 +758,14 @@
     }
   </style>
 </head>
+
+
+
+
+
+<!-- Part 2 -->
 <body>
   <div class="shell" id="mboRoot">
-    <!-- Single Merged Top Row: Row Spinner, User Mode Number Inputs, Controls -->
     <div class="top-bar">
       <div class="top-group">
         <div class="lang-tabs">
@@ -716,9 +797,9 @@
         <button type="button" class="btn" id="resetBeadsBtn" onclick="resetBeadsStand()" title="Reset Beads">🧮↺</button>
 
         <span class="top-instruction" id="mboPrompt">...</span>
-        <span id="stepCounter" style="font-size:0.78rem;font-weight:800;color:#94a3b8;">0/4</span>
-        <span id="mboScoreLabel" style="font-size:0.78rem;font-weight:800;color:#fde68a;">0%</span>
-        <span id="mboFeedback" style="font-size:0.78rem;font-weight:800;color:#fde68a;"></span>
+        <span id="stepCounter" style="font-size:0.68rem;font-weight:800;color:#94a3b8;flex-shrink:0;">0/4</span>
+        <span id="mboScoreLabel" style="font-size:0.68rem;font-weight:800;color:#fde68a;flex-shrink:0;">0%</span>
+        <span id="mboFeedback" style="font-size:0.68rem;font-weight:800;color:#fde68a;flex-shrink:0;"></span>
 
         <div class="op-tabs">
           <button type="button" class="op-tab active" data-op="add" onclick="selectOperation('add')" title="+">+</button>
@@ -735,7 +816,7 @@
         <button type="button" class="btn btn-amber" id="newBtn" onclick="newProblem()" title="New">🎲</button>
         <button type="button" class="btn" id="homeBtn" onclick="goHome()" title="Home">🏠</button>
         <button type="button" class="btn" id="fsBtn" onclick="toggleFs()" title="Fullscreen">⛶</button>
-        <span id="mboSubmitStatus" style="font-size:0.74rem;font-weight:800;color:#cbd5e1;"></span>
+        <span id="mboSubmitStatus" style="font-size:0.66rem;font-weight:800;color:#cbd5e1;flex-shrink:0;"></span>
         <button type="button" class="btn btn-green" id="submitBtn" onclick="submitMboResult()" title="Submit">✔</button>
       </div>
     </div>
@@ -788,6 +869,10 @@
     </div>
   </div>
 
+
+
+
+// Part 3
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script>
     const MBO_CONFIG = {
@@ -796,7 +881,7 @@
       GAS_URL: 'https://script.google.com/macros/s/AKfycbw-0ZiGBKEb7-0-L6dPWlwJ9vJtCmWJ9gtq_vZbR1EMZJg046rcyBJto1B7LYlPs8Mv/exec',
       ADMIN_CODE: '5B15',
       PASS_SCORE: 100,
-      ANIM_SPEED_FACTOR: 1.335
+      ANIM_SPEED_FACTOR: 2.0
     };
 
     const PLACE_META_10 = [
@@ -825,6 +910,9 @@
         exactQMsg: '✓',
         contTypeMsg: '...',
         checkBlinkMsg: '⚠',
+        usedOneChance: (boxName) => `${boxName}: 1 chance used`,
+        rightBlocked: (col) => `→ ${col} ✓/C first`,
+        unclickedNonZeroBlocked: (col) => `Click the pending digits in ${col}`,
         carryErr: (col, val, expVal) => `${col}: ${val}≠(${expVal})`,
         digitErr: (col, val, expVal) => `${col}: ${val}≠(${expVal})`,
         divErr: (val) => `÷: ${val}≠`,
@@ -847,6 +935,9 @@
         exactQMsg: '✓',
         contTypeMsg: '...',
         checkBlinkMsg: '⚠',
+        usedOneChance: (boxName) => `${boxName}: ஒரே ஒரு வாய்ப்பு`,
+        rightBlocked: (col) => `→ ${col} ✓/C first`,
+        unclickedNonZeroBlocked: (col) => `${col} இல் மீதமுள்ள எண்களை அழுத்தவும்`,
         carryErr: (col, val, expVal) => `${col}: ${val}≠(${expVal})`,
         digitErr: (col, val, expVal) => `${col}: ${val}≠(${expVal})`,
         divErr: (val) => `÷: ${val}≠`,
@@ -869,18 +960,21 @@
     };
 
     let mboState = {
-      lang: 'en', // 'en' | 'ta'
+      lang: 'en',
       op: 'add',
-      questionMode: 'computer', // 'computer' | 'user'
-      addRowCount: 6, // 2..6 rows
+      questionMode: 'computer',
+      addRowCount: 6,
       problems: {},
       solvedOps: {},
-      activeColIdx: 8,
+      activeColIdx: 9,
       beadsCounts: Array(10).fill(0),
       carryBeadsCounts: Array(10).fill(0),
       roundingRodIdx: -1,
-      roundingPhase: '', // '' | 'rect' | 'midway' | 'collapse' | 'recolor'
+      roundingPhase: '',
       clickedDigitKeys: {},
+      usedAnsBoxes: {},
+      usedCarryBoxes: {},
+      isAnimating: false,
       rightCollapsed: false,
       voiceDrawerOpen: false,
       checklistDrawerOpen: false,
@@ -1036,6 +1130,8 @@
       }
 
       mboState.clickedDigitKeys = {};
+      mboState.usedAnsBoxes = {};
+      mboState.usedCarryBoxes = {};
       buildProblemText(mboState.op, p);
       renderOperation();
     }
@@ -1071,6 +1167,8 @@
       });
       mboState.solvedOps = {};
       mboState.clickedDigitKeys = {};
+      mboState.usedAnsBoxes = {};
+      mboState.usedCarryBoxes = {};
     }
 
     function setQuestionInputMode(mode) {
@@ -1081,6 +1179,8 @@
         generateAllProblems();
       } else {
         mboState.clickedDigitKeys = {};
+        mboState.usedAnsBoxes = {};
+        mboState.usedCarryBoxes = {};
         populateTopUserInputsFromCurrentProblem();
       }
       syncPromptVisibility();
@@ -1097,16 +1197,41 @@
       if (btn) btn.textContent = mboState.rightCollapsed ? '⟨' : '⟩';
     }
 
+
+
+
+// Part 4
     function animMs(baseMs) {
-      return Math.max(10, Math.round(baseMs * MBO_CONFIG.ANIM_SPEED_FACTOR));
+      return Math.max(20, Math.round(baseMs * MBO_CONFIG.ANIM_SPEED_FACTOR));
     }
 
     function animSec(baseSec) {
       return (baseSec * MBO_CONFIG.ANIM_SPEED_FACTOR).toFixed(2);
     }
 
-    /* Side Pathway + U-Turn Top Entry for Both Digit-to-Rod and Carry-to-Rod */
-    function launchFlyingBeadsFromElement(sourceEl, targetRodIdx, count, isCarry, onAllLanded, overrideStartRect) {
+    function clearStaleDigitErrors() {
+      document.querySelectorAll('.clickable-digit-cell.error-blink').forEach(function (cell) {
+        cell.classList.remove('error-blink');
+      });
+    }
+
+    function getAnsBoxLockKey(colIdx) {
+      return `${mboState.op}_pv_${colIdx}`;
+    }
+
+    function getCarryBoxLockKey(colIdx) {
+      return `${mboState.op}_carry_${colIdx}`;
+    }
+
+    function isAnsBoxLockedBySingleChance(colIdx) {
+      return Boolean(mboState.usedAnsBoxes[getAnsBoxLockKey(colIdx)]);
+    }
+
+    function isCarryBoxLockedBySingleChance(colIdx) {
+      return Boolean(mboState.usedCarryBoxes[getCarryBoxLockKey(colIdx)]);
+    }
+
+    function launchFlyingBeadsFromElement(sourceEl, targetRodIdx, count, isCarry, onAllLanded, overrideStartRect, directToSidePath) {
       const targetRod = document.getElementById(`beadRod${targetRodIdx}`);
       const standArea = document.getElementById('beadsRodsArea');
       if ((!sourceEl && !overrideStartRect) || !targetRod || count <= 0) {
@@ -1132,7 +1257,7 @@
       const uTurnEntryX = portCenterX + (useRightSidePath ? 12 : -12);
       const uTurnApexY = Math.max(6, sideTopLaneY - 10);
 
-      const perBeadSlotDelay = animMs(950);
+      const perBeadSlotDelay = 240;
       const bottomMetaEl = targetRod.querySelector('.rod-bottom-meta');
       const stackFloorY = bottomMetaEl
         ? bottomMetaEl.getBoundingClientRect().top - 7
@@ -1156,31 +1281,39 @@
           fly.style.transform = 'scale(1.05)';
           document.body.appendChild(fly);
 
-          setTimeout(function () {
-            fly.style.transition = `left ${animSec(0.24)}s ease-out, top ${animSec(0.24)}s ease-out, transform ${animSec(0.24)}s ease`;
-            fly.style.left = `${sideLaneX}px`;
-            fly.style.top = `${startY}px`;
-          }, slotDelay + animMs(20));
+          if (directToSidePath) {
+            requestAnimationFrame(function () {
+              fly.style.transition = 'left 0.16s linear, top 0.16s linear, transform 0.16s ease';
+              fly.style.left = `${sideLaneX}px`;
+              fly.style.top = `${startY}px`;
+            });
+          } else {
+            setTimeout(function () {
+              fly.style.transition = 'left 0.16s ease-out, top 0.16s ease-out, transform 0.16s ease';
+              fly.style.left = `${sideLaneX}px`;
+              fly.style.top = `${startY}px`;
+            }, slotDelay + 20);
+          }
 
           setTimeout(function () {
-            fly.style.transition = `left ${animSec(0.32)}s ease-in-out, top ${animSec(0.32)}s ease-in-out, transform ${animSec(0.32)}s ease`;
+            fly.style.transition = 'left 0.20s ease-in-out, top 0.20s ease-in-out, transform 0.20s ease';
             fly.style.left = `${sideLaneX}px`;
             fly.style.top = `${sideTopLaneY}px`;
-          }, slotDelay + animMs(260));
+          }, slotDelay + 190);
 
           setTimeout(function () {
-            fly.style.transition = `left ${animSec(0.26)}s ease-in-out, top ${animSec(0.26)}s ease-in-out, transform ${animSec(0.26)}s ease`;
+            fly.style.transition = 'left 0.16s ease-in-out, top 0.16s ease-in-out, transform 0.16s ease';
             fly.style.left = `${uTurnEntryX}px`;
             fly.style.top = `${uTurnApexY}px`;
             fly.style.transform = 'scale(1.14)';
-          }, slotDelay + animMs(590));
+          }, slotDelay + 400);
 
           setTimeout(function () {
-            fly.style.transition = `left ${animSec(0.26)}s ease-in, top ${animSec(0.26)}s ease-in, transform ${animSec(0.26)}s ease, opacity ${animSec(0.15)}s ease`;
+            fly.style.transition = 'left 0.18s ease-in, top 0.18s ease-in, transform 0.18s ease, opacity 0.10s ease';
             fly.style.left = `${portCenterX + slipX}px`;
             fly.style.top = `${dropDestY}px`;
             fly.style.transform = 'scale(1)';
-          }, slotDelay + animMs(860));
+          }, slotDelay + 570);
 
           setTimeout(function () {
             if (isCarry) {
@@ -1196,8 +1329,8 @@
               if (lastOne && typeof onAllLanded === 'function') {
                 onAllLanded();
               }
-            }, animMs(120));
-          }, slotDelay + animMs(1140));
+            }, 60);
+          }, slotDelay + 760);
         })(t0, targetY, slipOffsetX, isLastBead);
       }
     }
@@ -1211,84 +1344,117 @@
 
         if (totalHere >= 10) {
           const carryOut = 1;
+          const topTenStart = Math.max(1, totalHere - 9);
+          const bottomTenthBeadIdx = topTenStart;
+          const beadPitchPx = 7.5;
+          const stepMs = 650;
+          const shrinkDurSec = 0.65;
+          const shrinkingBeads = [];
+          for (let b = totalHere; b > bottomTenthBeadIdx; b--) {
+            shrinkingBeads.push(b);
+          }
 
+          mboState.isAnimating = true;
+          updateNextActionBlink();
           mboState.roundingRodIdx = idx;
           mboState.roundingPhase = 'rect';
           buildBeadsStand();
 
-          setTimeout(function () {
-            mboState.roundingPhase = 'midway';
-            buildBeadsStand();
-
+          shrinkingBeads.forEach(function (beadNum, stepOrder) {
             setTimeout(function () {
-              requestAnimationFrame(function () {
-                mboState.roundingPhase = 'collapse';
-                buildBeadsStand();
+              const pillEl = document.querySelector(`#beadRod${idx} .rod-stack [data-bead-num="${beadNum}"]`);
+              const rectOverlay = document.querySelector(`#beadRod${idx} .ten-rect-overlay`);
+              const moveDownPx = (beadNum - bottomTenthBeadIdx) * beadPitchPx;
+              if (pillEl) {
+                pillEl.style.transition = `transform ${shrinkDurSec}s linear, opacity ${shrinkDurSec}s linear`;
+                pillEl.style.transform = `translate(0px, ${moveDownPx}px) scale(0.2)`;
+                pillEl.style.opacity = '0';
+              }
+              if (rectOverlay) {
+                const remSpan = Math.max(1, 10 - (stepOrder + 1));
+                rectOverlay.style.transition = `height ${shrinkDurSec}s linear`;
+                rectOverlay.style.height = `${Math.max(10, remSpan * beadPitchPx + 4)}px`;
+              }
+            }, stepOrder * stepMs);
+          });
 
-                setTimeout(function () {
-                  mboState.roundingPhase = 'recolor';
-                  buildBeadsStand();
+          const totalShrinkMs = shrinkingBeads.length * stepMs + 50;
+          setTimeout(function () {
+            const bottomTenthEl = document.querySelector(`#beadRod${idx} .rod-stack [data-bead-num="${bottomTenthBeadIdx}"]`);
+            if (bottomTenthEl) {
+              bottomTenthEl.classList.add('recolor-downward');
+            }
+            const shrunkTenthRect = bottomTenthEl ? bottomTenthEl.getBoundingClientRect() : null;
 
-                  setTimeout(function () {
-                    const recoloredEl = document.querySelector(`#beadRod${idx} .recolor-downward`);
-                    const recoloredRect = recoloredEl ? recoloredEl.getBoundingClientRect() : null;
+            mboState.roundingRodIdx = -1;
+            mboState.roundingPhase = '';
+            if (dBeads >= 10) {
+              mboState.beadsCounts[idx] = dBeads - 10;
+            } else {
+              const neededFromCarry = 10 - dBeads;
+              mboState.beadsCounts[idx] = 0;
+              mboState.carryBeadsCounts[idx] = Math.max(0, cBeads - neededFromCarry);
+            }
+            buildBeadsStand();
+            refreshExpandedSubDigits();
+            syncColumnLockState();
 
-                    mboState.roundingRodIdx = -1;
-                    mboState.roundingPhase = '';
-                    if (dBeads >= 10) {
-                      mboState.beadsCounts[idx] = dBeads - 10;
-                    } else {
-                      const neededFromCarry = 10 - dBeads;
-                      mboState.beadsCounts[idx] = 0;
-                      mboState.carryBeadsCounts[idx] = Math.max(0, cBeads - neededFromCarry);
-                    }
-                    buildBeadsStand();
-                    refreshExpandedSubDigits();
-
-                    if (idx > 0) {
-                      const leftIdx = idx - 1;
-                      const leftCarryInput = document.getElementById(`carry${leftIdx}`);
-                      if (leftCarryInput && mboState.op === 'add') {
-                        const nextCarryVal = Math.min(9, (mboState.carryBeadsCounts[leftIdx] || 0) + carryOut);
-                        leftCarryInput.value = String(nextCarryVal);
-                      }
-                      const curRod = document.getElementById(`beadRod${idx}`);
-                      if (recoloredRect || curRod) {
-                        launchFlyingBeadsFromElement(curRod, leftIdx, carryOut, true, function () {
-                          normalizeRodCarryOverflow(leftIdx);
-                          normalizeRodCarryOverflow(idx);
-                        }, recoloredRect);
-                      } else {
-                        mboState.carryBeadsCounts[leftIdx] = Math.min(27, (mboState.carryBeadsCounts[leftIdx] || 0) + carryOut);
-                        normalizeRodCarryOverflow(leftIdx);
-                      }
-                    }
-                  }, 420);
-                }, 6250);
-              });
-            }, 650);
-          }, 420);
+            if (idx > 0) {
+              const leftIdx = idx - 1;
+              launchFlyingBeadsFromElement(null, leftIdx, carryOut, true, function () {
+                normalizeRodCarryOverflow(leftIdx);
+                normalizeRodCarryOverflow(idx);
+              }, shrunkTenthRect, true);
+            } else {
+              mboState.isAnimating = false;
+              syncColumnLockState();
+              updateNextActionBlink();
+            }
+          }, totalShrinkMs);
           return;
         }
         break;
       }
+      mboState.isAnimating = false;
       buildBeadsStand();
       refreshExpandedSubDigits();
+      syncColumnLockState();
+      updateNextActionBlink();
     }
 
     function onCalculationDigitClick(cellEl, colIdx, digitVal, rowTag) {
+      if (!isRightSideReadyForColumn(colIdx)) {
+        const blocker = findFirstRightBlocker(colIdx);
+        showRightBlockWarning(blocker);
+        return;
+      }
+      if (mboState.isAnimating) {
+        return;
+      }
+
+      clearStaleDigitErrors();
       mboState.activeColIdx = colIdx;
       const dNum = Math.max(0, Math.min(9, Number(digitVal) || 0));
       const key = `${mboState.op}_${rowTag}_${colIdx}`;
 
-      if (!mboState.clickedDigitKeys[key] && dNum > 0) {
+      if (!mboState.clickedDigitKeys[key]) {
         mboState.clickedDigitKeys[key] = true;
-        if (cellEl) cellEl.classList.add('digit-added');
+        if (cellEl) {
+          cellEl.classList.remove('error-blink');
+          cellEl.classList.add('digit-added');
+        }
         highlightActiveColumn(colIdx);
 
-        launchFlyingBeadsFromElement(cellEl, colIdx, dNum, false, function () {
-          normalizeRodCarryOverflow(colIdx);
-        });
+        if (dNum > 0) {
+          mboState.isAnimating = true;
+          updateNextActionBlink();
+          launchFlyingBeadsFromElement(cellEl, colIdx, dNum, false, function () {
+            normalizeRodCarryOverflow(colIdx);
+          });
+        } else {
+          syncColumnLockState();
+          updateNextActionBlink();
+        }
         return;
       }
       highlightActiveColumn(colIdx);
@@ -1312,86 +1478,71 @@
         const digitBeads = mboState.beadsCounts[r] || 0;
         const carryBeads = mboState.carryBeadsCounts[r] || 0;
         const totalBeads = digitBeads + carryBeads;
+        const totalPlaceValue = totalBeads * PLACE_META_10[r].mult;
         const isRoundingThisRod = mboState.roundingRodIdx === r;
         const topTenStart = Math.max(1, totalBeads - 9);
-        const anchorBeadIdx = topTenStart;
 
         const topMeta = document.createElement('div');
         topMeta.className = 'rod-top-meta';
-        const countEl = document.createElement('div');
-        countEl.className = 'rod-count';
-        countEl.id = `beadRodCount${r}`;
-        countEl.textContent = carryBeads > 0 ? `${digitBeads}+c${carryBeads}` : String(digitBeads);
-        topMeta.appendChild(countEl);
         if (carryBeads > 0) {
           const cTag = document.createElement('div');
           cTag.className = 'rod-carry-tag';
           cTag.textContent = `c=${carryBeads}`;
           topMeta.appendChild(cTag);
         }
+        const countEl = document.createElement('div');
+        countEl.className = 'rod-count';
+        countEl.id = `beadRodCount${r}`;
+        countEl.textContent = String(totalPlaceValue);
+        topMeta.appendChild(countEl);
         rod.appendChild(topMeta);
 
         const stackEl = document.createElement('div');
         stackEl.className = 'rod-stack';
-        const renderCount = Math.max(9, totalBeads);
+        const renderCount = Math.max(10, totalBeads);
         const beadPitchPx = 7.5;
-        const midShiftY = -22;
 
         for (let b = 1; b <= renderCount; b++) {
           const pill = document.createElement('div');
+          pill.setAttribute('data-bead-num', String(b));
           const isDigitActive = b <= digitBeads;
           const isCarryActive = !isDigitActive && b <= totalBeads;
           const isSlipBead = b >= 10 && b <= totalBeads;
           const slipPx = isSlipBead ? ((b % 2 === 0 ? 1 : -1) * 5) : 0;
           const isInTopTenGroup = isRoundingThisRod && b >= topTenStart && b <= totalBeads;
-          const isAnchorBead = isInTopTenGroup && b === anchorBeadIdx;
-
-          let phaseClass = '';
-          if (isInTopTenGroup) {
-            if (mboState.roundingPhase === 'rect') {
-              phaseClass = ' rect-highlight';
-            } else if (mboState.roundingPhase === 'midway') {
-              phaseClass = ' midway-group';
-            } else if (mboState.roundingPhase === 'collapse') {
-              phaseClass = ' collapse-downward';
-            } else if (mboState.roundingPhase === 'recolor') {
-              phaseClass = isAnchorBead ? ' recolor-downward' : ' collapse-downward';
-            }
-          }
 
           pill.className = 'bead-pill' +
             (isDigitActive ? ' active' : '') +
             (isCarryActive ? ' carry-bead' : '') +
             (isSlipBead ? ' slip-bead' : '') +
-            phaseClass;
+            (isInTopTenGroup ? ' rect-highlight' : '');
 
-          if (isInTopTenGroup && mboState.roundingPhase === 'midway') {
-            pill.style.transform = `translate(${slipPx}px, ${midShiftY}px)`;
-          } else if (isInTopTenGroup && (mboState.roundingPhase === 'collapse' || mboState.roundingPhase === 'recolor')) {
-            if (isAnchorBead) {
-              pill.style.transform = `translate(0px, ${midShiftY}px)`;
-              pill.style.opacity = '1';
-            } else {
-              const dropDownwardPx = (b - anchorBeadIdx) * beadPitchPx;
-              pill.style.transform = `translate(0px, ${midShiftY + dropDownwardPx}px) scale(0.1)`;
-              pill.style.opacity = '0';
-            }
-          } else if (slipPx !== 0) {
+          if (slipPx !== 0) {
             pill.style.transform = `translateX(${slipPx}px)`;
           }
 
           pill.onclick = (function (rodIdx, beadVal) {
             return function () {
+              if (!isRightSideReadyForColumn(rodIdx)) {
+                const blocker = findFirstRightBlocker(rodIdx);
+                showRightBlockWarning(blocker);
+                return;
+              }
+              if (!areAllNonZeroDigitsClickedInColumn(rodIdx)) {
+                const pendingCell = findFirstUnclickedNonZeroCellInColumn(rodIdx);
+                showUnclickedNonZeroWarning(rodIdx, pendingCell);
+                return;
+              }
               mboState.activeColIdx = rodIdx;
               const nextVal = mboState.beadsCounts[rodIdx] === beadVal ? beadVal - 1 : beadVal;
               mboState.beadsCounts[rodIdx] = Math.max(0, Math.min(27, nextVal));
               normalizeRodCarryOverflow(rodIdx);
 
               const pvEl = document.getElementById(`pv${rodIdx}`);
-              if (pvEl && mboState.op !== 'div') {
+              if (pvEl && mboState.op !== 'div' && !isAnsBoxLockedBySingleChance(rodIdx)) {
                 const modVal = mboState.beadsCounts[rodIdx] % 10;
                 pvEl.value = modVal > 0 ? String(modVal) : '';
-                validateDigitAtIndex(rodIdx, pvEl);
+                validateDigitAtIndex(rodIdx, pvEl, true);
               } else {
                 highlightActiveColumn(rodIdx);
               }
@@ -1400,15 +1551,12 @@
           stackEl.appendChild(pill);
         }
 
-        if (isRoundingThisRod && (mboState.roundingPhase === 'rect' || mboState.roundingPhase === 'midway' || mboState.roundingPhase === 'collapse' || mboState.roundingPhase === 'recolor')) {
+        if (isRoundingThisRod && mboState.roundingPhase === 'rect') {
           const rectEl = document.createElement('div');
-          const tenSpanCount = Math.min(10, totalBeads - topTenStart + 1);
-          const fullRectHeight = Math.max(14, tenSpanCount * beadPitchPx + 4);
-          const bottomOffsetPx = Math.max(2, (topTenStart - 1) * beadPitchPx);
-          const rectPhaseClass = mboState.roundingPhase === 'midway'
-            ? ' midway'
-            : ((mboState.roundingPhase === 'collapse' || mboState.roundingPhase === 'recolor') ? ' shrinking' : '');
-          rectEl.className = 'ten-rect-overlay' + rectPhaseClass;
+          rectEl.className = 'ten-rect-overlay';
+          const tenSpanCount = Math.min(10, Math.max(10, totalBeads - topTenStart + 1));
+          const fullRectHeight = tenSpanCount * beadPitchPx + 6;
+          const bottomOffsetPx = Math.max(1, (topTenStart - 1) * beadPitchPx - 2);
           rectEl.style.bottom = `${bottomOffsetPx}px`;
           rectEl.style.height = `${fullRectHeight}px`;
           stackEl.appendChild(rectEl);
@@ -1428,16 +1576,21 @@
       }
     }
 
-    function syncBeadsFromDigit(colIdx, digitNum) {
-      mboState.beadsCounts[colIdx] = Math.max(0, Math.min(27, Number(digitNum) || 0));
-      normalizeRodCarryOverflow(colIdx);
-    }
-
     function syncCarryBeadsAtIndex(colIdx, carryNum, sourceEl) {
       const clampedCarry = Math.max(0, Math.min(9, Number(carryNum) || 0));
+      const alreadyOnRod = mboState.carryBeadsCounts[colIdx] || 0;
+      if (clampedCarry > 0 && alreadyOnRod === clampedCarry) {
+        buildBeadsStand();
+        refreshExpandedSubDigits();
+        syncColumnLockState();
+        updateNextActionBlink();
+        return;
+      }
       mboState.carryBeadsCounts[colIdx] = 0;
       buildBeadsStand();
       if (clampedCarry > 0 && sourceEl) {
+        mboState.isAnimating = true;
+        updateNextActionBlink();
         launchFlyingBeadsFromElement(sourceEl, colIdx, clampedCarry, true, function () {
           normalizeRodCarryOverflow(colIdx);
         });
@@ -1452,11 +1605,16 @@
       mboState.roundingRodIdx = -1;
       mboState.roundingPhase = '';
       mboState.clickedDigitKeys = {};
+      mboState.usedAnsBoxes = {};
+      mboState.usedCarryBoxes = {};
+      mboState.isAnimating = false;
       document.querySelectorAll('.clickable-digit-cell').forEach(function (cell) {
-        cell.classList.remove('digit-added');
+        cell.classList.remove('digit-added', 'error-blink');
       });
       buildBeadsStand();
       refreshExpandedSubDigits();
+      syncColumnLockState();
+      updateNextActionBlink();
     }
 
     function highlightActiveColumn(colIdx) {
@@ -1473,6 +1631,253 @@
       });
       refreshExpandedSubDigits();
       buildBeadsStand();
+      syncColumnLockState();
+      updateNextActionBlink();
+    }
+
+    function findFirstUnclickedNonZeroCellInColumn(colIdx) {
+      const cells = document.querySelectorAll(`.clickable-digit-cell[data-col="${colIdx}"]`);
+      for (let i = 0; i < cells.length; i++) {
+        const cell = cells[i];
+        const dVal = Number(cell.getAttribute('data-digit') || '0');
+        const rowTag = cell.getAttribute('data-row');
+        if (dVal > 0) {
+          const key = `${mboState.op}_${rowTag}_${colIdx}`;
+          if (!mboState.clickedDigitKeys[key]) {
+            return cell;
+          }
+        }
+      }
+      return null;
+    }
+
+    function areAllNonZeroDigitsClickedInColumn(colIdx) {
+      return findFirstUnclickedNonZeroCellInColumn(colIdx) === null;
+    }
+
+    function showUnclickedNonZeroWarning(colIdx, pendingCell) {
+      const u = t();
+      clearStaleDigitErrors();
+      showInstantError(u.unclickedNonZeroBlocked(PLACE_META_10[colIdx].short));
+      if (pendingCell) {
+        pendingCell.classList.add('error-blink');
+      }
+      updateNextActionBlink();
+    }
+
+    function findFirstRightBlocker(colIdx) {
+      if (mboState.op === 'div') return null;
+      const p = mboState.problems[mboState.op];
+      if (!p) return null;
+      const expectedDigits = digits10(p.ans);
+      const expectedCarries = mboState.op === 'add' ? getExpectedCarriesAdd(p) : null;
+
+      for (let r = 9; r > colIdx; r--) {
+        const pvEl = document.getElementById(`pv${r}`);
+        const pvVal = pvEl ? (pvEl.value || '').trim() : '';
+        if (pvVal === '' || pvVal !== expectedDigits[r]) {
+          return { type: 'pv', colIdx: r, short: PLACE_META_10[r].short, el: pvEl };
+        }
+
+        if (mboState.op === 'add' && r > 0) {
+          const carryColIdx = r - 1;
+          const crEl = document.getElementById(`carry${carryColIdx}`);
+          const crVal = crEl ? (crEl.value || '').trim() : '';
+          const expCarry = expectedCarries[carryColIdx];
+          if (expCarry > 0) {
+            if (crVal === '' || Number(crVal) !== expCarry) {
+              return { type: 'carry', colIdx: carryColIdx, short: PLACE_META_10[carryColIdx].short, el: crEl };
+            }
+          } else if (crVal !== '' && Number(crVal) !== 0) {
+            return { type: 'carry', colIdx: carryColIdx, short: PLACE_META_10[carryColIdx].short, el: crEl };
+          }
+        }
+      }
+      return null;
+    }
+
+    function isRightSideReadyForColumn(colIdx) {
+      return findFirstRightBlocker(colIdx) === null;
+    }
+
+    function isCarryBoxEnabledForColumn(carryColIdx) {
+      if (mboState.op !== 'add') return false;
+      if (isCarryBoxLockedBySingleChance(carryColIdx)) return false;
+      const rightColIdx = carryColIdx + 1;
+      if (rightColIdx > 9) return false;
+      if (!isRightSideReadyForColumn(rightColIdx)) return false;
+
+      const p = mboState.problems.add;
+      if (!p) return false;
+      const expectedDigits = digits10(p.ans);
+      const pvEl = document.getElementById(`pv${rightColIdx}`);
+      const pvVal = pvEl ? (pvEl.value || '').trim() : '';
+      return pvVal !== '' && pvVal === expectedDigits[rightColIdx];
+    }
+
+    function showRightBlockWarning(blocker) {
+      if (!blocker) return;
+      const u = t();
+      clearStaleDigitErrors();
+      showInstantError(u.rightBlocked(blocker.short));
+      if (blocker.el && !blocker.el.disabled) {
+        blocker.el.classList.add('error-blink');
+        try { blocker.el.focus(); } catch (e) {}
+      }
+      updateNextActionBlink();
+    }
+
+    function syncColumnLockState() {
+      if (mboState.op === 'div') return;
+      for (let idx = 9; idx >= 0; idx--) {
+        const unlocked = isRightSideReadyForColumn(idx) && !isAnsBoxLockedBySingleChance(idx);
+        const pvEl = document.getElementById(`pv${idx}`);
+        if (pvEl) {
+          pvEl.disabled = !unlocked;
+          pvEl.classList.toggle('locked-col', !unlocked);
+        }
+        if (idx < 9) {
+          const crEl = document.getElementById(`carry${idx}`);
+          if (crEl) {
+            const carryUnlocked = isCarryBoxEnabledForColumn(idx);
+            crEl.disabled = !carryUnlocked;
+            crEl.classList.toggle('locked-col', !carryUnlocked);
+          }
+        }
+      }
+      document.querySelectorAll('.clickable-digit-cell[data-col]').forEach(function (td) {
+        const cIdx = Number(td.getAttribute('data-col'));
+        const unlocked = isRightSideReadyForColumn(cIdx);
+        td.classList.toggle('digit-blocked', !unlocked);
+      });
+    }
+
+    function updateNextActionBlink() {
+      document.querySelectorAll('.next-action-blink').forEach(function (el) {
+        el.classList.remove('next-action-blink');
+      });
+
+      if (mboState.isAnimating) return;
+
+      if (mboState.op === 'div') {
+        const divInp = document.getElementById('divQuotientInput');
+        const expectedStr = String(mboState.problems.div.ans);
+        if (divInp && divInp.value !== expectedStr) {
+          divInp.classList.add('next-action-blink');
+        } else {
+          const chkBtn = document.getElementById('checkStepBtn');
+          if (chkBtn && !mboState.solvedOps.div) chkBtn.classList.add('next-action-blink');
+        }
+        return;
+      }
+
+      const p = mboState.problems[mboState.op];
+      if (!p) return;
+      const expectedDigits = digits10(p.ans);
+      const expectedCarries = mboState.op === 'add' ? getExpectedCarriesAdd(p) : null;
+
+      const rowTags = ['top', 'bot'];
+      if (mboState.op === 'add') {
+        if (mboState.addRowCount >= 3) rowTags.push('third');
+        if (mboState.addRowCount >= 4) rowTags.push('fourth');
+        if (mboState.addRowCount >= 5) rowTags.push('fifth');
+        if (mboState.addRowCount >= 6) rowTags.push('sixth');
+      }
+
+      const firstNonZeroCol = expectedDigits.findIndex(function (d) { return d !== '0'; });
+      const highestActiveCol = firstNonZeroCol === -1 ? 9 : firstNonZeroCol;
+
+      for (let col = 9; col >= 0; col--) {
+        const pvEl = document.getElementById(`pv${col}`);
+        const pvVal = pvEl ? (pvEl.value || '').trim() : '';
+        const isColDone = pvVal === expectedDigits[col] && pvVal !== '';
+
+        if (!isColDone) {
+          if (col < highestActiveCol && expectedDigits[col] === '0' && pvVal === '') {
+            break;
+          }
+
+          for (let r = 0; r < rowTags.length; r++) {
+            const tag = rowTags[r];
+            const key = `${mboState.op}_${tag}_${col}`;
+            const td = document.querySelector(`.clickable-digit-cell[data-col="${col}"][data-row="${tag}"]`);
+            const dVal = td ? Number(td.getAttribute('data-digit') || '0') : 0;
+            if (!mboState.clickedDigitKeys[key] && dVal > 0 && td) {
+              td.classList.add('next-action-blink');
+              return;
+            }
+          }
+
+          if (pvEl && !pvEl.disabled) {
+            pvEl.classList.add('next-action-blink');
+          }
+          return;
+        }
+
+        if (mboState.op === 'add' && col > 0) {
+          const carryColIdx = col - 1;
+          const expCarry = expectedCarries[carryColIdx];
+          const crEl = document.getElementById(`carry${carryColIdx}`);
+          const crVal = crEl ? (crEl.value || '').trim() : '';
+          if (expCarry > 0 && (crVal === '' || Number(crVal) !== expCarry)) {
+            if (crEl && !crEl.disabled) {
+              crEl.classList.add('next-action-blink');
+            }
+            return;
+          }
+        }
+      }
+
+      const chkBtn = document.getElementById('checkStepBtn');
+      if (chkBtn && !mboState.solvedOps[mboState.op]) {
+        chkBtn.classList.add('next-action-blink');
+      }
+    }
+
+    function onPvInputMouseDown(event, colIdx, inputEl) {
+      if (isAnsBoxLockedBySingleChance(colIdx)) {
+        event.preventDefault();
+        showInstantError(t().usedOneChance(PLACE_META_10[colIdx].short));
+        return;
+      }
+      if (!isRightSideReadyForColumn(colIdx)) {
+        event.preventDefault();
+        const blocker = findFirstRightBlocker(colIdx);
+        showRightBlockWarning(blocker);
+      } else if (!areAllNonZeroDigitsClickedInColumn(colIdx)) {
+        event.preventDefault();
+        const pendingCell = findFirstUnclickedNonZeroCellInColumn(colIdx);
+        showUnclickedNonZeroWarning(colIdx, pendingCell);
+      } else if (inputEl) {
+        highlightActiveColumn(colIdx);
+      }
+    }
+
+    function onPvInputFocus(colIdx, inputEl) {
+      if (isAnsBoxLockedBySingleChance(colIdx)) {
+        if (inputEl) {
+          try { inputEl.blur(); } catch (e) {}
+        }
+        showInstantError(t().usedOneChance(PLACE_META_10[colIdx].short));
+        return;
+      }
+      if (!isRightSideReadyForColumn(colIdx)) {
+        const blocker = findFirstRightBlocker(colIdx);
+        showRightBlockWarning(blocker);
+        if (blocker && blocker.el && blocker.el !== inputEl && !blocker.el.disabled) {
+          try { blocker.el.focus(); } catch (e) {}
+        }
+        return;
+      }
+      if (!areAllNonZeroDigitsClickedInColumn(colIdx)) {
+        const pendingCell = findFirstUnclickedNonZeroCellInColumn(colIdx);
+        showUnclickedNonZeroWarning(colIdx, pendingCell);
+        if (inputEl) {
+          try { inputEl.blur(); } catch (e) {}
+        }
+        return;
+      }
+      highlightActiveColumn(colIdx);
     }
 
     function refreshExpandedSubDigits() {
@@ -1505,7 +1910,7 @@
         const sc = document.getElementById(`expCarry${idx}`);
         if (sc && idx < 9) {
           const crEl = document.getElementById(`carry${idx}`);
-          const crVal = crEl && crEl.value !== '' ? Number(crEl.value) : (mboState.carryBeadsCounts[idx] || 0);
+          const crVal = crEl && crEl.value !== '' ? Number(crEl.value) : 0;
           sc.textContent = (isReached || crVal > 0) ? `(${crVal * mult})` : '';
         }
 
@@ -1519,6 +1924,10 @@
       }
     }
 
+
+
+
+// Part 5
     function toggleVoiceDrawer() {
       mboState.voiceDrawerOpen = !mboState.voiceDrawerOpen;
       const body = document.getElementById('voiceDrawerBody');
@@ -1560,6 +1969,11 @@
       return s.split('');
     }
 
+    function getFirstNonZeroDigitIndex(digitsArr) {
+      const idx = digitsArr.findIndex(function (d) { return d !== '0'; });
+      return idx === -1 ? 9 : idx;
+    }
+
     function getExpectedCarriesAdd(pObj) {
       const terms = getActiveTermsAdd(pObj);
       const digitRows = terms.map(function (v) { return digits10(v); });
@@ -1582,27 +1996,58 @@
 
     function validateCarryAtIndex(colIdx, inputEl) {
       const u = t();
+      if (isCarryBoxLockedBySingleChance(colIdx)) {
+        inputEl.value = mboState.usedCarryBoxes[getCarryBoxLockKey(colIdx)] || '';
+        inputEl.disabled = true;
+        inputEl.classList.add('locked-col');
+        showInstantError(u.usedOneChance(`C ${PLACE_META_10[colIdx].short}`));
+        updateNextActionBlink();
+        return;
+      }
+
       const p = mboState.problems.add;
       const expectedCarries = getExpectedCarriesAdd(p);
       const val = (inputEl.value || '').replace(/[^0-9]/g, '').slice(-1);
       inputEl.value = val;
-      inputEl.classList.remove('error-blink');
+      inputEl.classList.remove('error-blink', 'ok-carry', 'wrong-carry');
 
-      syncCarryBeadsAtIndex(colIdx, val ? Number(val) : 0, inputEl);
-
-      if (!val) {
-        highlightActiveColumn(colIdx);
-        clearInstantErrorIfNoBlinks();
+      if (!isCarryBoxEnabledForColumn(colIdx)) {
+        const blocker = findFirstRightBlocker(colIdx + 1);
+        inputEl.value = '';
+        showRightBlockWarning(blocker || {
+          type: 'pv',
+          colIdx: colIdx + 1,
+          short: PLACE_META_10[colIdx + 1].short,
+          el: document.getElementById(`pv${colIdx + 1}`)
+        });
+        syncColumnLockState();
+        updateNextActionBlink();
         return;
       }
+
+      if (!val) {
+        syncCarryBeadsAtIndex(colIdx, 0, inputEl);
+        highlightActiveColumn(colIdx);
+        clearInstantErrorIfNoBlinks();
+        updateNextActionBlink();
+        return;
+      }
+
+      mboState.usedCarryBoxes[getCarryBoxLockKey(colIdx)] = val;
+      inputEl.disabled = true;
+      inputEl.classList.add('locked-col');
 
       const expandedCarryVal = Number(val) * PLACE_META_10[colIdx].mult;
       highlightActiveColumn(colIdx);
       if (Number(val) !== expectedCarries[colIdx]) {
-        inputEl.classList.add('error-blink');
+        inputEl.classList.add('wrong-carry', 'error-blink');
         showInstantError(u.carryErr(PLACE_META_10[colIdx].short, val, expandedCarryVal));
+        updateNextActionBlink();
       } else {
+        inputEl.classList.add('ok-carry');
         clearInstantErrorIfNoBlinks();
+        syncCarryBeadsAtIndex(colIdx, Number(val), inputEl);
+        updateNextActionBlink();
       }
     }
 
@@ -1623,37 +2068,76 @@
 
     function validateDigitAtIndex(colIdx, inputEl, skipBeadSync) {
       const u = t();
+      if (isAnsBoxLockedBySingleChance(colIdx)) {
+        inputEl.value = mboState.usedAnsBoxes[getAnsBoxLockKey(colIdx)] || '';
+        inputEl.disabled = true;
+        inputEl.classList.add('locked-col');
+        showInstantError(u.usedOneChance(PLACE_META_10[colIdx].short));
+        updateNextActionBlink();
+        return;
+      }
+
       const p = mboState.problems[mboState.op];
       const expectedStr = digits10(p.ans)[colIdx];
       const val = (inputEl.value || '').replace(/[^0-9]/g, '').slice(-1);
       inputEl.value = val;
+      inputEl.classList.remove('error-blink', 'ok-cell', 'wrong-cell');
+
+      if (!isRightSideReadyForColumn(colIdx)) {
+        const blocker = findFirstRightBlocker(colIdx);
+        inputEl.value = '';
+        showRightBlockWarning(blocker);
+        syncColumnLockState();
+        return;
+      }
+
+      if (!areAllNonZeroDigitsClickedInColumn(colIdx)) {
+        const pendingCell = findFirstUnclickedNonZeroCellInColumn(colIdx);
+        inputEl.value = '';
+        showUnclickedNonZeroWarning(colIdx, pendingCell);
+        syncColumnLockState();
+        return;
+      }
 
       if (!skipBeadSync) {
-        syncBeadsFromDigit(colIdx, val ? Number(val) : 0);
+        const hasExistingBeads = (mboState.beadsCounts[colIdx] || 0) > 0 || (mboState.carryBeadsCounts[colIdx] || 0) > 0;
+        if (!hasExistingBeads) {
+          mboState.beadsCounts[colIdx] = val ? Number(val) : 0;
+          buildBeadsStand();
+        }
       }
-      inputEl.classList.remove('error-blink', 'ok-cell');
+
       if (!val) {
         highlightActiveColumn(colIdx);
         clearInstantErrorIfNoBlinks();
         return;
       }
 
+      mboState.usedAnsBoxes[getAnsBoxLockKey(colIdx)] = val;
+      inputEl.disabled = true;
+      inputEl.classList.add('locked-col');
+
       highlightActiveColumn(colIdx);
       if (val !== expectedStr) {
-        inputEl.classList.add('error-blink');
+        inputEl.classList.add('wrong-cell', 'error-blink');
         showInstantError(u.digitErr(PLACE_META_10[colIdx].short, val, Number(val) * PLACE_META_10[colIdx].mult));
       } else {
         inputEl.classList.add('ok-cell');
         clearInstantErrorIfNoBlinks();
       }
+      syncColumnLockState();
+      updateNextActionBlink();
     }
 
-    /* Non-editable clickable digit cells matching 2nd image setup across both Computer and User modes */
     function renderQuestionCells(digitsArr, rowTag, expPrefix) {
+      const startIdx = getFirstNonZeroDigitIndex(digitsArr);
       return digitsArr.map(function (dg, idx) {
+        if (idx < startIdx) {
+          return `<td class="prefix-zero-blank" data-col="${idx}" data-row="${rowTag}" data-digit="0"></td>`;
+        }
         const key = `${mboState.op}_${rowTag}_${idx}`;
         const addedCls = mboState.clickedDigitKeys[key] ? ' digit-added' : '';
-        return `<td class="clickable-digit-cell${addedCls}" onclick="onCalculationDigitClick(this, ${idx}, ${Number(dg)}, '${rowTag}');">${dg}<span class="exp-sub" id="${expPrefix}${idx}"></span></td>`;
+        return `<td class="clickable-digit-cell${addedCls}" data-col="${idx}" data-row="${rowTag}" data-digit="${Number(dg)}" onclick="onCalculationDigitClick(this, ${idx}, ${Number(dg)}, '${rowTag}');">${dg}<span class="exp-sub" id="${expPrefix}${idx}"></span></td>`;
       }).join('');
     }
 
@@ -1675,6 +2159,7 @@
           </div>
         `;
         document.getElementById('mboFeedback').textContent = '';
+        updateNextActionBlink();
         return;
       }
 
@@ -1720,7 +2205,7 @@
         : '';
 
       const ansInputCells = digits10(p.ans).map(function (_, idx) {
-        return `<td><input type="text" maxlength="1" class="pv-input" id="pv${idx}" onfocus="highlightActiveColumn(${idx});" oninput="validateDigitAtIndex(${idx}, this)" /><span class="exp-sub" id="expAns${idx}"></span></td>`;
+        return `<td><input type="text" maxlength="1" class="pv-input" id="pv${idx}" onmousedown="onPvInputMouseDown(event, ${idx}, this)" onfocus="onPvInputFocus(${idx}, this)" oninput="validateDigitAtIndex(${idx}, this)" /><span class="exp-sub" id="expAns${idx}"></span></td>`;
       }).join('');
 
       area.innerHTML = `
@@ -1758,13 +2243,14 @@
       const expectedStr = String(mboState.problems.div.ans);
       const cleaned = (inp.value || '').replace(/[^0-9]/g, '');
       inp.value = cleaned;
-      inp.classList.remove('error-blink', 'ok-cell');
+      inp.classList.remove('error-blink', 'ok-cell', 'wrong-cell');
       if (!cleaned) {
         document.getElementById('mboFeedback').textContent = '';
+        updateNextActionBlink();
         return;
       }
       if (!expectedStr.startsWith(cleaned)) {
-        inp.classList.add('error-blink');
+        inp.classList.add('wrong-cell', 'error-blink');
         showInstantError(u.divErr(cleaned));
       } else if (cleaned === expectedStr) {
         inp.classList.add('ok-cell');
@@ -1774,6 +2260,7 @@
         document.getElementById('mboFeedback').style.color = '#fde68a';
         document.getElementById('mboFeedback').textContent = u.contTypeMsg;
       }
+      updateNextActionBlink();
     }
 
     function clearCurrentInputs() {
@@ -1781,20 +2268,22 @@
         const inp = document.getElementById('divQuotientInput');
         if (inp) {
           inp.value = '';
-          inp.classList.remove('error-blink', 'ok-cell');
+          inp.classList.remove('error-blink', 'ok-cell', 'wrong-cell');
         }
       } else {
         for (let i = 0; i < 10; i++) {
           const pv = document.getElementById(`pv${i}`);
           if (pv) {
             pv.value = '';
-            pv.classList.remove('error-blink', 'ok-cell');
+            pv.disabled = false;
+            pv.classList.remove('error-blink', 'ok-cell', 'wrong-cell', 'locked-col');
           }
           if (i < 9) {
             const cr = document.getElementById(`carry${i}`);
             if (cr) {
               cr.value = '';
-              cr.classList.remove('error-blink');
+              cr.disabled = false;
+              cr.classList.remove('error-blink', 'ok-carry', 'wrong-carry', 'locked-col');
             }
           }
         }
@@ -1804,6 +2293,13 @@
       mboState.roundingRodIdx = -1;
       mboState.roundingPhase = '';
       mboState.clickedDigitKeys = {};
+      mboState.usedAnsBoxes = {};
+      mboState.usedCarryBoxes = {};
+      mboState.isAnimating = false;
+      mboState.activeColIdx = 9;
+      document.querySelectorAll('.clickable-digit-cell').forEach(function (cell) {
+        cell.classList.remove('digit-added', 'error-blink');
+      });
       document.getElementById('mboFeedback').textContent = '';
       highlightActiveColumn(mboState.activeColIdx);
     }
@@ -1823,7 +2319,7 @@
             const crEl = document.getElementById(`carry${c}`);
             const cVal = crEl ? (crEl.value || '') : '';
             if (cVal && Number(cVal) !== expectedCarries[c]) {
-              if (crEl) crEl.classList.add('error-blink');
+              if (crEl) crEl.classList.add('wrong-carry', 'error-blink');
               highlightActiveColumn(c);
               showInstantError(u.carryShortErr(PLACE_META_10[c].short));
               mboState.solvedOps[mboState.op] = false;
@@ -1833,24 +2329,26 @@
           }
         }
 
-        let firstWrongIdx = -1;
-        const expectedDigits = digits10(p.ans);
-        for (let i = 9; i >= 0; i--) {
-          const el = document.getElementById(`pv${i}`);
-          const typed = el ? (el.value || '') : '';
-          if (typed !== expectedDigits[i]) {
-            firstWrongIdx = i;
-            if (el) {
-              el.classList.remove('ok-cell');
-              el.classList.add('error-blink');
-            }
-          }
-        }
         const combined = Array.from({ length: 10 }, function (_, i) {
           const el = document.getElementById(`pv${i}`);
           return el ? (el.value || '0') : '0';
         }).join('');
         userVal = Number(combined);
+
+        let firstWrongIdx = -1;
+        const expectedDigits = digits10(p.ans);
+        for (let i = 9; i >= 0; i--) {
+          const el = document.getElementById(`pv${i}`);
+          const typed = el ? (el.value || '') : '';
+          const isOptionalLeadingZero = typed === '' && expectedDigits[i] === '0' && userVal === p.ans;
+          if (typed !== expectedDigits[i] && !isOptionalLeadingZero) {
+            firstWrongIdx = i;
+            if (el) {
+              el.classList.remove('ok-cell');
+              el.classList.add('wrong-cell', 'error-blink');
+            }
+          }
+        }
 
         if (firstWrongIdx >= 0 && userVal !== p.ans) {
           highlightActiveColumn(firstWrongIdx);
@@ -1870,6 +2368,7 @@
         showInstantError(u.checkBlinkMsg);
       }
       updateScoreLabel();
+      updateNextActionBlink();
     }
 
     function updateScoreLabel() {
